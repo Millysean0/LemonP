@@ -17,6 +17,7 @@ public class Game {
     private Player player;
     private GameState state;
     private CommandProcessor commandProcessor;
+    private ActionPanel actionPanel;
 
     public Game() {
         this(false, new java.util.Scanner(System.in));
@@ -39,6 +40,7 @@ public class Game {
         }
         this.state = new GameState(this.player, isNewGamePlus);
         this.commandProcessor = new CommandProcessor();
+        this.actionPanel = new ActionPanel(this.terminal, this.state);
 
         // Load saved endings to maintain persistence
         Set<EndingType> savedEndings = SaveManager.loadUnlockedEndings();
@@ -72,8 +74,8 @@ public class Game {
                 terminal.displayChapterIntro(currentChapter, player);
             }
 
-            // Display current patient queue in isolation chambers
-            terminal.displayPatientQueue(currentChapter.getPatients());
+            // Display interactive action panel with focused patient selector & highlighted choices
+            actionPanel.displayPanel(state);
 
             // Check if Sanity hit 0
             if (player.getSanity() <= 0) {
@@ -97,8 +99,14 @@ public class Game {
                 break; // EOF or stream closed
             }
 
+            // Resolve action via ActionPanel (Arrow keys, hotkeys V/I/O/A/L/T/N/X, or typed commands)
+            String resolvedCmd = actionPanel.resolveCommand(state, input);
+            if (resolvedCmd == null || resolvedCmd.trim().isEmpty()) {
+                continue;
+            }
+
             // Process command through CommandProcessor
-            var result = commandProcessor.processInput(state, input);
+            var result = commandProcessor.processInput(state, resolvedCmd);
             if (result.getMessage() != null && !result.getMessage().isEmpty()) {
                 System.out.println(result.getMessage());
             }
@@ -184,5 +192,9 @@ public class Game {
 
     public CommandProcessor getCommandProcessor() {
         return commandProcessor;
+    }
+
+    public ActionPanel getActionPanel() {
+        return actionPanel;
     }
 }

@@ -45,45 +45,63 @@ Berikut tampilan visual antarmuka terminal CRT fosfor hijau saat permainan dijal
 
 ## 3. Fitur Utama & Core Gameplay
 
-- **Simulasi Triase Berbasis Naratif:** Memeriksa data biometrik, mendengarkan rekaman audio interkom, dan mengambil keputusan hidup atau mati.
+- **Panel Pilihan Tindakan Interaktif (Interactive Action Panel):** Alih-alih mengharuskan pemain menghafal perintah teks secara manual, terminal kini dilengkapi panel tindakan visual lengkap dengan penanda kursor `[▶]`.
+- **Navigasi Tombol Panah (Arrow Keys Navigation):** 
+  - Gunakan `[↑]` / `[↓]` (atau `[W]` / `[S]`) untuk menyorot pilihan tindakan ke atas atau ke bawah.
+  - Gunakan `[←]` / `[→]` (atau `[Tab]`) untuk berpindah antar bilik pasien (Bilik 01, 02, dst.).
+  - Tekan `[Enter]` atau `[Spasi]` untuk langsung mengeksekusi tindakan yang sedang disorot.
+- **Menu Catatan & Arsip Rekam Medis (Special Key `[N]` / `[C]`):** Membuka buku catatan digital interaktif yang berisi:
+  1. Berkas rekam medis & latar belakang sosial setiap pasien.
+  2. Arsip surat dan pesan teks pribadi dari Alice dari bulan ke bulan.
+  3. Saluran transmisi rahasia, memo kementerian, dan rekaman darurat garnisun.
+  4. Buku manual patologi spora *Timber Heart* & protokol isolasi Vespera-Biotech.
+- **Tombol Pintas Khusus (Special Hotkeys):**
+  - `[V]` : **Periksa Biometrik (Check Vitals)** — Cek suhu tubuh, detak jantung, dan % lignifikasi.
+  - `[I]` : **Buka Berkas Pasien (Inspect Dossier)** — Baca riwayat hidup dan pengakuan pasien.
+  - `[O]` : **Obrol / Dengarkan Interkom (Monitor Cell Audio)** — Hubungkan audio bilik isolasi.
+  - `[A]` : **Suntik Xylo-Serum (Approve Patient)** — Selamatkan pasien dengan jatah serum.
+  - `[L]` : **Musnahkan dengan Plasma 1.200°C (LEMON)** — Eksekusi pasien terinfeksi berat.
+  - `[T]` : **Transfer Sindikat Blacksite** — Jual subjek hidup ke lab militer (+8.000 CR, Chapter 4+).
+  - `[B]` : **Beli Stabilizer-X** — Beli obat penstabil ilegal seharga 12.000 CR dari pasar gelap.
+  - `[K]` : **Cek Transmisi Garnisun** — Buka pesan komando militer dan memo Thorne.
+  - `[P]` : **Pesan Pribadi Alice** — Baca kabar dan kondisi adikmu di Distrik Luar.
+  - `[X]` : **Selesaikan Triase** — Lanjut ke bulan berikutnya setelah semua pasien diproses.
 - **Sistem Kewarasan (Sanity Dynamic):** Kewarasan pemain berfluktuasi antara 0–100%. Membakar pasien tak berdosa mengikis kewarasan; jika menyentuh 0%, Julian mengalami kegilaan total (*Ending 5: Open the Gates*).
 - **Distorsi Teks Visual:** Saat Sanity menurun drastis, terminal mengalami halusinasi visual, glitch teks karakter, dan gangguan mental secara acak.
-- **Ekonomi & Pasar Gelap:** Saldo kredit digunakan untuk bertahan hidup, membeli obat ilegal *Stabilizer-X* (12.000 CR) dari sindikat *Vesper-Null*, atau mentransfer pasien stadium akhir ke fasilitas eksperimen militer (*Blacksite*).
 - **Meta-Narrative New Game+ (NG+):** Tamatkan Ending 1 (*Ashes of Salvation*) dan Ending 2 (*The Half-Hollow*) untuk membuka fitur ingatan temporal siklus sebelumnya, memungkinkan Julian mengubah takdir dan meraih *True Ending*.
 
 ---
 
-## 4. Panduan Perintah Terminal (Commands)
+## 4. Panduan Panel Tindakan & Tombol Navigasi
 
-Semua tindakan dilakukan dengan mengetikkan perintah pada prompt terminal `> `:
+Pemain dapat mengoperasikan terminal dengan **Tombol Panah / Hotkey** maupun tetap mengetik perintah secara manual:
 
-### Perintah Standar (Tersedia Sepanjang Permainan)
-| Perintah | Parameter | Fungsi & Efek |
+### Navigasi & Special Keys
+| Tombol / Hotkey | Aksi / Peran | Keterangan |
 |---|---|---|
-| `INSPECT` | `[#ID / NAMA]` | Membuka riwayat sosial, usia, profesi, dan pengakuan lisan pasien. |
-| `SCAN_VITALS` | `[#ID / NAMA]` | Menjalankan pemindaian suhu tubuh, ritme detak jantung berongga, dan persentase lignifikasi. |
-| `MONITOR_CELL` | `[#ID / BILIK]` | Menghubungkan sensor audio dan mikrofon bilik isolasi secara langsung. |
-| `APPROVE` | `[#ID / NAMA]` | Menyuntikkan 1 dosis Xylo-Serum untuk menyembuhkan pasien (-1 kuota serum). |
-| `LEMON` | `[#ID / NAMA]` | Mengaktifkan insinerator plasma 1.200°C di bilik isolasi untuk memusnahkan subjek (Sanity berkurang). |
-| `CHECK_COMMS` | - | Membaca pesan masuk dari atasan, laporan garnisun militer, atau tawaran suap. |
-| `MSG_ALICE` | - | Membuka terminal pribadi terenkripsi untuk membaca kabar dan perkembangan kondisi Alice di Distrik Luar. |
-| `STATUS` | - | Memeriksa ringkasan profil operator (Sanity, Dana Kredit, Kuota Serum, dan Status Infeksi). |
-| `HELP` | - | Menampilkan daftar seluruh perintah terminal yang aktif. |
-| `NEXT` | - | Melanjutkan sistem ke bulan/chapter berikutnya setelah semua pasien dalam antrean selesai diproses. |
-| `EXIT` | - | Mengakhiri sesi terminal dan menutup aplikasi. |
-
-### Perintah Pasar Gelap (Chapter 4+)
-| Perintah | Parameter | Fungsi & Efek |
-|---|---|---|
-| `TRANSFER_BLACKSITE` | `[#ID / NAMA]` | Menjual pasien stadium lanjut (>75%) ke fasilitas riset militer bawah tanah (+8.000 Kredit, Sanity -15). |
-| `BUY_STABILIZER` | - | Membeli ampul obat ilegal *Stabilizer-X* dari sindikat seharga 12.000 Kredit. |
+| `[↑]` / `[↓]` atau `[W / S]` | Sorot Tindakan | Menggerakkan kursor pilihan `[▶]` pada panel tindakan. |
+| `[←]` / `[→]` atau `[Tab]` | Ganti Target Pasien | Mengganti bilik isolasi pasien yang sedang diperiksa. |
+| `[Enter]` / `[Spasi]` | Eksekusi Pilihan | Menjalankan tindakan yang sedang disorot oleh kursor. |
+| `[N]` atau `[C]` | Buka Menu Catatan | Membuka arsip catatan medis, surat Alice, dan intel dokumen rahasia. |
+| `[V]` | Check Vitals | Cek biometrik, suhu, detak jantung, dan % lignifikasi. |
+| `[I]` | Inspect Dossier | Membuka berkas riwayat pekerjaan dan latar belakang sosial. |
+| `[O]` | Obrol / Interkom | Mendengarkan mikrofon bilik isolasi secara langsung. |
+| `[A]` | Approve Patient | Menyuntikkan 1 dosis Xylo-Serum (-1 kuota serum). |
+| `[L]` | Lemon Chamber | Mengaktifkan insinerator plasma 1.200°C di bilik isolasi. |
+| `[T]` | Transfer Blacksite | (Chapter 4+) Mengirim pasien stadium lanjut ke sindikat (+8.000 CR). |
+| `[B]` | Beli Stabilizer-X | (Chapter 4+) Membeli ampul *Stabilizer-X* seharga 12.000 CR. |
+| `[K]` | Cek Komunikasi | Membuka pesan kementerian, garnisun, dan ancaman suap. |
+| `[P]` | Pesan Alice | Membuka terminal P2P pribadi untuk membaca kabar adik. |
+| `[X]` | Selesai / Next | Melanjutkan ke bab berikutnya setelah semua pasien diproses. |
+| `[H]` | Bantuan | Menampilkan ringkasan fungsi tombol dan protokol operator. |
+| `[ESC]` / `[B]` | Kembali (Back) | Kembali dari sub-menu catatan ke meja triase utama. |
 
 ### Perintah Eksklusif New Game+ (NG+)
-| Perintah | Target Chapter | Fungsi & Efek |
+| Tombol / Perintah | Target Chapter | Fungsi & Efek |
 |---|---|---|
-| `WARN_EVAC [C-14]` | Chapter 3 | Menggunakan ingatan masa lalu untuk memperingatkan Alice agar segera mengungsi dari Blok C-14 sebelum apartemennya diserang Hollow (menekan lignifikasi Alice menjadi 28% di Chapter 5). |
-| `SYNTHESIZE_VACCINE`| Chapter 5 | Memanfaatkan fragmen cetak biru Dr. Vance untuk menduplikasi dosis Xylo-Serum (+1 kuota serum ekstra). |
-| `BROADCAST_TRUTH` | Chapter 5 | Menyiarkan bukti audio pemotongan jatah serum oleh Direktur Thorne ke radio garnisun, melumpuhkan ancaman detonator C4 Komandan Vane. |
+| `[W]` / `WARN_EVAC [C-14]` | Chapter 3 | Peringatkan Alice di Blok C-14 agar segera mengungsi sebelum serbuan Hollow (menekan lignifikasi Alice ke 28%). |
+| `[Y]` / `SYNTHESIZE_VACCINE`| Chapter 5 | Duplikasi serum penawar menggunakan fragmen riset Vance (+1 dosis ekstra). |
+| `[R]` / `BROADCAST_TRUTH` | Chapter 5 | Siarkan rekaman korupsi Direktur Thorne ke radio militer, melucuti ancaman detonator C4 Vane. |
 
 ---
 
@@ -316,22 +334,6 @@ Setelah kompilasi berhasil, jalankan game dengan perintah:
 ```bash
 java -Dfile.encoding=UTF-8 -cp bin Main
 ```
-
-*(Catatan: Flag `-Dfile.encoding=UTF-8` digunakan untuk memastikan karakter grafis terminal CRT dan banner ASCII dirender dengan sempurna di Windows CMD/PowerShell).*
-
----
-
-## 10. Pengaturan Git & File Khusus
-
-Sesuai instruksi proyek, file `.gitignore` telah dikonfigurasi untuk mengecualikan file data pribadi, file simpanan, serta dokumen acuan internal:
-- `PRD.md` (Spesifikasi internal)
-- `The_Lemon_Protocol_Complete_Script_Bible_v2.docx` (Naskah cerita mentah)
-- `Tugas Mini Project.docx` (Instruksi tugas perkuliahan)
-- `*.dat`, `saves/` (File save data & serialisasi New Game+)
-- `bin/`, `*.class` (File hasil kompilasi binary Java)
-- `__pycache__/`, `*.tmp` (File temporer sistem)
-
----
 
 **THE LEMON PROTOCOL // VESPERA-BIOTECH SECTOR 04**  
 *Selamat bertugas, Petugas Julian Mercer (#04-K). Ingat protokolnya, jaga kewarasanmu, dan selamatkan Alice.*

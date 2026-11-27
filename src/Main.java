@@ -41,18 +41,21 @@ public class Main {
                 System.out.println(ConsoleFormatter.warning("\nMode New Game+ masih terkunci! Memulai permainan standar...\n"));
             }
         } else if (choice.equals("3")) {
-            System.out.println(ConsoleFormatter.system("\n=== PANDUAN SINGKAT ==="));
+            System.out.println(ConsoleFormatter.system("\n=== PANDUAN PANEL KONTROL & SPECIAL KEYS ==="));
             System.out.println(ConsoleFormatter.narrative(
                 "Anda adalah Julian Mercer (#04-K), petugas triase medis di Benteng Sektor 04 (tahun 2053).\n" +
-                "Tugas Anda adalah memeriksa pasien yang terinfeksi 'Timber Heart' dan memutuskan nasib mereka:\n" +
-                "  • APPROVE [#ID] : Suntikkan Xylo-Serum (kuota sangat terbatas tiap bulan)\n" +
-                "  • LEMON [#ID]   : Musnahkan subjek dengan insinerator 1.200°C jika infeksi > 45%\n" +
-                "  • INSPECT [#ID] : Analisis riwayat dan latar belakang pasien\n" +
-                "  • SCAN_VITALS   : Cek suhu tubuh, detak jantung, dan % lignifikasi\n" +
-                "  • MONITOR_CELL  : Dengarkan interkom bilik isolasi\n" +
-                "  • MSG_ALICE     : Baca kabar adik Anda di Distrik Karantina Luar\n" +
-                "  • NEXT          : Lanjut ke bulan berikutnya setelah semua pasien diproses\n" +
-                "Ketik 'HELP' di dalam terminal untuk melihat perintah selengkapnya.\n"
+                "Kini terminal dilengkapi PANEL PILIHAN TINDAKAN interaktif tanpa perlu mengetik manual:\n\n" +
+                "  • [↑] / [↓] atau [W / S]   : Sorot pilihan tindakan pada panel\n" +
+                "  • [←] / [→] atau [Tab]     : Ganti target bilik pasien\n" +
+                "  • [Enter] / [Spasi]        : Eksekusi tindakan yang sedang disorot [▶]\n" +
+                "  • [N] / [C] (CATATAN)      : Buka Arsip Catatan Medis, Surat Alice, & Intel Rahasia\n" +
+                "  • [V] (CHECK VITALS)       : Periksa biometrik & persentase lignifikasi\n" +
+                "  • [I] (INSPECT)            : Buka berkas riwayat pasien\n" +
+                "  • [O] (OBROL / INTERKOM)   : Dengarkan audio bilik isolasi\n" +
+                "  • [A] (APPROVE)            : Suntikkan 1 dosis Xylo-Serum\n" +
+                "  • [L] (LEMON)              : Aktifkan pembakar plasma 1.200°C\n" +
+                "  • [X] (NEXT)               : Selesaikan triase & pindah ke bulan berikutnya\n" +
+                "\n(Catatan: Anda juga tetap dapat mengetikkan perintah teks langsung jika diinginkan).\n"
             ));
             System.out.print(ConsoleFormatter.phosphor("Tekan Enter untuk memulai permainan..."));
             scanner.nextLine();
