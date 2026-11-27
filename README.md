@@ -45,11 +45,13 @@ Berikut tampilan visual antarmuka terminal CRT fosfor hijau saat permainan dijal
 
 ## 3. Fitur Utama & Core Gameplay
 
-- **Panel Pilihan Tindakan Interaktif (Interactive Action Panel):** Alih-alih mengharuskan pemain menghafal perintah teks secara manual, terminal kini dilengkapi panel tindakan visual lengkap dengan penanda kursor `[▶]`.
-- **Navigasi Tombol Panah (Arrow Keys Navigation):** 
-  - Gunakan `[↑]` / `[↓]` (atau `[W]` / `[S]`) untuk menyorot pilihan tindakan ke atas atau ke bawah.
-  - Gunakan `[←]` / `[→]` (atau `[Tab]`) untuk berpindah antar bilik pasien (Bilik 01, 02, dst.).
-  - Tekan `[Enter]` atau `[Spasi]` untuk langsung mengeksekusi tindakan yang sedang disorot.
+- **Panel Pilihan Tindakan Interaktif (Interactive Visual Novel UI):** Desain antarmuka terminal bergaya Visual Novel. Porsi utama layar (tengah) difokuskan pada panggung narasi, biometrik pasien, dan transkrip dialog interkom bilik isolasi. Bagian bawah layar didedikasikan untuk dock pilihan tindakan cepat dan shortcut tombol.
+- **Prolog Naratif & Tutorial Interaktif (Chapter 0: Desember 2052):** Membuka kisah awal Julian Mercer melamar menjadi Petugas Triase #04-K demi menyelamatkan adiknya, Alice Mercer, yang menderita asma di Distrik Luar dan membutuhkan unit Filter Udara HEPA-9. Pemain menjalani sesi wawancara moral interaktif dengan Direktur Marcus Thorne dan tutorial triase langsung pada relawan Subjek Uji Marcus Boyd (#0001).
+- **Fitur Save & Load Game:** Pemain dapat menyimpan kemajuan permainan kapan saja dengan menekan tombol `[S]` atau mengetik `SAVE`. Menu utama secara dinamis menampilkan opsi **Lanjutkan Permainan (Load Game)** lengkap dengan ringkasan bab, tanggal, Sanity, dan saldo kredit.
+- **Navigasi Tombol Keyboard Fleksibel:** 
+  - Gunakan `[W]` / `[S]` atau `[Panah Atas / Bawah]` untuk menyorot pilihan tindakan ke atas atau ke bawah.
+  - Gunakan `[Tab]` / `[<]` / `[>]` atau `[1 / 2]` untuk berpindah antar bilik pasien (Bilik 01, 02, dst.).
+  - Tekan `[Enter]` untuk langsung mengeksekusi tindakan yang sedang disorot.
 - **Menu Catatan & Arsip Rekam Medis (Special Key `[N]` / `[C]`):** Membuka buku catatan digital interaktif yang berisi:
   1. Berkas rekam medis & latar belakang sosial setiap pasien.
   2. Arsip surat dan pesan teks pribadi dari Alice dari bulan ke bulan.
@@ -59,16 +61,17 @@ Berikut tampilan visual antarmuka terminal CRT fosfor hijau saat permainan dijal
   - `[V]` : **Periksa Biometrik (Check Vitals)** — Cek suhu tubuh, detak jantung, dan % lignifikasi.
   - `[I]` : **Buka Berkas Pasien (Inspect Dossier)** — Baca riwayat hidup dan pengakuan pasien.
   - `[O]` : **Obrol / Dengarkan Interkom (Monitor Cell Audio)** — Hubungkan audio bilik isolasi.
-  - `[A]` : **Suntik Xylo-Serum (Approve Patient)** — Selamatkan pasien dengan jatah serum.
-  - `[L]` : **Musnahkan dengan Plasma 1.200°C (LEMON)** — Eksekusi pasien terinfeksi berat.
+  - `[A]` : **Suntik Xylo-Serum (Approve Patient)** — Selamatkan pasien dengan jatah serum (jika <= 45%).
+  - `[L]` : **Musnahkan dengan Plasma 1.200 C (LEMON)** — Eksekusi pasien terinfeksi berat (jika > 45%).
+  - `[S]` : **Simpan Permainan (Save Game)** — Simpan progres aktif kapan saja ke slot penyimpanan.
   - `[T]` : **Transfer Sindikat Blacksite** — Jual subjek hidup ke lab militer (+8.000 CR, Chapter 4+).
   - `[B]` : **Beli Stabilizer-X** — Beli obat penstabil ilegal seharga 12.000 CR dari pasar gelap.
   - `[K]` : **Cek Transmisi Garnisun** — Buka pesan komando militer dan memo Thorne.
-  - `[P]` : **Pesan Pribadi Alice** — Baca kabar dan kondisi adikmu di Distrik Luar.
+  - `[P]` : **Pesan Pribadi Alice** — Buka terminal P2P pribadi untuk membaca kabar adik.
   - `[X]` : **Selesaikan Triase** — Lanjut ke bulan berikutnya setelah semua pasien diproses.
 - **Sistem Kewarasan (Sanity Dynamic):** Kewarasan pemain berfluktuasi antara 0–100%. Membakar pasien tak berdosa mengikis kewarasan; jika menyentuh 0%, Julian mengalami kegilaan total (*Ending 5: Open the Gates*).
 - **Distorsi Teks Visual:** Saat Sanity menurun drastis, terminal mengalami halusinasi visual, glitch teks karakter, dan gangguan mental secara acak.
-- **Meta-Narrative New Game+ (NG+):** Tamatkan Ending 1 (*Ashes of Salvation*) dan Ending 2 (*The Half-Hollow*) untuk membuka fitur ingatan temporal siklus sebelumnya, memungkinkan Julian mengubah takdir dan meraih *True Ending*.
+- **Meta-Narrative New Game+ (NG+):** Opsi New Game+ disembunyikan sepenuhnya dari menu hingga pemain menamatkan Ending 1 (*Ashes of Salvation*) dan Ending 2 (*The Half-Hollow*). Setelah terbuka, pemain dapat memanfaatkan memori masa lalu untuk meraih *True Ending*.
 
 ---
 
@@ -107,10 +110,11 @@ Pemain dapat mengoperasikan terminal dengan **Tombol Panah / Hotkey** maupun tet
 
 ## 5. Alur Bab & Skenario Cerita
 
-Permainan terbagi ke dalam 5 Chapter berurutan (Januari s/d Mei 2053):
+Permainan terbagi ke dalam 6 Chapter berurutan (Prolog Desember 2052 s/d Mei 2053):
 
 | Chapter | Bulan | Judul Bab | Kuota Serum | Dilema Kunci & Pasien |
 |:---:|:---:|---|:---:|---|
+| **0** | Des 2052 | Prolog: Sumpah di Balik Kaca | 1 Dosis | **Wawancara Direktur Thorne** & **Tutorial Marcus Boyd (#0001 - 22%)**. Menetapkan motivasi Julian menyelamatkan Alice, menguji ketegasan moral, dan mempelajari kontrol triase. |
 | **1** | Jan 2053 | Prosedur Standar | 3 Dosis | **Arthur Pendelton (#0104 - 82%)** vs **Nadia Lindqvist (#0105 - 18%)**. Belajar menolak tangisan pasien yang melewati ambang batas medis 45%. |
 | **2** | Feb 2053 | Harga Sebuah Nyawa | 2 Dosis | **Damian Kerr (#0211 - 64%)** menawarkan suap 5.000 CR + ancaman vs **Ibu Sarah Jenkins (#0212 - 12%)**, guru teladan. Memilih antara uang darah atau integritas moral. |
 | **3** | Mar 2053 | Retakan di Dinding | 2 Dosis | Tragedi jebolnya Sayap Timur dan kematian Thomas di radio. Pemrosesan **Letnan Meyer (#0301)** & **Clara Pendelton (#0302)**. Alice mulai mengalami kaku jari tangan. |

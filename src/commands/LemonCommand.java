@@ -34,7 +34,9 @@ public class LemonCommand implements TerminalCommand {
         state.getPlayer().incrementLemonsExecuted();
 
         int sanityLoss = 5;
-        if (p.getSubjectId().equals("#0212")) { // Sarah Jenkins burned!
+        if (p.getSubjectId().equals("#0001")) { // Marcus Boyd in tutorial
+            sanityLoss = 10;
+        } else if (p.getSubjectId().equals("#0212")) { // Sarah Jenkins burned!
             sanityLoss = 30;
         } else if (p.getLignificationPercentage() <= 45) { // Below 45% threshold: salvageable human burned!
             sanityLoss = 15;
@@ -44,12 +46,21 @@ public class LemonCommand implements TerminalCommand {
 
         StringBuilder sb = new StringBuilder();
         sb.append(ConsoleFormatter.alert("\n========================================================================\n"));
-        sb.append(ConsoleFormatter.alert(" [PLASMA INCINERATOR ACTIVATED // 1.200°C CHAMBER PURGE]\n"));
+        sb.append(ConsoleFormatter.alert(" [PLASMA INCINERATOR ACTIVATED // 1.200 C CHAMBER PURGE]\n"));
         sb.append(ConsoleFormatter.alert("========================================================================\n"));
         sb.append(ConsoleFormatter.narrative(String.format("Katup bahan bakar terbuka ke bilik %s.\n", p.getIsolationChamber())));
         sb.append(ConsoleFormatter.faint("Suara jeritan teredam dinding baja kedap suara saat nyala api plasma membakar tubuh " + p.getName() + "...\n"));
         sb.append(ConsoleFormatter.color(String.format("[SUBJECT %s PURGED. BIOMASS REDUCED TO ASH. SANITY -%d]\n", p.getSubjectId(), sanityLoss), ConsoleFormatter.BRIGHT_RED));
         sb.append(ConsoleFormatter.alert("========================================================================"));
+
+        if (p.getSubjectId().equals("#0001")) {
+            sb.append(ConsoleFormatter.alert("\n\n[KOMENTAR DIREKTUR MARCUS THORNE]:\n"));
+            sb.append(ConsoleFormatter.system("\"Kau membakar relawan simulasi yang lignifikasinya hanya 22%? Kejam dan pemborosan serum...\n" +
+                "Namun di benteng ini, kelebihan kehati-hatian lebih bisa ditoleransi daripada kebocoran infeksi.\n" +
+                "Kontrakmu tetap kusetujui, tapi ingat: kuota serummu di lapangan sesungguhnya sangat terbatas!\"\n\n"));
+            sb.append(ConsoleFormatter.narrative("[TRANSFER GAJI MASUK]: 1.200 CR dikreditkan ke rekeningmu demi Alice.\n"));
+            sb.append(ConsoleFormatter.phosphor("Tekan [X] (NEXT) untuk menyelesaikan sesi prolog dan melanjutkan ke Januari 2053.\n"));
+        }
 
         // Check if sanity hits 0
         if (state.getPlayer().getSanity() <= 0) {

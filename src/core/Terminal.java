@@ -32,7 +32,7 @@ public class Terminal {
         System.out.println(ConsoleFormatter.system("[BOOTING SECURE FIRMWARE v2.0.53]..."));
         System.out.println(ConsoleFormatter.narrative("AUTHENTICATING BIOMETRIC IMPRINT... "));
         System.out.println(ConsoleFormatter.system(String.format("OPERATOR VERIFIED: %s (%s)", player.getOperatorId(), player.getName())));
-        System.out.println(ConsoleFormatter.phosphor("INCINERATOR SYSTEM: READY [1,200°C PLASMA CHAMBER]"));
+        System.out.println(ConsoleFormatter.phosphor("INCINERATOR SYSTEM: READY [1,200 C PLASMA CHAMBER]"));
         System.out.println(ConsoleFormatter.phosphor("PNEUMATIC INJECTOR: CALIBRATED"));
         if (isNgPlus) {
             System.out.println(ConsoleFormatter.alert(">>> MEMORI TEMPORAL SIKLUS SEBELUMNYA TERHUBUNG (NEW GAME+) <<<"));
@@ -69,7 +69,7 @@ public class Terminal {
                 case LEMONED -> ConsoleFormatter.alert("[DIMUSNAHKAN]");
                 case TRANSFERRED -> ConsoleFormatter.color("[DITRANSFER]", ConsoleFormatter.YELLOW);
             };
-            System.out.println(String.format("  • %-7s | %-24s | Usia: %2d | Bilik: %-8s | %s",
+            System.out.println(String.format("  * %-7s | %-24s | Usia: %2d | Bilik: %-8s | %s",
                 p.getSubjectId(), p.getName(), p.getAge(), p.getIsolationChamber(), statusMarker));
         }
         System.out.println(ConsoleFormatter.faint("Ketik 'INSPECT [#ID]' atau 'SCAN_VITALS [#ID]' untuk analisis. Ketik 'HELP' untuk panduan."));
@@ -96,6 +96,7 @@ public class Terminal {
     }
 
     public void displayEnding(Ending ending, Player player) {
+        ConsoleFormatter.clearScreen();
         ConsoleFormatter.printDivider('#', 72, ConsoleFormatter.BRIGHT_RED);
         System.out.println(ConsoleFormatter.color(String.format("          === ENDING %d: %s ===",
             ending.getType().getId(), ending.getType().getTitle().toUpperCase()), ConsoleFormatter.BRIGHT_YELLOW));
@@ -114,12 +115,12 @@ public class Terminal {
         System.out.println();
 
         System.out.println(ConsoleFormatter.system("  [REKAPITULASI PROFIL AKHIR OPERATOR]:"));
-        System.out.println(ConsoleFormatter.narrative(String.format("   • Total Pasien Diselamatkan (APPROVE) : %d", player.getApprovesDone())));
-        System.out.println(ConsoleFormatter.narrative(String.format("   • Total Pasien Dimusnahkan (LEMON)    : %d", player.getLemonsExecuted())));
-        System.out.println(ConsoleFormatter.narrative(String.format("   • Total Suap Diterima                : %d kali", player.getBribesAccepted())));
-        System.out.println(ConsoleFormatter.narrative(String.format("   • Pasien Dijual ke Sindikat          : %d subjek", player.getTransfersDone())));
-        System.out.println(ConsoleFormatter.narrative(String.format("   • Sisa Kewarasan Akhir (Sanity)      : %d%%", player.getSanity())));
-        System.out.println(ConsoleFormatter.narrative(String.format("   • Saldo Kredit Terkumpul             : %d CR", player.getCredits())));
+        System.out.println(ConsoleFormatter.narrative(String.format("   * Total Pasien Diselamatkan (APPROVE) : %d", player.getApprovesDone())));
+        System.out.println(ConsoleFormatter.narrative(String.format("   * Total Pasien Dimusnahkan (LEMON)    : %d", player.getLemonsExecuted())));
+        System.out.println(ConsoleFormatter.narrative(String.format("   * Total Suap Diterima                : %d kali", player.getBribesAccepted())));
+        System.out.println(ConsoleFormatter.narrative(String.format("   * Pasien Dijual ke Sindikat          : %d subjek", player.getTransfersDone())));
+        System.out.println(ConsoleFormatter.narrative(String.format("   * Sisa Kewarasan Akhir (Sanity)      : %d%%", player.getSanity())));
+        System.out.println(ConsoleFormatter.narrative(String.format("   * Saldo Kredit Terkumpul             : %d CR", player.getCredits())));
         ConsoleFormatter.printDivider('#', 72, ConsoleFormatter.BRIGHT_RED);
     }
 }

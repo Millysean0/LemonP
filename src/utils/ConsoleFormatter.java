@@ -60,6 +60,49 @@ public class ConsoleFormatter {
         return color(text, GRAY);
     }
 
+    /**
+     * Clears the terminal screen completely.
+     * Uses OS native command on Windows ('cls') and ANSI escape sequence on POSIX.
+     */
+    public static void clearScreen() {
+        try {
+            if (System.getProperty("os.name").toLowerCase().contains("win")) {
+                new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
+            } else {
+                System.out.print("\033[H\033[2J");
+                System.out.flush();
+            }
+        } catch (Exception e) {
+            System.out.print("\033[H\033[2J");
+            System.out.flush();
+        }
+    }
+
+    /**
+     * Prints text with a subtle pacing effect for immersive storytelling.
+     */
+    public static void typewrite(String text, int delayMs) {
+        if (text == null) return;
+        for (char c : text.toCharArray()) {
+            System.out.print(c);
+            if (delayMs > 0) {
+                try {
+                    Thread.sleep(delayMs);
+                } catch (InterruptedException ignored) {}
+            }
+        }
+        System.out.println();
+    }
+
+    public static void pause(java.util.Scanner scanner, String prompt) {
+        if (prompt != null && !prompt.isEmpty()) {
+            System.out.print(phosphor(prompt));
+        }
+        if (scanner != null && scanner.hasNextLine()) {
+            scanner.nextLine();
+        }
+    }
+
     public static void printDivider(char ch, int length, String ansiColor) {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < length; i++) {

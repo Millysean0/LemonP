@@ -27,6 +27,7 @@ public class CommandProcessor {
         registerCommand(new StatusCommand());
         registerCommand(new HelpCommand());
         registerCommand(new NotesCommand());
+        registerCommand(new SaveCommand());
 
         // NG+ exclusive commands
         registerCommand(new WarnEvacCommand());

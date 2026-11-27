@@ -32,19 +32,20 @@ public class NotesMenu {
 
         boolean inMenu = true;
         while (inMenu) {
+            ConsoleFormatter.clearScreen();
             ConsoleFormatter.printHeader("MENU CATATAN & ARSIP DOKUMEN OPERATOR #04-K");
             System.out.println(ConsoleFormatter.narrative("Gunakan [W / S] atau [Panah Atas / Bawah] untuk navigasi. Tekan [Enter] untuk buka."));
             System.out.println(ConsoleFormatter.faint("Tekan [ESC / B / Q] untuk kembali ke meja triase.\n"));
 
             for (int i = 0; i < categories.length; i++) {
                 if (i == selectedCategory) {
-                    System.out.println(ConsoleFormatter.phosphor(String.format("  ▶ [%s] ◀", categories[i])));
+                    System.out.println(ConsoleFormatter.phosphor(String.format("  > [%s] <", categories[i])));
                 } else {
                     System.out.println(ConsoleFormatter.faint(String.format("    %s", categories[i])));
                 }
             }
             ConsoleFormatter.printDivider('-', 72, ConsoleFormatter.GREEN);
-            System.out.print(ConsoleFormatter.phosphor("PILIHAN NAVIGASI [↑/↓/1-4/Enter/B]: "));
+            System.out.print(ConsoleFormatter.phosphor("PILIHAN NAVIGASI [W/S/1-4/Enter/B]: "));
 
             String input = terminal.readInput();
             if (input == null) break;
@@ -93,6 +94,7 @@ public class NotesMenu {
         boolean viewing = true;
 
         while (viewing) {
+            ConsoleFormatter.clearScreen();
             ConsoleFormatter.printHeader("ARSIP REKAM MEDIS PASIEN");
             System.out.println(ConsoleFormatter.faint("Pilih pasien dengan [W / S / Panah], tekan [Enter] untuk detail, [B] kembali.\n"));
 
@@ -106,7 +108,7 @@ public class NotesMenu {
                 };
 
                 if (i == selected) {
-                    System.out.println(ConsoleFormatter.phosphor(String.format("  ▶ [%s] %-22s | Bilik: %-8s | Infeksi: %2d%% | %s",
+                    System.out.println(ConsoleFormatter.phosphor(String.format("  > [%s] %-22s | Bilik: %-8s | Infeksi: %2d%% | %s",
                         p.getSubjectId(), p.getName(), p.getIsolationChamber(), p.getLignificationPercentage(), statusStr)));
                 } else {
                     System.out.println(String.format("    [%s] %-22s | Bilik: %-8s | Infeksi: %2d%% | %s",
@@ -114,7 +116,7 @@ public class NotesMenu {
                 }
             }
             ConsoleFormatter.printDivider('-', 72, ConsoleFormatter.GREEN);
-            System.out.print(ConsoleFormatter.phosphor("PILIH PASIEN [↑/↓/Enter/B]: "));
+            System.out.print(ConsoleFormatter.phosphor("PILIH PASIEN [W/S/Enter/B]: "));
 
             String input = terminal.readInput();
             if (input == null) break;
@@ -138,6 +140,7 @@ public class NotesMenu {
     }
 
     private void displaySinglePatientDetail(Patient p) {
+        ConsoleFormatter.clearScreen();
         ConsoleFormatter.printHeader("DETAIL BERKAS PASIEN: " + p.getSubjectId());
         System.out.println(ConsoleFormatter.system("NAMA SUBJEK        : " + p.getName()));
         System.out.println(ConsoleFormatter.narrative(String.format("USIA / PEKERJAAN   : %d Tahun / %s", p.getAge(), p.getOccupation())));
@@ -159,6 +162,7 @@ public class NotesMenu {
     }
 
     private void showAliceLetters() {
+        ConsoleFormatter.clearScreen();
         ConsoleFormatter.printHeader("ARSIP PESAN & SURAT DARI ALICE MERCER");
         int currentCh = state.getCurrentChapterIndex();
 
@@ -179,6 +183,7 @@ public class NotesMenu {
     }
 
     private void showConfidentialComms() {
+        ConsoleFormatter.clearScreen();
         ConsoleFormatter.printHeader("ARSIP TRANSMISI RAHASIA & INTEL MILITER");
         int currentCh = state.getCurrentChapterIndex();
 
@@ -200,6 +205,7 @@ public class NotesMenu {
     }
 
     private void showMedicalHandbook() {
+        ConsoleFormatter.clearScreen();
         ConsoleFormatter.printHeader("BUKU PANDUAN PATOLOGI 'TIMBER HEART' & PROTOKOL LEMON");
         System.out.println(ConsoleFormatter.system("PENERBIT : KEMENTERIAN KESEHATAN & VESPERA-BIOTECH // CLASSIFIED"));
         System.out.println(ConsoleFormatter.narrative(

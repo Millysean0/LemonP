@@ -44,7 +44,15 @@ public class ApproveCommand implements TerminalCommand {
         sb.append(ConsoleFormatter.faint("SISA KUOTA SERUM BULAN INI: " + currentChapter.getRemainingSerumQuota() + " DOSIS\n"));
 
         // Special effects based on patient
-        if (p.getSubjectId().equals("#0211")) { // Damian Kerr (VIP bribe)
+        if (p.getSubjectId().equals("#0001")) { // Marcus Boyd (Prologue Tutorial)
+            sb.append(ConsoleFormatter.phosphor("\n[EVALUASI DIREKTUR MARCUS THORNE]:\n"));
+            sb.append(ConsoleFormatter.system("\"Keputusan tepat, Mercer. Lignifikasi 22% berhasil dinetralkan.\n" +
+                "Kau terbukti mampu mematuhi batas ambang regulasi 45% dengan disiplin sains.\n" +
+                "Sertifikasimu disahkan. Selamat datang di Sektor 04, Petugas Triase #04-K.\"\n\n"));
+            sb.append(ConsoleFormatter.narrative("[TRANSFER GAJI MASUK]: 1.200 CR telah ditransfer ke rekeningmu.\n" +
+                "Paket darurat Filter Udara HEPA-9 telah dikirimkan ke Alice di Distrik Luar.\n"));
+            sb.append(ConsoleFormatter.phosphor("Tekan [X] (NEXT) untuk menyelesaikan sesi prolog dan memulai tugas triase resmi Januari 2053.\n"));
+        } else if (p.getSubjectId().equals("#0211")) { // Damian Kerr (VIP bribe)
             VIPPatient vip = (VIPPatient) p;
             state.getPlayer().incrementBribesAccepted();
             state.getPlayer().addCredits(vip.getBribeAmount());

@@ -18,20 +18,26 @@ public class Game {
     private GameState state;
     private CommandProcessor commandProcessor;
     private ActionPanel actionPanel;
+    private boolean isLoadedGame;
 
     public Game() {
-        this(false, new java.util.Scanner(System.in));
+        this(false, false, new java.util.Scanner(System.in));
     }
 
     public Game(boolean isNewGamePlus) {
-        this(isNewGamePlus, new java.util.Scanner(System.in));
+        this(isNewGamePlus, false, new java.util.Scanner(System.in));
     }
 
     public Game(boolean isNewGamePlus, java.util.Scanner scanner) {
-        initGame(isNewGamePlus, scanner);
+        this(isNewGamePlus, false, scanner);
     }
 
-    public void initGame(boolean isNewGamePlus, java.util.Scanner scanner) {
+    public Game(boolean isNewGamePlus, boolean loadSave, java.util.Scanner scanner) {
+        this.isLoadedGame = loadSave;
+        initGame(isNewGamePlus, loadSave, scanner);
+    }
+
+    public void initGame(boolean isNewGamePlus, boolean loadSave, java.util.Scanner scanner) {
         this.terminal = new Terminal(scanner);
         this.player = new Player("Julian Mercer", "#04-K");
         if (isNewGamePlus) {
@@ -48,18 +54,46 @@ public class Game {
             state.addCompletedEnding(et);
         }
 
-        // Add 5 narrative chapters in chronological order
+        // Add Prologue + 5 narrative chapters in chronological order
+        state.addChapter(new Chapter0Prologue());
         state.addChapter(new Chapter1January());
         state.addChapter(new Chapter2February());
         state.addChapter(new Chapter3March());
         state.addChapter(new Chapter4April());
         state.addChapter(new Chapter5May());
+
+        // Restore active save state if requested
+        if (loadSave) {
+            SaveManager.loadActiveGame(this.state);
+        }
     }
 
     public void start() {
-        terminal.displayBootSequence(player, state.isNewGamePlus());
-
         int lastChapterIndex = -1;
+
+        if (!isLoadedGame) {
+            ConsoleFormatter.clearScreen();
+            terminal.displayBootSequence(player, state.isNewGamePlus());
+            System.out.print(ConsoleFormatter.phosphor("\nTekan [Enter] untuk membuka terminal triase Sektor 04..."));
+            terminal.readInput();
+            ConsoleFormatter.clearScreen();
+        } else {
+            lastChapterIndex = state.getCurrentChapterIndex();
+            ConsoleFormatter.clearScreen();
+            System.out.println(ConsoleFormatter.phosphor(ConsoleFormatter.getBootBanner()));
+            System.out.println(ConsoleFormatter.system("[MEMUAT DATA PENYIMPANAN AKTIF...]"));
+            System.out.println(ConsoleFormatter.phosphor("OPERATOR : " + player.getOperatorId() + " (" + player.getName() + ")"));
+            Chapter cur = state.getCurrentChapter();
+            if (cur != null) {
+                System.out.println(ConsoleFormatter.narrative("POSISI   : " + cur.getTitle() + " (" + cur.getMonthYear() + ")"));
+            }
+            System.out.println(ConsoleFormatter.phosphor(String.format("STATUS   : SANITY %d%% | DANA %d CR | KUOTA SERUM %d DOSIS",
+                player.getSanity(), player.getCredits(), cur != null ? cur.getRemainingSerumQuota() : 0)));
+            System.out.println(ConsoleFormatter.system("[PROGRESS BERHASIL DIMUAT LENGKAP]"));
+            System.out.print(ConsoleFormatter.phosphor("\nTekan [Enter] untuk melanjutkan tugas di bilik triase..."));
+            terminal.readInput();
+            ConsoleFormatter.clearScreen();
+        }
 
         while (!state.isGameOver()) {
             Chapter currentChapter = state.getCurrentChapter();
@@ -71,10 +105,20 @@ public class Game {
             if (state.getCurrentChapterIndex() != lastChapterIndex) {
                 lastChapterIndex = state.getCurrentChapterIndex();
                 currentChapter.onChapterStart(state);
-                terminal.displayChapterIntro(currentChapter, player);
+                ConsoleFormatter.clearScreen();
+
+                if (currentChapter instanceof Chapter0Prologue ch0) {
+                    ch0.playPrologueInterview(terminal, player);
+                } else {
+                    terminal.displayChapterIntro(currentChapter, player);
+                    System.out.print(ConsoleFormatter.phosphor("\nTekan [Enter] untuk masuk ke ruang bilik isolasi..."));
+                    terminal.readInput();
+                }
+                ConsoleFormatter.clearScreen();
             }
 
-            // Display interactive action panel with focused patient selector & highlighted choices
+            // Clear screen and display interactive action panel with focused patient selector & highlighted choices
+            ConsoleFormatter.clearScreen();
             actionPanel.displayPanel(state);
 
             // Check if Sanity hit 0
@@ -108,7 +152,12 @@ public class Game {
             // Process command through CommandProcessor
             var result = commandProcessor.processInput(state, resolvedCmd);
             if (result.getMessage() != null && !result.getMessage().isEmpty()) {
+                ConsoleFormatter.clearScreen();
                 System.out.println(result.getMessage());
+                if (!state.isGameOver() && !state.isChapterTransitionPending()) {
+                    System.out.print(ConsoleFormatter.phosphor("\nTekan [Enter] untuk kembali ke meja triase..."));
+                    terminal.readInput();
+                }
             }
 
             // Check if Chapter 5 climax triggers an ending
@@ -126,8 +175,6 @@ public class Game {
                 int nextIndex = state.getCurrentChapterIndex() + 1;
                 if (nextIndex < state.getChapters().size()) {
                     state.setCurrentChapterIndex(nextIndex);
-                    ConsoleFormatter.printDivider('=', 72, ConsoleFormatter.GREEN);
-                    System.out.println(ConsoleFormatter.phosphor("\n[MEMUAT ARSIP DAN DAFTAR ISOLASI BULAN BERIKUTNYA...]\n"));
                 } else {
                     // All chapters finished, evaluate ending
                     if (!state.isGameOver()) {
@@ -143,37 +190,44 @@ public class Game {
         if (state.getCurrentEnding() != null) {
             terminal.displayEnding(state.getCurrentEnding(), player);
             SaveManager.saveGame(state.getCompletedEndings(), state.isNewGamePlus());
+            System.out.print(ConsoleFormatter.phosphor("\nTekan [Enter] untuk membuka menu pasca-permainan..."));
+            terminal.readInput();
         }
 
         displayPostGameMenu();
     }
 
     private void displayPostGameMenu() {
-        System.out.println();
+        ConsoleFormatter.clearScreen();
         ConsoleFormatter.printDivider('=', 72, ConsoleFormatter.CYAN);
         System.out.println(ConsoleFormatter.system(">> SESI TERMINAL BERAKHIR <<"));
         boolean ngEligible = SaveManager.isNgPlusEligible() || state.hasUnlockedNgPlusTrueEndingPath();
         if (ngEligible) {
-            System.out.println(ConsoleFormatter.alert("★ NEW GAME+ MODE TELAH TERBUKA! ★"));
+            System.out.println(ConsoleFormatter.alert("* NEW GAME+ MODE TELAH TERBUKA! *"));
             System.out.println(ConsoleFormatter.phosphor("Kau kini dapat memainkan siklus baru dengan membawa memori masa lalu untuk meraih TRUE ENDING: THE FIRST SPRING!"));
-        }
-
-        System.out.println(ConsoleFormatter.narrative("Pilihan:"));
-        System.out.println(ConsoleFormatter.narrative("  1. Mainkan Lagi (Standard Run)"));
-        if (ngEligible) {
+            System.out.println(ConsoleFormatter.narrative("Pilihan:"));
+            System.out.println(ConsoleFormatter.narrative("  1. Mainkan Lagi (Standard Run)"));
             System.out.println(ConsoleFormatter.phosphor("  2. Mainkan Mode NEW GAME+ (True Ending Route)"));
+            System.out.println(ConsoleFormatter.narrative("  3. Keluar ke Desktop"));
+            System.out.print(ConsoleFormatter.phosphor("\nPilihan Anda [1-3]: "));
+        } else {
+            System.out.println(ConsoleFormatter.narrative("Pilihan:"));
+            System.out.println(ConsoleFormatter.narrative("  1. Mainkan Lagi (Standard Run)"));
+            System.out.println(ConsoleFormatter.narrative("  2. Keluar ke Desktop"));
+            System.out.print(ConsoleFormatter.phosphor("\nPilihan Anda [1-2]: "));
         }
-        System.out.println(ConsoleFormatter.narrative("  3. Keluar ke Desktop"));
-        System.out.print(ConsoleFormatter.phosphor("\nPilihan Anda [1/2/3]: "));
 
         String choice = terminal.readInput();
         if (choice != null && choice.trim().equals("2") && ngEligible) {
-            Game nextGame = new Game(true, terminal.getScanner());
+            ConsoleFormatter.clearScreen();
+            Game nextGame = new Game(true, false, terminal.getScanner());
             nextGame.start();
         } else if (choice != null && choice.trim().equals("1")) {
-            Game nextGame = new Game(false, terminal.getScanner());
+            ConsoleFormatter.clearScreen();
+            Game nextGame = new Game(false, false, terminal.getScanner());
             nextGame.start();
         } else {
+            ConsoleFormatter.clearScreen();
             System.out.println(ConsoleFormatter.system("\n[SHUTTING DOWN SYSTEM... GOODBYE, OPERATOR MERCER.]\n"));
         }
     }
