@@ -1,0 +1,108 @@
+package utils;
+
+/**
+ * Handles terminal aesthetics, ANSI color formatting, and ASCII art displays
+ * characteristic of the phosphor green CRT terminal interface.
+ */
+public class ConsoleFormatter {
+    public static final String RESET = "\u001B[0m";
+    public static final String BOLD = "\u001B[1m";
+    public static final String DIM = "\u001B[2m";
+
+    // Colors
+    public static final String GREEN = "\u001B[32m";
+    public static final String BRIGHT_GREEN = "\u001B[92m";
+    public static final String RED = "\u001B[31m";
+    public static final String BRIGHT_RED = "\u001B[91m";
+    public static final String YELLOW = "\u001B[33m";
+    public static final String BRIGHT_YELLOW = "\u001B[93m";
+    public static final String CYAN = "\u001B[36m";
+    public static final String BRIGHT_CYAN = "\u001B[96m";
+    public static final String WHITE = "\u001B[37m";
+    public static final String GRAY = "\u001B[90m";
+
+    // Backgrounds
+    public static final String BG_RED = "\u001B[41m";
+    public static final String BG_BLACK = "\u001B[40m";
+
+    private static boolean enableColors = true;
+
+    public static void setEnableColors(boolean enable) {
+        enableColors = enable;
+    }
+
+    public static String color(String text, String ansiCode) {
+        if (!enableColors) return text;
+        return ansiCode + text + RESET;
+    }
+
+    public static String phosphor(String text) {
+        return color(text, BRIGHT_GREEN);
+    }
+
+    public static String alert(String text) {
+        return color(text, BRIGHT_RED);
+    }
+
+    public static String warning(String text) {
+        return color(text, BRIGHT_YELLOW);
+    }
+
+    public static String system(String text) {
+        return color(text, CYAN);
+    }
+
+    public static String narrative(String text) {
+        return color(text, WHITE);
+    }
+
+    public static String faint(String text) {
+        return color(text, GRAY);
+    }
+
+    public static void printDivider(char ch, int length, String ansiColor) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < length; i++) {
+            sb.append(ch);
+        }
+        System.out.println(color(sb.toString(), ansiColor));
+    }
+
+    public static void printHeader(String title) {
+        printDivider('=', 72, GREEN);
+        System.out.println(color("  [ " + title + " ]", BRIGHT_GREEN));
+        printDivider('=', 72, GREEN);
+    }
+
+    public static void printAlertBox(String title, String content) {
+        printDivider('!', 72, BRIGHT_RED);
+        System.out.println(color("  >>> CRITICAL ALERT: " + title, BRIGHT_RED));
+        System.out.println(color("  " + content, RED));
+        printDivider('!', 72, BRIGHT_RED);
+    }
+
+    public static void printMessageBox(String sender, String message, String color) {
+        printDivider('-', 68, color);
+        System.out.println(ConsoleFormatter.color("  FROM: " + sender, color));
+        printDivider('.', 68, GRAY);
+        for (String line : message.split("\n")) {
+            System.out.println(ConsoleFormatter.color("  " + line, WHITE));
+        }
+        printDivider('-', 68, color);
+    }
+
+    public static String getBootBanner() {
+        return """
+        ========================================================================
+         ____ _____ ____ _____ ___  ____     ___  _  _       _  __
+        / ___| ____/ ___|_   _/ _ \\|  _ \\   / _ \\| || |     | |/ /
+        \\___ \\  _|| |     | || | | | |_) | | | | | || |_ ___| ' / 
+         ___) | |__| |___  | || |_| |  _ <  | |_| |__   _|___| . \\ 
+        |____/|_____\\____| |_| \\___/|_| \\_\\  \\___/   |_|     |_|\\_\\
+        ------------------------------------------------------------------------
+         VESPERA-BIOTECH // SECTOR 04 TRIAGE TERMINAL v2.0.53
+         STATION PROTOCOL: "THE LEMON PROTOCOL" [CONFIDENTIAL // EYES ONLY]
+        ========================================================================
+        """;
+    }
+}

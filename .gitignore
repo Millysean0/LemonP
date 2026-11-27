@@ -1,0 +1,50 @@
+# ==========================================
+# The Lemon Protocol - Git Ignore Configuration
+# ==========================================
+
+# Project Specification & Reference Documents (Requested to ignore)
+PRD.md
+The_Lemon_Protocol_Complete_Script_Bible_v2.docx
+Tugas Mini Project.docx
+
+# Save files & Persistence data
+*.dat
+*.save
+*.sav
+saves/
+save/
+lemon_save.dat
+ngplus_data.dat
+
+# Temporary and dump files
+generate_assets.py
+test_all_endings.py
+script_bible_dump.txt
+*.tmp
+*.log
+__pycache__/
+*.pyc
+
+# Java build artifacts
+bin/
+target/
+out/
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE and Editor settings
+.vscode/
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.nb-gradle/
+build/
+
+# Operating System files
+Thumbs.db
+Desktop.ini
+.DS_Store
