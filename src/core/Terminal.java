@@ -119,7 +119,8 @@ public class Terminal {
         System.out.println(ConsoleFormatter.narrative(String.format("   * Total Pasien Dimusnahkan (LEMON)    : %d", player.getLemonsExecuted())));
         System.out.println(ConsoleFormatter.narrative(String.format("   * Total Suap Diterima                : %d kali", player.getBribesAccepted())));
         System.out.println(ConsoleFormatter.narrative(String.format("   * Pasien Dijual ke Sindikat          : %d subjek", player.getTransfersDone())));
-        System.out.println(ConsoleFormatter.narrative(String.format("   * Sisa Kewarasan Akhir (Sanity)      : %d%%", player.getSanity())));
+        System.out.println(ConsoleFormatter.narrative(String.format("   * Sisa Kewarasan Akhir (Sanity)      : %d%% (%s)", player.getSanity(), player.getSanityLabel())));
+        System.out.println(ConsoleFormatter.narrative(String.format("   * Skor Moralitas Akhir (Morality)     : %+d (%s)", player.getMorality(), player.getMoralityLabel())));
         System.out.println(ConsoleFormatter.narrative(String.format("   * Saldo Kredit Terkumpul             : %d CR", player.getCredits())));
         ConsoleFormatter.printDivider('#', 72, ConsoleFormatter.BRIGHT_RED);
     }

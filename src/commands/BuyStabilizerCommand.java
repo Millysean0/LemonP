@@ -24,6 +24,8 @@ public class BuyStabilizerCommand implements TerminalCommand {
         state.getPlayer().deductCredits(cost);
         state.getPlayer().setHasStabilizerX(true);
         state.setStabilizerPurchased(true);
+        state.getPlayer().modifyMorality(-10);
+        state.log("Membeli Stabilizer-X pasar gelap (-12.000 CR, -10 Moral).");
 
         StringBuilder sb = new StringBuilder();
         sb.append(ConsoleFormatter.warning("\n========================================================================\n"));

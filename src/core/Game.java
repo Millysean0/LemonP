@@ -45,6 +45,7 @@ public class Game {
             this.player.addCredits(2500);
         }
         this.state = new GameState(this.player, isNewGamePlus);
+        this.state.setTerminal(this.terminal);
         this.commandProcessor = new CommandProcessor();
         this.actionPanel = new ActionPanel(this.terminal, this.state);
 

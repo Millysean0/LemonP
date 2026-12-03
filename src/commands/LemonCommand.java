@@ -34,15 +34,21 @@ public class LemonCommand implements TerminalCommand {
         state.getPlayer().incrementLemonsExecuted();
 
         int sanityLoss = 5;
+        int moralDelta = -2;
         if (p.getSubjectId().equals("#0001")) { // Marcus Boyd in tutorial
             sanityLoss = 10;
+            moralDelta = -10;
         } else if (p.getSubjectId().equals("#0212")) { // Sarah Jenkins burned!
             sanityLoss = 30;
+            moralDelta = -25;
         } else if (p.getLignificationPercentage() <= 45) { // Below 45% threshold: salvageable human burned!
             sanityLoss = 15;
+            moralDelta = -15;
         }
 
+        state.getPlayer().modifyMorality(moralDelta);
         state.getPlayer().modifySanity(-sanityLoss);
+        state.log(String.format("LEMON %s (%s) -> Sanity -%d, Moral %+d.", p.getSubjectId(), p.getName(), sanityLoss, moralDelta));
 
         StringBuilder sb = new StringBuilder();
         sb.append(ConsoleFormatter.alert("\n========================================================================\n"));

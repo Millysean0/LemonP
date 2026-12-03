@@ -14,6 +14,7 @@ public class MsgAliceCommand implements TerminalCommand {
         }
 
         chapter.setAliceMessageRead(true);
+        state.log("Membaca surat pribadi Alice (Chapter " + chapter.getChapterNumber() + ").");
 
         StringBuilder sb = new StringBuilder();
         sb.append(ConsoleFormatter.phosphor("\n================= [ TERMINAL PRIBADI // ENCRYPTED P2P ] ================\n"));

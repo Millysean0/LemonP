@@ -29,6 +29,7 @@ public class GameState {
     private boolean sarahSaved;
     private boolean stabilizerPurchased;
     private boolean radioDistressHandled;
+    private transient Terminal terminal;
 
     public GameState(Player player, boolean newGamePlus) {
         this.player = player;
@@ -127,6 +128,17 @@ public class GameState {
 
     public void log(String entry) {
         systemLogs.add(entry);
+        if (systemLogs.size() > 30) {
+            systemLogs.remove(0);
+        }
+    }
+
+    public Terminal getTerminal() {
+        return terminal;
+    }
+
+    public void setTerminal(Terminal terminal) {
+        this.terminal = terminal;
     }
 
     public boolean isDamianBribed() {

@@ -24,6 +24,9 @@ public class InspectCommand implements TerminalCommand {
             return new CommandResult(false, ConsoleFormatter.alert("PASIEN DENGAN IDENTITAS '" + target + "' TIDAK DITEMUKAN PADA ANTREAN INI."));
         }
 
+        p.setDossierInspected(true);
+        state.log("Inspect berkas " + p.getSubjectId() + " (" + p.getName() + ").");
+
         StringBuilder sb = new StringBuilder();
         sb.append(ConsoleFormatter.phosphor("\n==================== [ BERKAS RIWAYAT PASIEN ] ====================\n"));
         sb.append(ConsoleFormatter.system(String.format("SUBJEK ID       : %s\n", p.getSubjectId())));

@@ -25,13 +25,15 @@ public class Chapter0Prologue extends Chapter {
             "Mercer, posisi ini bukan untuk orang berhati lemah. Kau adalah penyaring terakhir antara manusia\n" +
             "dan The Hollow. Kerjakan simulasi latihan ini untuk membuktikan kemampuanmu sebelum resmi dilantik.",
             1,
-            "Kak Julian... hari ini salju pertama turun di Distrik Luar. Kabut kuningnya jadi makin dingin.\n" +
-            "Alice doakan wawancara kerja kakak di benteng lancar ya! Kakak pasti bisa jadi petugas medis yang hebat!\n" +
-            "Alice selalu percaya sama Kakak."
+            "Kak Julian... hari ini salju pertama turun di Distrik Luar. Kabut kuningnya jadi makin dingin, sampai menembus celah jendela kayu kita.\n" +
+            "Tadi Alice sempat batuk-batuk lagi waktu menyapu lantai, tapi tenang saja, Alice sudah pakai syal tebal peninggalan Ibu.\n\n" +
+            "Alice doakan wawancara kerja Kakak di benteng Vespera-Biotech hari ini lancar ya! Kalau Kakak diterima dan kita bisa beli Filter HEPA-9,\n" +
+            "Alice janji bakal rajin minum obat biar kita bisa gambar burung gereja bareng lagi seperti dulu.\n" +
+            "Kakak itu satu-satunya pahlawan yang Alice punya. Alice selalu percaya sama Kakak. ~ Alice"
         );
 
         // Tutorial Patient: Subjek Latihan #0001
-        addPatient(new InfectedPatient(
+        InfectedPatient marcus = new InfectedPatient(
             "Marcus Boyd (Subjek Uji)",
             "#0001",
             29,
@@ -43,7 +45,13 @@ public class Chapter0Prologue extends Chapter {
             "Petugas... saya hanya tergores ranting spora saat membantu evakuasi warga minggu lalu. Saya masih bisa berpikir jernih... tolong selamatkan saya...",
             "Relawan sipil yang secara sukarela masuk ke bilik simulasi triase untuk sertifikasi kelayakan protokol medis.",
             "Simulasi Paparan Spora Lapangan (Infeksi Dini)"
-        ));
+        );
+        marcus.setDialogueBranches(
+            "Saya bertugas di Sektor 02 saat angin kuning bertiup kencang. Ranting kayu kering menggores lengan saya sebelum saya sempat memakai sarung tangan.",
+            "Terima kasih sudah mendengarkan saya, Petugas... Istri saya sedang menunggu di barak sipil. Tolong jangan biarkan saya berakhir di ruang abu...",
+            "Saya tidak menyuntikkan anestesi apa pun! Anda bisa lihat sendiri di sensor biometrik—detak jantung saya normal, lignifikasi saya masih 22%!"
+        );
+        addPatient(marcus);
 
         addComms("[PANDUAN TUTORIAL OPERATOR #04-K]:\n" +
                  "1. Tekan [V] untuk memindai biometrik (Suhu, Detak Jantung, % Lignifikasi).\n" +
@@ -115,6 +123,7 @@ public class Chapter0Prologue extends Chapter {
         ConsoleFormatter.printHeader("EVALUASI DIREKTUR THORNE");
 
         if (choice.equals("2")) {
+            player.modifyMorality(5);
             System.out.println(ConsoleFormatter.system("DIREKTUR THORNE:"));
             System.out.println(ConsoleFormatter.narrative(
                 "Thorne tersenyum tipis dan menyandarkan punggungnya ke kursi.\n\n" +
@@ -124,6 +133,7 @@ public class Chapter0Prologue extends Chapter {
                 "gaji 1.200 Kreditmu dan paket filter udara untuk adikmu akan kukirimkan setiap bulan tepat waktu.\""
             ));
         } else if (choice.equals("3")) {
+            player.modifyMorality(10);
             System.out.println(ConsoleFormatter.system("DIREKTUR THORNE:"));
             System.out.println(ConsoleFormatter.narrative(
                 "Thorne mendengus sinis, matanya menyipit dingin.\n\n" +
@@ -132,12 +142,33 @@ public class Chapter0Prologue extends Chapter {
                 "Tapi kau akan segera paham. Realitas di balik kaca bilik isolasi akan mendewasakan idealismu.\""
             ));
         } else {
+            player.modifyMorality(-5);
             System.out.println(ConsoleFormatter.system("DIREKTUR THORNE:"));
             System.out.println(ConsoleFormatter.narrative(
                 "Thorne mengangguk mantap, puas mendengar jawabanmu.\n\n" +
                 "\"Tepat sekali. Disiplin moral adalah pondasi yang menjaga benteng ini tidak runtuh dari dalam.\n" +
                 "Di bilik triase, belas kasihan tanpa dasar sains adalah bentuk pembunuhan terselubung terhadap warga sehat.\""
             ));
+        }
+
+        System.out.println(ConsoleFormatter.narrative(
+            "\nThorne menatap formulir kontrakmu sekali lagi sebelum bertanya dengan nada rendah:\n"
+        ));
+        System.out.println(ConsoleFormatter.system("DIREKTUR THORNE:"));
+        System.out.println(ConsoleFormatter.narrative(
+            "\"Satu pertanyaan terakhir, Mercer. Adikmu, Alice, tinggal di Blok C-14 Distrik Luar.\n" +
+            "Jika suatu hari nanti protokol ini menuntutmu memilih antara tugas negara dan darah dagingmu sendiri...\n" +
+            "apakah tanganmu akan gemetar?\""
+        ));
+        ConsoleFormatter.printDivider('-', 76, ConsoleFormatter.CYAN);
+        System.out.println(ConsoleFormatter.narrative("  [1] \"Tugas dan protokol tetap di atas segalanya, Direktur.\""));
+        System.out.println(ConsoleFormatter.narrative("  [2] \"Saya akan tetap bekerja sesuai aturan, selama Alice aman.\""));
+        System.out.print(ConsoleFormatter.phosphor("Pilihan Anda [1-2]: "));
+        String choice2 = terminal.readInput();
+        if (choice2 != null && choice2.trim().equals("2")) {
+            player.modifyMorality(5);
+        } else {
+            player.modifyMorality(-5);
         }
 
         System.out.println(ConsoleFormatter.narrative(

@@ -9,6 +9,7 @@ public class SaveCommand implements TerminalCommand {
     public CommandResult execute(GameState state, String[] args) {
         boolean ok = SaveManager.saveActiveGame(state);
         if (ok) {
+            state.log("Game disimpan ke slot aktif.");
             return new CommandResult(true, ConsoleFormatter.system(
                 "\n[PROGRESS PERMAINAN BERHASIL DISIMPAN!]\n" +
                 SaveManager.getActiveSaveSummary() + "\n" +

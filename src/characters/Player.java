@@ -7,6 +7,7 @@ package characters;
 public class Player extends Character {
     private String operatorId;
     private int sanity;
+    private int morality;
     private int credits;
     private int corruptionLevel;
     private int bribesAccepted;
@@ -22,6 +23,7 @@ public class Player extends Character {
         super(name, "Triage Medical Officer", "Former cellular pathologist assigned to Sector 04 Triage Terminal.");
         this.operatorId = operatorId;
         this.sanity = 100;
+        this.morality = 0;
         this.credits = 1200;
         this.corruptionLevel = 0;
         this.bribesAccepted = 0;
@@ -52,6 +54,42 @@ public class Player extends Character {
 
     public void modifySanity(int delta) {
         setSanity(this.sanity + delta);
+    }
+
+    public String getSanityLabel() {
+        if (sanity >= 75) return "STABIL";
+        if (sanity >= 50) return "TERGUNCANG";
+        if (sanity >= 25) return "HALUSINASI";
+        if (sanity > 0) return "KRITIS";
+        return "HANCUR";
+    }
+
+    public int getMorality() {
+        return morality;
+    }
+
+    public void setMorality(int morality) {
+        this.morality = Math.max(-100, Math.min(100, morality));
+    }
+
+    /**
+     * Adjusts morality (-100..+100) and couples extreme moral choices to Sanity.
+     */
+    public void modifyMorality(int delta) {
+        setMorality(this.morality + delta);
+        if (delta <= -10) {
+            modifySanity(-3);
+        } else if (delta >= 10) {
+            modifySanity(2);
+        }
+    }
+
+    public String getMoralityLabel() {
+        if (morality >= 40) return "NURANI MURNI";
+        if (morality >= 15) return "EMPATIK";
+        if (morality > -15) return "PRAGMATIS";
+        if (morality > -40) return "DINGIN";
+        return "KORUP / KEJAM";
     }
 
     public int getCredits() {

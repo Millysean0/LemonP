@@ -3,6 +3,7 @@ package commands;
 import characters.Patient;
 import chapters.Chapter;
 import core.GameState;
+import core.Terminal;
 import utils.ConsoleFormatter;
 import utils.SanityEffects;
 
@@ -24,15 +25,81 @@ public class MonitorCellCommand implements TerminalCommand {
             return new CommandResult(false, ConsoleFormatter.alert("SUBJEK ATAU BILIK '" + target + "' TIDAK TERDETEKSI."));
         }
 
-        StringBuilder sb = new StringBuilder();
-        sb.append(ConsoleFormatter.warning("\n[MENGHUBUNGKAN SENSOR AUDIO & MIKROFON ISOLASI " + p.getIsolationChamber() + "...]\n"));
-        sb.append(ConsoleFormatter.faint("[DESISAN STATIS... SUARA DERIT KAYU DAN NAFAS TERENGAH-ENGAH...]\n"));
-        sb.append(ConsoleFormatter.phosphor("------------------------------------------------------------------------\n"));
-        sb.append(ConsoleFormatter.color(">> " + p.getName().toUpperCase() + " (" + p.getSubjectId() + "):\n", ConsoleFormatter.BRIGHT_GREEN));
-        sb.append(ConsoleFormatter.narrative("\"" + p.getDialogueAudio() + "\"\n"));
-        sb.append(ConsoleFormatter.phosphor("------------------------------------------------------------------------\n"));
-        sb.append(ConsoleFormatter.faint("[AUDIO FEED TERMINATED]"));
+        if (p.getStatus() == Patient.PatientStatus.LEMONED || p.getStatus() == Patient.PatientStatus.TRANSFERRED) {
+            return new CommandResult(true, ConsoleFormatter.faint("\n[INTERKOM MATI]: Bilik " + p.getIsolationChamber() + " sudah kosong."));
+        }
 
+        ConsoleFormatter.clearScreen();
+        ConsoleFormatter.printHeader("INTERKOM BILIK ISOLASI: " + p.getName().toUpperCase() + " (" + p.getSubjectId() + ")");
+        System.out.println(ConsoleFormatter.faint("[DESISAN STATIS... MIKROFON BILIK " + p.getIsolationChamber().toUpperCase() + " AKTIF]\n"));
+        System.out.println(ConsoleFormatter.color(p.getName().toUpperCase() + ":", ConsoleFormatter.BRIGHT_YELLOW));
+        System.out.println(ConsoleFormatter.narrative("\"" + p.getDialogueAudio() + "\"\n"));
+
+        ConsoleFormatter.printDivider('-', 72, ConsoleFormatter.CYAN);
+        System.out.println(ConsoleFormatter.system("PILIH TOPIK OBROLAN DENGAN SUBJEK:"));
+        System.out.println(ConsoleFormatter.narrative("  [1] Tanya kronologi bagaimana ia terpapar spora"));
+        System.out.println(ConsoleFormatter.phosphor("  [2] Tenangkan & tunjukkan empati (+Moral, +Sanity)"));
+        System.out.println(ConsoleFormatter.warning("  [3] Desak & interogasi keras sesuai Protokol (-Moral)"));
+        System.out.println(ConsoleFormatter.faint("  [0] Tutup saluran interkom"));
+        ConsoleFormatter.printDivider('-', 72, ConsoleFormatter.CYAN);
+        System.out.print(ConsoleFormatter.phosphor("Pilihan Dialog [0-3]: "));
+
+        String choice = "0";
+        Terminal term = state.getTerminal();
+        if (args.length >= 2) {
+            choice = args[1].trim();
+        } else if (term != null) {
+            String inp = term.readInput();
+            if (inp != null) choice = inp.trim();
+        }
+
+        String firstName = p.getName().split(" ")[0].toUpperCase();
+        StringBuilder sb = new StringBuilder();
+        sb.append(ConsoleFormatter.phosphor("\n==================== [ TRANSKRIP OBROLAN INTERKOM ] ====================\n"));
+
+        if (choice.equals("1")) {
+            String q = "Ceritakan kronologi bagaimana Anda bisa terinfeksi.";
+            String ans = p.getReplyKronologi();
+            p.addChat("JULIAN", "\"" + q + "\"");
+            p.addChat(firstName, "\"" + ans + "\"");
+            if (!p.isTalkedKronologi()) {
+                p.setTalkedKronologi(true);
+                state.log("Interkom " + p.getSubjectId() + ": Mendengar kronologi paparan.");
+            }
+            sb.append(ConsoleFormatter.system("JULIAN (#04-K): ") + ConsoleFormatter.narrative("\"" + q + "\"\n\n"));
+            sb.append(ConsoleFormatter.color(p.getName().toUpperCase() + ": ", ConsoleFormatter.BRIGHT_YELLOW) + ConsoleFormatter.narrative("\"" + ans + "\"\n"));
+        } else if (choice.equals("2")) {
+            String q = "Tarik napas pelan... saya mendengarkan Anda. Tetaplah tenang.";
+            String ans = p.getReplyEmpati();
+            p.addChat("JULIAN", "\"" + q + "\"");
+            p.addChat(firstName, "\"" + ans + "\"");
+            sb.append(ConsoleFormatter.system("JULIAN (#04-K): ") + ConsoleFormatter.narrative("\"" + q + "\"\n\n"));
+            sb.append(ConsoleFormatter.color(p.getName().toUpperCase() + ": ", ConsoleFormatter.BRIGHT_YELLOW) + ConsoleFormatter.narrative("\"" + ans + "\"\n"));
+            if (!p.isTalkedEmpati()) {
+                p.setTalkedEmpati(true);
+                state.getPlayer().modifyMorality(5);
+                state.getPlayer().modifySanity(2);
+                state.log("Empati ke " + p.getSubjectId() + " (+5 Moral, +2 Sanity).");
+                sb.append(ConsoleFormatter.phosphor("\n[MORALITY +5 | SANITY +2]: Kemanusiaanmu sedikit meredam tekanan ruang isolasi.\n"));
+            }
+        } else if (choice.equals("3")) {
+            String q = "Jangan berbohong pada sensor benteng! Jawab dengan jujur sekarang!";
+            String ans = p.getReplyInterogasi();
+            p.addChat("JULIAN", "\"" + q + "\"");
+            p.addChat(firstName, "\"" + ans + "\"");
+            sb.append(ConsoleFormatter.system("JULIAN (#04-K): ") + ConsoleFormatter.narrative("\"" + q + "\"\n\n"));
+            sb.append(ConsoleFormatter.color(p.getName().toUpperCase() + ": ", ConsoleFormatter.BRIGHT_YELLOW) + ConsoleFormatter.narrative("\"" + ans + "\"\n"));
+            if (!p.isTalkedInterogasi()) {
+                p.setTalkedInterogasi(true);
+                state.getPlayer().modifyMorality(-4);
+                state.log("Interogasi keras " + p.getSubjectId() + " (-4 Moral).");
+                sb.append(ConsoleFormatter.warning("\n[MORALITY -4]: Sikap dinginmu menyingkap ketakutan terdalam subjek.\n"));
+            }
+        } else {
+            sb.append(ConsoleFormatter.faint("[Saluran interkom ditutup oleh Operator #04-K]\n"));
+        }
+
+        sb.append(ConsoleFormatter.phosphor("========================================================================"));
         String output = SanityEffects.applyGlitch(sb.toString(), state.getPlayer().getSanity());
         return new CommandResult(true, output);
     }
@@ -44,7 +111,7 @@ public class MonitorCellCommand implements TerminalCommand {
 
     @Override
     public String getDescription() {
-        return "Dengarkan sensor audio dan mikrofon bilik isolasi secara langsung.";
+        return "Obrol langsung melalui interkom bilik isolasi dengan pilihan dialog.";
     }
 
     @Override

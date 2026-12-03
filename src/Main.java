@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 /**
  * Main application launcher for The Lemon Protocol.
- * Platform: Console / CLI (Java 17+)
+ * Platform: Console / CLI (Java 17+) and Windows Executable.
  */
 public class Main {
     public static void main(String[] args) {
@@ -23,7 +23,10 @@ public class Main {
 
             ConsoleFormatter.clearScreen();
             System.out.println(ConsoleFormatter.phosphor(ConsoleFormatter.getBootBanner()));
-            System.out.println(ConsoleFormatter.system("PILIH MODE INISIASI SISTEM:"));
+            System.out.println(ConsoleFormatter.faint("  Selamat datang di Posko Triase Medis Sektor 04. Nasib benteng dan Alice ada di tanganmu."));
+            ConsoleFormatter.printDivider('=', 84, ConsoleFormatter.GREEN);
+            System.out.println(ConsoleFormatter.system("  MENU UTAMA // PILIH MODE INISIASI:"));
+            ConsoleFormatter.printDivider('-', 84, ConsoleFormatter.GRAY);
 
             int menuIndex = 1;
             int optLoad = -1;
@@ -34,25 +37,26 @@ public class Main {
 
             if (hasSave) {
                 optLoad = menuIndex++;
-                System.out.println(ConsoleFormatter.phosphor(String.format("  %d. Lanjutkan Permainan (Load Game)", optLoad)));
-                System.out.println(ConsoleFormatter.faint(String.format("     -> [%s]", SaveManager.getActiveSaveSummary())));
+                System.out.println(ConsoleFormatter.phosphor(String.format("   [%d] Lanjutkan Permainan (Load Game)", optLoad)));
+                System.out.println(ConsoleFormatter.faint(String.format("       -> %s", SaveManager.getActiveSaveSummary())));
             }
 
             optNewGame = menuIndex++;
-            System.out.println(ConsoleFormatter.narrative(String.format("  %d. Mulai Permainan Baru (Standard Triage Run)", optNewGame)));
+            System.out.println(ConsoleFormatter.narrative(String.format("   [%d] Mulai Permainan Baru (Prolog -> Chapter 1-5)", optNewGame)));
 
             if (ngPlusUnlocked) {
                 optNgPlus = menuIndex++;
-                System.out.println(ConsoleFormatter.alert(String.format("  %d. Mulai NEW GAME+ (Temporal Recall // Unlocks True Ending: The First Spring)", optNgPlus)));
+                System.out.println(ConsoleFormatter.alert(String.format("   [%d] Mulai NEW GAME+ (Temporal Recall // True Ending Route)", optNgPlus)));
             }
 
             optHelp = menuIndex++;
-            System.out.println(ConsoleFormatter.narrative(String.format("  %d. Panduan Panel Kontrol & Special Keys", optHelp)));
+            System.out.println(ConsoleFormatter.narrative(String.format("   [%d] Panduan Kontrol & Mekanisme Sanity/Morality", optHelp)));
 
             optExit = menuIndex++;
-            System.out.println(ConsoleFormatter.narrative(String.format("  %d. Keluar", optExit)));
+            System.out.println(ConsoleFormatter.narrative(String.format("   [%d] Keluar dari Terminal", optExit)));
 
-            System.out.print(ConsoleFormatter.phosphor(String.format("\nMasukkan Pilihan [1-%d]: ", menuIndex - 1)));
+            ConsoleFormatter.printDivider('=', 84, ConsoleFormatter.GREEN);
+            System.out.print(ConsoleFormatter.phosphor(String.format("  Masukkan Pilihan [1-%d]: ", menuIndex - 1)));
 
             String choiceStr = scanner.nextLine().trim();
             int choice = -1;
@@ -64,7 +68,7 @@ public class Main {
                 ConsoleFormatter.clearScreen();
                 Game game = new Game(false, true, scanner);
                 game.start();
-                inMenu = true; // Return to main menu after game finishes
+                inMenu = true;
             } else if (choice == optNewGame) {
                 ConsoleFormatter.clearScreen();
                 Game game = new Game(false, false, scanner);
@@ -77,24 +81,27 @@ public class Main {
                 inMenu = true;
             } else if (choice == optHelp) {
                 ConsoleFormatter.clearScreen();
-                System.out.println(ConsoleFormatter.system("=== PANDUAN PANEL KONTROL & SPECIAL KEYS ==="));
+                ConsoleFormatter.printHeader("PANDUAN KONTROL & MEKANISME TRIASE");
                 System.out.println(ConsoleFormatter.narrative(
                     "Anda adalah Julian Mercer (#04-K), petugas triase medis di Benteng Sektor 04 (tahun 2053).\n" +
-                    "Terminal dilengkapi PANEL PILIHAN TINDAKAN interaktif bergaya Visual Novel:\n\n" +
-                    "  * [W / S] atau [Panah Atas / Bawah] : Sorot pilihan tindakan pada panel\n" +
-                    "  * [Tab / < / >] atau [1 / 2]        : Ganti target bilik pasien\n" +
+                    "Antarmuka terminal dirancang menyerupai pos pemeriksaan karantina:\n\n" +
+                    "  * KIRI POJOK   : Jendela observasi karakter pasien & status bilik.\n" +
+                    "  * SEBELAHNYA   : Kotak obrolan interkom langsung dengan pasien.\n" +
+                    "  * TENGAH       : Detail informasi medis, berkas riwayat, dan log sistem.\n" +
+                    "  * UJUNG KANAN  : Menu tindakan yang digerakkan dengan Arrow / WASD + Enter.\n\n" +
+                    "KONTROL NAVIGASI:\n" +
+                    "  * [W / S] atau [Panah Atas / Bawah] : Gerakkan kursor menu ke atas / bawah\n" +
+                    "  * [A / D] atau [Panah Kiri / Kanan] : Ganti bilik pasien (Kiri / Kanan)\n" +
                     "  * [Enter]                           : Eksekusi tindakan yang sedang disorot [>]\n" +
-                    "  * [N] / [C] (CATATAN)               : Buka Arsip Catatan Medis, Surat Alice, & Intel Rahasia\n" +
-                    "  * [S] (SIMPAN)                      : Simpan kemajuan permainan (Save Game)\n" +
-                    "  * [V] (CHECK VITALS)                : Periksa biometrik & persentase lignifikasi\n" +
-                    "  * [I] (INSPECT)                     : Buka berkas riwayat pasien\n" +
-                    "  * [O] (OBROL / INTERKOM)            : Dengarkan audio bilik isolasi\n" +
-                    "  * [A] (APPROVE)                     : Suntikkan 1 dosis Xylo-Serum (jika <= 45%)\n" +
-                    "  * [L] (LEMON)                       : Aktifkan pembakar plasma 1.200 C (jika > 45%)\n" +
-                    "  * [X] (NEXT)                        : Selesaikan triase & pindah ke bulan berikutnya\n" +
-                    "\n(Catatan: Anda juga tetap dapat mengetikkan perintah teks langsung jika diinginkan).\n"
+                    "  * Shortcut Cepat                    : [V] Vitals | [I] Berkas | [O] Obrol | [E] Approve\n" +
+                    "                                        [L] Lemon  | [N] Catatan | [G] Save  | [X] Next\n\n" +
+                    "MEKANISME SANITY & MORALITY:\n" +
+                    "  * Setiap pilihan dialog, menyelamatkan warga tak bersalah, atau membakar/menyuap\n" +
+                    "    akan memengaruhi Moralitas dan Sanity Meter Anda.\n" +
+                    "  * Jika Sanity menyentuh 0%, Julian akan mengalami kegilaan total (Ending 5).\n" +
+                    "  * Nilai Sanity dan Moralitas menjadi syarat penentu untuk meraih Ending tertentu!\n"
                 ));
-                System.out.print(ConsoleFormatter.phosphor("Tekan Enter untuk kembali ke menu utama..."));
+                System.out.print(ConsoleFormatter.phosphor("Tekan [Enter] untuk kembali ke menu utama..."));
                 scanner.nextLine();
             } else if (choice == optExit) {
                 ConsoleFormatter.clearScreen();

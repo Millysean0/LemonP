@@ -9,9 +9,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Visual Novel-style Action Panel and Story Stage.
- * Focuses screen space on narrative dialogues, biometrics, and emotional transcripts,
- * while providing an intuitive action dock with keyboard shortcuts at the bottom.
+ * That's Not My Neighbor-inspired Triage Terminal Layout:
+ * - Top HUD: Title, Chapter, Patient Tabs, Sanity Meter, Morality Meter, Credits, Serum Quota
+ * - Top-Left Corner: Character Portrait Frame
+ * - Next to Character: Small Intercom Chat Box (Obrolan langsung)
+ * - Center: Detail Informasi (Biometrics, Dossier, System Logs)
+ * - Far Right: Action Menu navigable via Arrow Keys / WASD + Enter + Shortcuts
  */
 public class ActionPanel {
     public static class ActionItem {
@@ -79,46 +82,43 @@ public class ActionPanel {
         Chapter ch = state.getCurrentChapter();
         int chNum = ch != null ? ch.getChapterNumber() : 0;
 
-        list.add(new ActionItem("V", "Periksa Biometrik (Check Vitals)", "SCAN_VITALS %s", true));
-        list.add(new ActionItem("I", "Buka Berkas Riwayat (Inspect Dossier)", "INSPECT %s", true));
-        list.add(new ActionItem("O", "Obrol / Audio Interkom (Monitor Cell)", "MONITOR_CELL %s", true));
-        list.add(new ActionItem("A", "Suntik 1 Dosis Xylo-Serum (Approve)", "APPROVE %s", true));
-        list.add(new ActionItem("L", "Musnahkan dgn Insinerator 1.200 C (LEMON)", "LEMON %s", true));
+        list.add(new ActionItem("V", "Cek Biometrik (Vitals)", "SCAN_VITALS %s", true));
+        list.add(new ActionItem("I", "Buka Berkas (Inspect)", "INSPECT %s", true));
+        list.add(new ActionItem("O", "Obrol / Interkom (Talk)", "MONITOR_CELL %s", true));
+        list.add(new ActionItem("E", "Suntik Serum (Approve)", "APPROVE %s", true));
+        list.add(new ActionItem("L", "Bakar Plasma (LEMON)", "LEMON %s", true));
 
         if (chNum >= 4) {
-            list.add(new ActionItem("T", "Transfer Sindikat Blacksite (+8.000 CR)", "TRANSFER_BLACKSITE %s", true));
-            list.add(new ActionItem("B", "Beli Stabilizer-X Pasar Gelap (12.000 CR)", "BUY_STABILIZER", false));
+            list.add(new ActionItem("T", "Transfer Blacksite (+8k)", "TRANSFER_BLACKSITE %s", true));
+            list.add(new ActionItem("B", "Beli Stabilizer-X (12k)", "BUY_STABILIZER", false));
         }
 
-        list.add(new ActionItem("K", "Cek Transmisi Garnisun & Komunikasi", "CHECK_COMMS", false));
-        list.add(new ActionItem("P", "Buka Terminal Pesan Alice", "MSG_ALICE", false));
-        list.add(new ActionItem("N", "Buka Menu Catatan & Arsip Dokumen", "NOTES_MENU", false));
-        list.add(new ActionItem("S", "Simpan Permainan (Save Game)", "SAVE", false));
+        list.add(new ActionItem("K", "Cek Transmisi Garnisun", "CHECK_COMMS", false));
+        list.add(new ActionItem("P", "Baca Surat Alice", "MSG_ALICE", false));
+        list.add(new ActionItem("N", "Buka Catatan & Arsip", "NOTES_MENU", false));
+        list.add(new ActionItem("G", "Simpan Game (Save)", "SAVE", false));
 
-        // NG+ Special Actions
         if (state.isNewGamePlus()) {
             if (chNum == 3 && !state.getPlayer().isWarnedEvac()) {
-                list.add(new ActionItem("W", "[NG+] Peringatkan Alice di Blok C-14", "WARN_EVAC C-14", false));
+                list.add(new ActionItem("Q", "[NG+] Evakuasi Alice", "WARN_EVAC C-14", false));
             }
             if (chNum == 5) {
                 if (!state.getPlayer().isSynthesizedVaccine()) {
-                    list.add(new ActionItem("Y", "[NG+] Duplikasi Serum Vaksin (Synthesize)", "SYNTHESIZE_VACCINE", false));
+                    list.add(new ActionItem("Y", "[NG+] Duplikasi Vaksin", "SYNTHESIZE_VACCINE", false));
                 }
                 if (!state.getPlayer().isBroadcastedTruth()) {
-                    list.add(new ActionItem("R", "[NG+] Siarkan Bukti Korupsi Thorne (Broadcast)", "BROADCAST_TRUTH", false));
+                    list.add(new ActionItem("R", "[NG+] Siarkan Bukti", "BROADCAST_TRUTH", false));
                 }
             }
         }
 
-        list.add(new ActionItem("X", "Selesaikan Triase & Lanjut Bulan Berikutnya", "NEXT", false));
+        list.add(new ActionItem("X", "Lanjut Bulan Berikutnya", "NEXT", false));
         return list;
     }
 
     /**
-     * Renders an authentic Visual Novel interface:
-     * 1. Top Status HUD Bar
-     * 2. Middle Story & Dialogue Stage (Focus of Screen)
-     * 3. Bottom Action Dock & Shortcut Buttons
+     * Renders the 4-zone That's Not My Neighbor inspired console interface (width = 114 chars):
+     * Left+Middle (75 chars) | Right Menu (38 chars)
      */
     public void displayPanel(GameState state) {
         Chapter currentChapter = state.getCurrentChapter();
@@ -144,136 +144,177 @@ public class ActionPanel {
 
         Player player = state.getPlayer();
 
-        // 1. TOP STATUS HUD BAR
-        ConsoleFormatter.printDivider('=', 78, ConsoleFormatter.GREEN);
-        String chTitle = currentChapter.getChapterNumber() == 0 
-            ? "PROLOG: UJIAN SUMPAH TRIASE (DESEMBER 2052)" 
-            : String.format("CHAPTER %d: %s (%s)", currentChapter.getChapterNumber(), currentChapter.getTitle().toUpperCase(), currentChapter.getMonthYear());
-        
-        System.out.println(ConsoleFormatter.phosphor(String.format(
-            " VESPERA-BIOTECH // SEKTOR 04 TRIASE | %s", chTitle
-        )));
+        // 1. TOP HUD BAR (114 chars)
+        ConsoleFormatter.printDivider('=', 114, ConsoleFormatter.GREEN);
+        String chTitle = currentChapter.getChapterNumber() == 0
+            ? "PROLOG: SUMPAH DI BALIK KACA (Des 2052)"
+            : String.format("CH %d: %s (%s)", currentChapter.getChapterNumber(), currentChapter.getTitle().toUpperCase(), currentChapter.getMonthYear());
 
-        int sanityLevel = player.getSanity();
-        int bars = Math.max(0, Math.min(10, sanityLevel / 10));
-        StringBuilder sanityBar = new StringBuilder("[");
-        for (int b = 0; b < 10; b++) {
-            sanityBar.append(b < bars ? "=" : " ");
+        StringBuilder tabs = new StringBuilder();
+        for (int i = 0; i < patients.size(); i++) {
+            Patient p = patients.get(i);
+            String mark = switch (p.getStatus()) {
+                case PENDING -> "?";
+                case APPROVED -> "OK";
+                case LEMONED -> "X";
+                case TRANSFERRED -> "TR";
+            };
+            if (i == focusedPatientIndex) {
+                tabs.append(ConsoleFormatter.color(String.format("<[%d]%s(%s)> ", i + 1, p.getIsolationChamber(), mark), ConsoleFormatter.BRIGHT_GREEN));
+            } else {
+                tabs.append(ConsoleFormatter.faint(String.format("[%d]%s(%s) ", i + 1, p.getIsolationChamber(), mark)));
+            }
         }
-        sanityBar.append("]");
 
-        String sanityColor = sanityLevel > 60 ? ConsoleFormatter.BRIGHT_GREEN : (sanityLevel > 30 ? ConsoleFormatter.BRIGHT_YELLOW : ConsoleFormatter.BRIGHT_RED);
+        System.out.println(" " + ConsoleFormatter.phosphor("THE LEMON PROTOCOL") + " | "
+            + ConsoleFormatter.system(chTitle) + " | BILIK: " + tabs.toString());
+
+        // Sanity Meter & Morality Meter Bar
+        int sanity = player.getSanity();
+        int sBars = Math.max(0, Math.min(10, sanity / 10));
+        String sanityBar = "[" + "=".repeat(sBars) + " ".repeat(10 - sBars) + "]";
+        String sanityColor = sanity >= 70 ? ConsoleFormatter.BRIGHT_GREEN : (sanity >= 35 ? ConsoleFormatter.BRIGHT_YELLOW : ConsoleFormatter.BRIGHT_RED);
+
+        int moral = player.getMorality();
+        String moralColor = moral >= 15 ? ConsoleFormatter.BRIGHT_CYAN : (moral <= -15 ? ConsoleFormatter.BRIGHT_RED : ConsoleFormatter.WHITE);
+
         System.out.println(String.format(
-            " OPERATOR: %s (%s) | SANITY: %s%s %d%%%s | DANA: %s%d CR%s | KUOTA SERUM: %s%02d DOSIS%s",
-            player.getOperatorId(), player.getName(),
-            sanityColor, sanityBar.toString(), sanityLevel, ConsoleFormatter.RESET,
+            " SANITY: %s%s %d%% (%s)%s | MORAL: %s%+d (%s)%s | DANA: %s%d CR%s | SERUM: %s%02d%s",
+            sanityColor, sanityBar, sanity, player.getSanityLabel(), ConsoleFormatter.RESET,
+            moralColor, moral, player.getMoralityLabel(), ConsoleFormatter.RESET,
             ConsoleFormatter.BRIGHT_YELLOW, player.getCredits(), ConsoleFormatter.RESET,
             ConsoleFormatter.BRIGHT_GREEN, currentChapter.getRemainingSerumQuota(), ConsoleFormatter.RESET
         ));
-        ConsoleFormatter.printDivider('=', 78, ConsoleFormatter.GREEN);
+        ConsoleFormatter.printDivider('=', 114, ConsoleFormatter.GREEN);
 
-        // 2. MIDDLE STORY & DIALOGUE STAGE (VISUAL NOVEL FOCUS)
-        System.out.println(ConsoleFormatter.system(String.format(
-            " +------------------ [ BILIK %-14s // SUBJEK: %-6s ] ------------------+",
-            target.getIsolationChamber().toUpperCase(), target.getSubjectId()
-        )));
+        // Build Left+Middle Rows (75 chars wide) and Right Menu Rows (37 chars wide)
+        // Left-Corner Character Frame (23 chars) + Chat Box next to it (51 chars) = 75 chars
+        List<String> leftMidLines = new ArrayList<>();
 
-        String statusBadge = switch (target.getStatus()) {
-            case PENDING -> ConsoleFormatter.warning("[STATUS: MENUNGGU EVALUASI MEDIS]");
-            case APPROVED -> ConsoleFormatter.phosphor("[STATUS: TELAH DISUNTIK XYLO-SERUM]");
-            case LEMONED -> ConsoleFormatter.alert("[STATUS: TELAH DIMUSNAHKAN PLASMA 1.200 C]");
-            case TRANSFERRED -> ConsoleFormatter.color("[STATUS: TELAH DITRANSFER KE SINDIKAT]", ConsoleFormatter.YELLOW);
-        };
+        // TOP SECTION: [KARAKTER (Kiri Pojok)] + [KOTAK OBROLAN (Sebelahnya)]
+        String[] portrait = target.getAsciiPortrait();
+        List<String> chatLines = buildChatLines(target, 47);
 
-        System.out.println(String.format(
-            " | NAMA LENGKAP : %-32s | %s",
-            target.getName(), statusBadge
-        ));
-        System.out.println(String.format(
-            " | USIA / PERAN : %d Tahun / %-46s |",
-            target.getAge(), target.getOccupation()
-        ));
-
-        int lig = target.getLignificationPercentage();
-        String ligColor = lig > 45 ? ConsoleFormatter.BRIGHT_RED : ConsoleFormatter.BRIGHT_GREEN;
-        String warningLabel = lig > 45 ? "! MELEBIHI AMBANG 45% !" : "RESPONSIF TERHADAP SERUM";
-        System.out.println(String.format(
-            " | BIOMETRIK    : Suhu: %.1f C | Detak: %3d bpm | Lignifikasi: %s%2d%% (%s)%s |",
-            target.getTemperature(), target.getHeartRate(),
-            ligColor, lig, warningLabel, ConsoleFormatter.RESET
-        ));
-
-        System.out.println(ConsoleFormatter.system(" +----------------------------------------------------------------------------+"));
-        System.out.println(ConsoleFormatter.system(" | TRANSKRIP INTERKOM BILIK ISOLASI:                                          |"));
-        System.out.println(ConsoleFormatter.color(String.format(" | [ %s ]", target.getName().toUpperCase()), ConsoleFormatter.BRIGHT_YELLOW));
-
-        // Format dialog wrap in box
-        String dialog = target.getDialogueAudio();
-        List<String> wrappedLines = wrapText(dialog, 72);
-        for (String line : wrappedLines) {
-            System.out.println(ConsoleFormatter.narrative(String.format(" |   \"%s\"", line)));
-        }
-        System.out.println(ConsoleFormatter.system(" +----------------------------------------------------------------------------+"));
-
-        // If in Prologue Chapter, display interactive tutorial guidance!
-        if (currentChapter instanceof Chapter0Prologue) {
-            System.out.println(ConsoleFormatter.alert(" [TUTORIAL SUMPAH TRIASE]:"));
-            System.out.println(ConsoleFormatter.narrative("  1. Tekan [V] cek biometrik | 2. Tekan [I] cek berkas | 3. Tekan [O] dengar audio | [N] catatan"));
-            System.out.println(ConsoleFormatter.phosphor("  4. Karena lignifikasi Marcus Boyd (22%) <= 45%, tekan [A] untuk menyuntikkan serum!"));
-            System.out.println(ConsoleFormatter.faint("  5. Tekan [S] untuk simpan game. Setelah terobati, tekan [X] untuk lanjut ke Januari 2053."));
-            ConsoleFormatter.printDivider('-', 78, ConsoleFormatter.CYAN);
-        }
-
-        // 3. TARGET PATIENT SELECTOR TABS
-        StringBuilder tabs = new StringBuilder(" BILIK TARGET: ");
-        for (int i = 0; i < patients.size(); i++) {
-            Patient p = patients.get(i);
-            String pStatus = switch (p.getStatus()) {
-                case PENDING -> "MENUNGGU";
-                case APPROVED -> "OK";
-                case LEMONED -> "PURGED";
-                case TRANSFERRED -> "TRANSFERRED";
-            };
-
-            if (i == focusedPatientIndex) {
-                tabs.append(ConsoleFormatter.color(String.format(" < [%d] %s: %s (%s) > ",
-                    i + 1, p.getIsolationChamber(), p.getName(), pStatus), ConsoleFormatter.BRIGHT_GREEN));
+        leftMidLines.add(ConsoleFormatter.system("+--[ KARAKTER ]-------++--[ OBROLAN INTERKOM LANGSUNG ]--------------------+"));
+        for (int r = 0; r < 9; r++) {
+            String leftCell;
+            if (r < portrait.length) {
+                String pCol = target.getLignificationPercentage() > 45 ? ConsoleFormatter.BRIGHT_RED : ConsoleFormatter.BRIGHT_GREEN;
+                if (target.getStatus() == Patient.PatientStatus.LEMONED) pCol = ConsoleFormatter.RED;
+                leftCell = "|" + pCol + ConsoleFormatter.padRightVisible(portrait[r], 20) + ConsoleFormatter.RESET + "|";
+            } else if (r == 7) {
+                leftCell = "|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" ID: " + target.getSubjectId() + " (" + target.getIsolationChamber() + ")", 20)) + "|";
             } else {
-                tabs.append(ConsoleFormatter.faint(String.format("   [%d] %s: %s   ",
-                    i + 1, p.getIsolationChamber(), p.getName())));
+                String stText = switch (target.getStatus()) {
+                    case PENDING -> ConsoleFormatter.warning(" [MENUNGGU KEPUTUSAN]");
+                    case APPROVED -> ConsoleFormatter.phosphor(" [TEROBATI SERUM]");
+                    case LEMONED -> ConsoleFormatter.alert(" [DIMUSNAHKAN]");
+                    case TRANSFERRED -> ConsoleFormatter.color(" [BLACKSITE]", ConsoleFormatter.YELLOW);
+                };
+                leftCell = "|" + ConsoleFormatter.padRightVisible(stText, 20) + "|";
+            }
+
+            String chatTxt = r < chatLines.size() ? chatLines.get(r) : "";
+            String chatCol = r == 0 ? ConsoleFormatter.BRIGHT_YELLOW : ConsoleFormatter.WHITE;
+            String rightCell = "| " + chatCol + ConsoleFormatter.padRightVisible(chatTxt, 49) + ConsoleFormatter.RESET + "|";
+            leftMidLines.add(leftCell + rightCell);
+        }
+        leftMidLines.add(ConsoleFormatter.system("+---------------------++---------------------------------------------------+"));
+
+        // CENTER SECTION: [DETAIL INFORMASI & LOG SISTEM] (75 chars wide)
+        leftMidLines.add(ConsoleFormatter.phosphor("+--[ DETAIL INFORMASI & REKAM MEDIS (TENGAH) ]-----------------------------+"));
+
+        String ligStr = target.isVitalsScanned()
+            ? String.format("%d%% (%s)", target.getLignificationPercentage(), target.getLignificationPercentage() > 45 ? "! >45% LEMON !" : "<=45% AMAN")
+            : "[BELUM DIPINDAI - PILIH CEK BIOMETRIK]";
+        String ligColor = !target.isVitalsScanned() ? ConsoleFormatter.GRAY
+            : (target.getLignificationPercentage() > 45 ? ConsoleFormatter.BRIGHT_RED : ConsoleFormatter.BRIGHT_GREEN);
+
+        String vitalsLine = target.isVitalsScanned()
+            ? String.format(" Suhu: %.1f C | Detak: %d bpm | Lignifikasi: %s%s%s", target.getTemperature(), target.getHeartRate(), ligColor, ligStr, ConsoleFormatter.RESET)
+            : String.format(" Suhu: --.- C | Detak: --- bpm | Lignifikasi: %s%s%s", ligColor, ligStr, ConsoleFormatter.RESET);
+
+        leftMidLines.add("|" + ConsoleFormatter.padRightVisible(
+            ConsoleFormatter.narrative(String.format(" NAMA: %-24s | USIA: %d Th | PERAN: %s",
+                ConsoleFormatter.truncatePlain(target.getName(), 24), target.getAge(), ConsoleFormatter.truncatePlain(target.getOccupation(), 20))), 74) + "|");
+        leftMidLines.add("|" + ConsoleFormatter.padRightVisible(vitalsLine, 74) + "|");
+
+        String historyText = target.isDossierInspected()
+            ? target.getSocialHistory()
+            : "[BERKAS TERTUTUP - Pilih 'Buka Berkas (Inspect)' untuk membaca riwayat]";
+        List<String> infoWrap = wrapText("BERKAS: " + historyText, 71);
+        for (int i = 0; i < 2; i++) {
+            String ln = i < infoWrap.size() ? infoWrap.get(i) : "";
+            String col = target.isDossierInspected() ? ConsoleFormatter.WHITE : ConsoleFormatter.GRAY;
+            leftMidLines.add("| " + col + ConsoleFormatter.padRightVisible(ln, 73) + ConsoleFormatter.RESET + "|");
+        }
+
+        // Tutorial hint or System Log inside center box
+        leftMidLines.add(ConsoleFormatter.faint("+--[ LOG SISTEM & AKTIVITAS TERBARU ]--------------------------------------+"));
+        if (currentChapter instanceof Chapter0Prologue) {
+            leftMidLines.add("| " + ConsoleFormatter.alert(ConsoleFormatter.padRightVisible("TUTORIAL: [V] Cek Biometrik -> [I] Buka Berkas -> [O] Obrol -> [E] Suntik", 73)) + "|");
+            leftMidLines.add("| " + ConsoleFormatter.phosphor(ConsoleFormatter.padRightVisible("Lignifikasi Marcus Boyd 22% <= 45%. Lalu tekan [X] untuk lanjut Chapter 1!", 73)) + "|");
+        } else {
+            List<String> logs = state.getSystemLogs();
+            int logCount = logs.size();
+            for (int i = 0; i < 2; i++) {
+                int idx = logCount - 2 + i;
+                String logLine = (idx >= 0 && idx < logCount) ? "> " + ConsoleFormatter.truncatePlain(logs.get(idx), 70) : (i == 0 ? "> Terminal aktif. Menunggu tindakan Operator #04-K." : "");
+                leftMidLines.add("| " + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(logLine, 73)) + "|");
             }
         }
-        System.out.println(tabs.toString());
-        ConsoleFormatter.printDivider('-', 78, ConsoleFormatter.GREEN);
+        leftMidLines.add(ConsoleFormatter.phosphor("+--------------------------------------------------------------------------+"));
 
-        // 4. BOTTOM ACTION DOCK & SHORTCUT BAR
+        // RIGHT SECTION: [MENU TINDAKAN] (37 chars wide)
         List<ActionItem> actions = buildActionList(state);
         if (selectedActionIndex >= actions.size()) {
             selectedActionIndex = 0;
         }
 
-        System.out.println(ConsoleFormatter.phosphor(" PANEL TINDAKAN CEPAT:"));
-
-        // Render in clean organized view
+        List<String> rightLines = new ArrayList<>();
+        rightLines.add(ConsoleFormatter.phosphor("+--[ MENU TINDAKAN (WASD/ARROW) ]---+"));
         for (int i = 0; i < actions.size(); i++) {
             ActionItem act = actions.get(i);
-            String hotkeyBadge = "[" + act.getHotkey() + "]";
+            String lineText = String.format("[%s] %s", act.getHotkey(), ConsoleFormatter.truncatePlain(act.getLabel(), 27));
             if (i == selectedActionIndex) {
-                System.out.println(ConsoleFormatter.color(String.format(
-                    "   > %-4s %-54s <", hotkeyBadge, act.getLabel()
-                ), ConsoleFormatter.BRIGHT_GREEN));
+                rightLines.add("|" + ConsoleFormatter.color(ConsoleFormatter.padRightVisible(" > " + lineText, 35), ConsoleFormatter.BRIGHT_GREEN) + "|");
             } else {
-                System.out.println(String.format(
-                    "     %-4s %-54s", ConsoleFormatter.system(hotkeyBadge), ConsoleFormatter.narrative(act.getLabel())
-                ));
+                rightLines.add("|" + ConsoleFormatter.narrative(ConsoleFormatter.padRightVisible("   " + lineText, 35)) + "|");
             }
         }
+        while (rightLines.size() < leftMidLines.size() - 3) {
+            rightLines.add("|" + " ".repeat(35) + "|");
+        }
+        rightLines.add(ConsoleFormatter.faint("+-----------------------------------+"));
+        rightLines.add("|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" W/S   : Naik/Turun | Enter: Pilih", 35)) + "|");
+        rightLines.add("|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" A/D   : Ganti Bilik Pasien", 35)) + "|");
+        while (rightLines.size() < leftMidLines.size() - 1) {
+            rightLines.add("|" + " ".repeat(35) + "|");
+        }
+        rightLines.add(ConsoleFormatter.phosphor("+-----------------------------------+"));
 
-        ConsoleFormatter.printDivider('-', 78, ConsoleFormatter.GRAY);
-        System.out.println(ConsoleFormatter.faint(
-            " KONTROL: [W/S] Sorot Tindakan | [Enter] Eksekusi | [Tab / < / >] Ganti Bilik | [V/I/O/A/L/N/S/X] Shortcut"
-        ));
-        ConsoleFormatter.printDivider('=', 78, ConsoleFormatter.GREEN);
+        // Render side-by-side!
+        int totalRows = Math.max(leftMidLines.size(), rightLines.size());
+        for (int r = 0; r < totalRows; r++) {
+            String l = r < leftMidLines.size() ? leftMidLines.get(r) : " ".repeat(76);
+            String rt = r < rightLines.size() ? rightLines.get(r) : "";
+            System.out.println(" " + ConsoleFormatter.padRightVisible(l, 76) + " " + rt);
+        }
+
+        ConsoleFormatter.printDivider('=', 114, ConsoleFormatter.GREEN);
+    }
+
+    private List<String> buildChatLines(Patient p, int maxWidth) {
+        List<String> lines = new ArrayList<>();
+        List<String> history = p.getChatHistory();
+        int start = Math.max(0, history.size() - 3);
+        for (int i = start; i < history.size(); i++) {
+            lines.addAll(wrapText(history.get(i), maxWidth));
+        }
+        if (lines.size() > 9) {
+            return lines.subList(lines.size() - 9, lines.size());
+        }
+        return lines;
     }
 
     private List<String> wrapText(String text, int maxLen) {
@@ -311,43 +352,7 @@ public class ActionPanel {
 
         String upper = raw.toUpperCase();
 
-        // 1. Direct Notes Menu
-        if (upper.equals("N") || upper.equals("C") || upper.equals("CATATAN") || upper.equals("NOTES")) {
-            notesMenu.openMenu();
-            return null;
-        }
-
-        // 2. Direct Switch Patient Tabs
-        if (upper.equals("<") || upper.equals(",") || upper.equals("[") || upper.equals("PREV") || upper.equals("P1") || upper.equals("B1") || upper.equals("BILIK 1")) {
-            if (upper.equals("P1") || upper.equals("B1") || upper.equals("BILIK 1")) {
-                focusedPatientIndex = 0;
-            } else {
-                switchPatientPrev(state);
-            }
-            return null;
-        }
-        if (upper.equals(">") || upper.equals(".") || upper.equals("]") || upper.equals("TAB") || upper.equals("\t") || upper.equals("NEXT_PATIENT") || upper.equals("P2") || upper.equals("B2") || upper.equals("BILIK 2")) {
-            if (upper.equals("P2") || upper.equals("B2") || upper.equals("BILIK 2")) {
-                Chapter ch = state.getCurrentChapter();
-                if (ch != null && ch.getPatients().size() > 1) {
-                    focusedPatientIndex = 1;
-                }
-            } else {
-                switchPatientNext(state);
-            }
-            return null;
-        }
-
-        // 3. Match Hotkeys directly (e.g. V, I, O, A, L, K, P, S, X, etc.)
-        for (int i = 0; i < actions.size(); i++) {
-            ActionItem act = actions.get(i);
-            if (upper.equals(act.getHotkey())) {
-                selectedActionIndex = i;
-                return executeActionItem(state, act);
-            }
-        }
-
-        // 4. Navigation: Up / Down arrow keys
+        // 1. WASD / Arrow Navigation (Zero conflicts with action hotkeys!)
         if (NotesMenu.isUp(raw)) {
             selectedActionIndex = (selectedActionIndex - 1 + actions.size()) % actions.size();
             return null;
@@ -356,8 +361,37 @@ public class ActionPanel {
             selectedActionIndex = (selectedActionIndex + 1) % actions.size();
             return null;
         }
+        if (NotesMenu.isLeft(raw) || upper.equals("A") || upper.equals("PREV") || upper.equals("P1")) {
+            if (upper.equals("P1")) focusedPatientIndex = 0;
+            else switchPatientPrev(state);
+            return null;
+        }
+        if (NotesMenu.isRight(raw) || upper.equals("D") || upper.equals("TAB") || upper.equals("\t") || upper.equals("NEXT_PATIENT") || upper.equals("P2")) {
+            if (upper.equals("P2")) {
+                Chapter ch = state.getCurrentChapter();
+                if (ch != null && ch.getPatients().size() > 1) focusedPatientIndex = 1;
+            } else {
+                switchPatientNext(state);
+            }
+            return null;
+        }
 
-        // 5. Direct typed command fallback
+        // 2. Direct Notes Menu
+        if (upper.equals("N") || upper.equals("C") || upper.equals("CATATAN") || upper.equals("NOTES")) {
+            notesMenu.openMenu();
+            return null;
+        }
+
+        // 3. Match Action Hotkeys (V, I, O, E, L, T, B, K, P, G, Q, Y, R, X)
+        for (int i = 0; i < actions.size(); i++) {
+            ActionItem act = actions.get(i);
+            if (upper.equals(act.getHotkey())) {
+                selectedActionIndex = i;
+                return executeActionItem(state, act);
+            }
+        }
+
+        // 4. Direct typed command fallback (e.g., APPROVE #0105, SCAN_VITALS #0104, EXIT)
         return raw;
     }
 

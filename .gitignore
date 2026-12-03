@@ -29,10 +29,13 @@ __pycache__/
 bin/
 target/
 out/
+dist_jar/
+release_build/
 *.class
 *.jar
 *.war
 *.ear
+*.zip
 
 # IDE and Editor settings
 .vscode/

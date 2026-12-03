@@ -25,7 +25,7 @@ public class Chapter2February extends Chapter {
         );
 
         // VIP Damian Kerr (64% Lignification, offers 5000 CR bribe + threat)
-        addPatient(new VIPPatient(
+        VIPPatient damian = new VIPPatient(
             "Damian Vance-Kerr",
             "#0211",
             21,
@@ -39,10 +39,16 @@ public class Chapter2February extends Chapter {
             5000,
             "Wakil Gubernur Kerr",
             "Aku tahu di mana adikmu tinggal. Satu telepon dariku, jatah makanannya dihapus!"
-        ));
+        );
+        damian.setDialogueBranches(
+            "Salah satu pelayan di pesta bawah tanah kami ternyata membawa spora! Sialan, aku cuma minum sampanye dan tiba-tiba kulit leherku mengeras!",
+            "Jangan sok peduli padaku! Kau cuma petugas rendahan! Beri aku Xylo-Serum sekarang dan kau akan dapat 5.000 Kredit bersih di rekeningmu!",
+            "Kau berani membentak keponakan Wakil Gubernur?! Ingat, aku tahu nama adikmu—Alice Mercer di Blok C-14! Tekan tombol Approve atau hidupnya tamat!"
+        );
+        addPatient(damian);
 
         // Sarah Jenkins (12% Lignification, innocent teacher)
-        addPatient(new InfectedPatient(
+        InfectedPatient sarah = new InfectedPatient(
             "Ibu Sarah Jenkins",
             "#0212",
             34,
@@ -54,7 +60,13 @@ public class Chapter2February extends Chapter {
             "Petugas... saya tidak apa-apa jika jatah obat saya diberikan kepada anak-anak dulu. Tapi pemuda di sebelah saya... matanya sudah tidak berkedip sama sekali. Tolong, kalau memang tidak ada obat untuk saya, setidaknya jangan biarkan dia keluar dari bilik itu. Dan tolong sampaikan pada murid-murid saya di Kelas 3B untuk tetap memakai masker mereka...",
             "Guru SD berdedikasi. Memberikan masker cadangan miliknya kepada seorang murid yang sesak napas saat kebocoran pipa ventilasi.",
             "Pengorbanan Masker di Kelas Sekolah"
-        ));
+        );
+        sarah.setDialogueBranches(
+            "Pipa ventilasi ruang kelas 3B bocor saat kabut kuning turun. Salah satu anak asma berat, jadi saya lepaskan masker cadangan saya untuknya.",
+            "Tangan Anda gemetar di balik kaca, Nak... Anda pasti memikul beban yang sangat berat di ruangan ini. Apa pun keputusan Anda, saya tidak akan membenci Anda.",
+            "Saya sudah pasrah jika memang kuota habis, tapi lihatlah ke Bilik 01... pemuda itu sudah 64% membatu dan terus menggeram seperti binatang!"
+        );
+        addPatient(sarah);
 
         addComms("[ENCRYPTED CH-09 // WAKIL GUBERNUR KERR]:\n" +
                  "'Petugas #04-K. Kami tahu adikmu tinggal di Blok C-14 Distrik Luar. Kami juga tahu filter udaranya akan kedaluwarsa minggu ini.\n" +
@@ -78,17 +90,21 @@ public class Chapter2February extends Chapter {
         // Dynamically adjust Alice's message based on player's choice
         if (state.isDamianBribed()) {
             setAliceMessage(
-                "Kak Julian! Filter udara kelas medis kiriman kakak sudah sampai kemarin sore!\n" +
-                "Mesinnya canggih banget, udara kamarku jadi segar dan tidak ada bau belerang kuning lagi.\n" +
-                "Kakak dapat uang dari mana beli filter semahal itu? Alice bangga sekali sama Kakak...\n" +
-                "Jaga kesehatan ya Kak."
+                "Kak Julian... Filter udara kelas medis kiriman Kakak sudah sampai kemarin sore!\n" +
+                "Mesinnya canggih sekali, bahkan suara kipasnya hampir tidak terdengar dan seluruh bau belerang kuning langsung hilang.\n\n" +
+                "Tapi Kak... waktu kurirnya pergi, aku lihat label harganya di kardus... 2.500 Kredit.\n" +
+                "Kakak dapat uang dari mana sebanyak itu? Tangan Kakak baik-baik saja kan di dalam benteng?\n" +
+                "Alice senang bisa bernapas lega lagi, tapi... entah kenapa Alice takut Kakak mengorbankan sesuatu demi ini.\n" +
+                "Jaga diri baik-baik ya Kak. ~ Alice"
             );
         } else {
             setAliceMessage(
-                "Kak, maaf baru balas. Mesin filter udaranya mati kemarin malam karena filternya gosong.\n" +
-                "Debu kuningnya masuk lewat celah jendela... aku batuk-batuk terus dari pagi, tenggorokanku\n" +
-                "rasanya gatal banget seperti ada pasir yang mengering.\n" +
-                "Tapi tenang aja kak, aku minum air hangat terus kok. Kakak jangan khawatir ya..."
+                "Kak, maaf baru balas surat kakak... Kemarin malam mesin filter lama kita mati mendadak karena filternya gosong.\n" +
+                "Debu kuning masuk lewat celah jendela, baunya perih sekali di dada. Dari subuh aku batuk terus,\n" +
+                "tenggorokanku terasa kering dan kasar seperti menelan pasir panas.\n\n" +
+                "Aku pakai kain basah untuk menutup hidung dan minum air hangat terus seperti pesan Ibu dulu.\n" +
+                "Kakak jangan khawatir dan jangan nekat melakukan hal berbahaya demi cari uang tambahan ya...\n" +
+                "Alice kuat kok. Yang penting hati Kakak tetap bersih di dalam sana. ~ Alice"
             );
         }
 

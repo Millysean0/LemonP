@@ -45,64 +45,47 @@ Berikut tampilan visual antarmuka terminal CRT fosfor hijau saat permainan dijal
 
 ## 3. Fitur Utama & Core Gameplay
 
-- **Panel Pilihan Tindakan Interaktif (Interactive Visual Novel UI):** Desain antarmuka terminal bergaya Visual Novel. Porsi utama layar (tengah) difokuskan pada panggung narasi, biometrik pasien, dan transkrip dialog interkom bilik isolasi. Bagian bawah layar didedikasikan untuk dock pilihan tindakan cepat dan shortcut tombol.
-- **Prolog Naratif & Tutorial Interaktif (Chapter 0: Desember 2052):** Membuka kisah awal Julian Mercer melamar menjadi Petugas Triase #04-K demi menyelamatkan adiknya, Alice Mercer, yang menderita asma di Distrik Luar dan membutuhkan unit Filter Udara HEPA-9. Pemain menjalani sesi wawancara moral interaktif dengan Direktur Marcus Thorne dan tutorial triase langsung pada relawan Subjek Uji Marcus Boyd (#0001).
-- **Fitur Save & Load Game:** Pemain dapat menyimpan kemajuan permainan kapan saja dengan menekan tombol `[S]` atau mengetik `SAVE`. Menu utama secara dinamis menampilkan opsi **Lanjutkan Permainan (Load Game)** lengkap dengan ringkasan bab, tanggal, Sanity, dan saldo kredit.
-- **Navigasi Tombol Keyboard Fleksibel:** 
-  - Gunakan `[W]` / `[S]` atau `[Panah Atas / Bawah]` untuk menyorot pilihan tindakan ke atas atau ke bawah.
-  - Gunakan `[Tab]` / `[<]` / `[>]` atau `[1 / 2]` untuk berpindah antar bilik pasien (Bilik 01, 02, dst.).
-  - Tekan `[Enter]` untuk langsung mengeksekusi tindakan yang sedang disorot.
-- **Menu Catatan & Arsip Rekam Medis (Special Key `[N]` / `[C]`):** Membuka buku catatan digital interaktif yang berisi:
-  1. Berkas rekam medis & latar belakang sosial setiap pasien.
-  2. Arsip surat dan pesan teks pribadi dari Alice dari bulan ke bulan.
-  3. Saluran transmisi rahasia, memo kementerian, dan rekaman darurat garnisun.
-  4. Buku manual patologi spora *Timber Heart* & protokol isolasi Vespera-Biotech.
-- **Tombol Pintas Khusus (Special Hotkeys):**
-  - `[V]` : **Periksa Biometrik (Check Vitals)** — Cek suhu tubuh, detak jantung, dan % lignifikasi.
-  - `[I]` : **Buka Berkas Pasien (Inspect Dossier)** — Baca riwayat hidup dan pengakuan pasien.
-  - `[O]` : **Obrol / Dengarkan Interkom (Monitor Cell Audio)** — Hubungkan audio bilik isolasi.
-  - `[A]` : **Suntik Xylo-Serum (Approve Patient)** — Selamatkan pasien dengan jatah serum (jika <= 45%).
-  - `[L]` : **Musnahkan dengan Plasma 1.200 C (LEMON)** — Eksekusi pasien terinfeksi berat (jika > 45%).
-  - `[S]` : **Simpan Permainan (Save Game)** — Simpan progres aktif kapan saja ke slot penyimpanan.
-  - `[T]` : **Transfer Sindikat Blacksite** — Jual subjek hidup ke lab militer (+8.000 CR, Chapter 4+).
-  - `[B]` : **Beli Stabilizer-X** — Beli obat penstabil ilegal seharga 12.000 CR dari pasar gelap.
-  - `[K]` : **Cek Transmisi Garnisun** — Buka pesan komando militer dan memo Thorne.
-  - `[P]` : **Pesan Pribadi Alice** — Buka terminal P2P pribadi untuk membaca kabar adik.
-  - `[X]` : **Selesaikan Triase** — Lanjut ke bulan berikutnya setelah semua pasien diproses.
-- **Sistem Kewarasan (Sanity Dynamic):** Kewarasan pemain berfluktuasi antara 0–100%. Membakar pasien tak berdosa mengikis kewarasan; jika menyentuh 0%, Julian mengalami kegilaan total (*Ending 5: Open the Gates*).
-- **Distorsi Teks Visual:** Saat Sanity menurun drastis, terminal mengalami halusinasi visual, glitch teks karakter, dan gangguan mental secara acak.
-- **Meta-Narrative New Game+ (NG+):** Opsi New Game+ disembunyikan sepenuhnya dari menu hingga pemain menamatkan Ending 1 (*Ashes of Salvation*) dan Ending 2 (*The Half-Hollow*). Setelah terbuka, pemain dapat memanfaatkan memori masa lalu untuk meraih *True Ending*.
+- **Antarmuka Pos Pemeriksaan 4-Zona (*That's Not My Neighbor* Style):**
+  - **Kiri Pojok:** Jendela observasi karakter ASCII dinamis yang berubah sesuai kondisi pasien (normal, tertekan, hingga bermutasi Hollow) beserta ID & status bilik.
+  - **Sebelah Karakter:** Kotak obrolan interkom langsung yang merekam percakapan Julian dengan pasien secara real-time.
+  - **Tengah:** Panel Detail Informasi berisi profil pasien, hasil pemindaian biometrik, berkas riwayat sosial, dan **Log Sistem & Aktivitas Terbaru**.
+  - **Ujung Kanan:** Menu Tindakan interaktif yang dapat digerakkan dengan **Arrow Keys / WASD + Enter**.
+- **Menu Start & Judul *THE LEMON PROTOCOL*:** Layar awal kini menampilkan banner judul *THE LEMON PROTOCOL*, informasi status save aktif, dan menu navigasi yang bersih.
+- **Sanity Meter & Sistem Moralitas:**
+  - **Morality (`-100` s/d `+100`):** Dipengaruhi oleh pilihan wawancara prolog, topik obrolan interkom (empati vs interogasi keras), penyelamatan pasien, penerimaan suap, dan penjualan subjek ke Blacksite.
+  - **Sanity Meter (`0%` s/d `100%`):** Terhubung langsung dengan moralitas dan tindakan pemain. Saat Sanity menurun, teks terminal mengalami distorsi glitch dan halusinasi psikologis. Nilai Sanity & Moralitas menjadi syarat penentu untuk meraih *True Ending* dan *Ending 2*, serta memicu *Ending 5* jika menyentuh 0%.
+- **Obrolan Interaktif Berdampak Moral:** Memilih **Obrol / Interkom (`[O]`)** kini membuka pilihan dialog bercabang dengan setiap pasien (tanya kronologi, tenangkan dengan empati, atau desak/interogasi).
+- **Prolog Naratif & Tutorial (Chapter 0: Desember 2052):** Mengisahkan Julian melamar posisi Petugas Triase #04-K demi membeli Filter HEPA-9 untuk adiknya, Alice, diikuti wawancara moral dengan Direktur Marcus Thorne dan simulasi triase pada Subjek Uji #0001 (Marcus Boyd).
+- **Surat Alice yang Emosional:** Surat dan pesan P2P dari Alice di setiap chapter ditulis lebih mendalam untuk menggambarkan ikatan kakak-adik di tengah wabah *Timber Heart*.
+- **Save & Load Game:** Simpan kemajuan kapan saja menggunakan menu **Simpan Game (`[G]`)** atau perintah `SAVE`, lalu lanjutkan langsung dari Menu Utama.
+- **Meta-Narrative New Game+ (NG+):** Disembunyikan dari menu hingga pemain menamatkan Ending 1 (*Ashes of Salvation*) dan Ending 2 (*The Half-Hollow*).
 
 ---
 
-## 4. Panduan Panel Tindakan & Tombol Navigasi
+## 4. Panduan Kontrol & Navigasi
 
-Pemain dapat mengoperasikan terminal dengan **Tombol Panah / Hotkey** maupun tetap mengetik perintah secara manual:
-
-### Navigasi & Special Keys
-| Tombol / Hotkey | Aksi / Peran | Keterangan |
+| Tombol / Hotkey | Fungsi | Keterangan |
 |---|---|---|
-| `[↑]` / `[↓]` atau `[W / S]` | Sorot Tindakan | Menggerakkan kursor pilihan `[▶]` pada panel tindakan. |
-| `[←]` / `[→]` atau `[Tab]` | Ganti Target Pasien | Mengganti bilik isolasi pasien yang sedang diperiksa. |
-| `[Enter]` / `[Spasi]` | Eksekusi Pilihan | Menjalankan tindakan yang sedang disorot oleh kursor. |
-| `[N]` atau `[C]` | Buka Menu Catatan | Membuka arsip catatan medis, surat Alice, dan intel dokumen rahasia. |
-| `[V]` | Check Vitals | Cek biometrik, suhu, detak jantung, dan % lignifikasi. |
-| `[I]` | Inspect Dossier | Membuka berkas riwayat pekerjaan dan latar belakang sosial. |
-| `[O]` | Obrol / Interkom | Mendengarkan mikrofon bilik isolasi secara langsung. |
-| `[A]` | Approve Patient | Menyuntikkan 1 dosis Xylo-Serum (-1 kuota serum). |
-| `[L]` | Lemon Chamber | Mengaktifkan insinerator plasma 1.200°C di bilik isolasi. |
-| `[T]` | Transfer Blacksite | (Chapter 4+) Mengirim pasien stadium lanjut ke sindikat (+8.000 CR). |
-| `[B]` | Beli Stabilizer-X | (Chapter 4+) Membeli ampul *Stabilizer-X* seharga 12.000 CR. |
-| `[K]` | Cek Komunikasi | Membuka pesan kementerian, garnisun, dan ancaman suap. |
-| `[P]` | Pesan Alice | Membuka terminal P2P pribadi untuk membaca kabar adik. |
-| `[X]` | Selesai / Next | Melanjutkan ke bab berikutnya setelah semua pasien diproses. |
-| `[H]` | Bantuan | Menampilkan ringkasan fungsi tombol dan protokol operator. |
-| `[ESC]` / `[B]` | Kembali (Back) | Kembali dari sub-menu catatan ke meja triase utama. |
+| `[W]` / `[S]` atau `[Panah Atas / Bawah]` | Navigasi Menu | Menggerakkan kursor `[>]` pada Menu Tindakan di ujung kanan. |
+| `[A]` / `[D]` atau `[Panah Kiri / Kanan]` / `[Tab]` | Ganti Bilik Pasien | Berpindah antar bilik isolasi (Bilik 01, 02, dst.). |
+| `[Enter]` | Eksekusi Pilihan | Menjalankan tindakan yang sedang disorot oleh kursor `[>]`. |
+| `[V]` | Cek Biometrik | Memindai suhu tubuh, detak jantung, dan % lignifikasi pasien. |
+| `[I]` | Buka Berkas (Inspect) | Membuka riwayat sosial dan latar belakang pasien. |
+| `[O]` | Obrol / Interkom | Membuka dialog interaktif 3 cabang dengan pasien di bilik aktif. |
+| `[E]` | Suntik Serum (Approve) | Menyuntikkan 1 dosis Xylo-Serum (rekomendasi jika $\le 45\%$). |
+| `[L]` | Bakar Plasma (LEMON) | Mengaktifkan insinerator 1.200°C (rekomendasi jika $> 45\%$). |
+| `[T]` | Transfer Blacksite | *(Chapter 4+)* Mengirim subjek ke sindikat Vesper-Null (`+8.000 CR`, `-25 Moral`, `-15 Sanity`). |
+| `[B]` | Beli Stabilizer-X | *(Chapter 4+)* Membeli ampul *Stabilizer-X* (`12.000 CR`, `-10 Moral`). |
+| `[K]` | Cek Transmisi Garnisun | Membuka pesan militer, memo Thorne, dan saluran rahasia. |
+| `[P]` | Baca Surat Alice | Membuka terminal P2P pribadi untuk membaca surat dari Alice. |
+| `[N]` / `[C]` | Menu Catatan & Arsip | Membuka arsip rekam medis, surat Alice, intel, dan manual patologi. |
+| `[G]` | Simpan Game (Save) | Menyimpan progres aktif ke slot penyimpanan. |
+| `[X]` | Lanjut Bulan Berikutnya | Menyelesaikan triase bulan berjalan dan berpindah ke chapter selanjutnya. |
 
 ### Perintah Eksklusif New Game+ (NG+)
 | Tombol / Perintah | Target Chapter | Fungsi & Efek |
 |---|---|---|
-| `[W]` / `WARN_EVAC [C-14]` | Chapter 3 | Peringatkan Alice di Blok C-14 agar segera mengungsi sebelum serbuan Hollow (menekan lignifikasi Alice ke 28%). |
+| `[Q]` / `WARN_EVAC [C-14]` | Chapter 3 | Peringatkan Alice di Blok C-14 agar segera mengungsi sebelum serbuan Hollow (menekan lignifikasi Alice ke 28%). |
 | `[Y]` / `SYNTHESIZE_VACCINE`| Chapter 5 | Duplikasi serum penawar menggunakan fragmen riset Vance (+1 dosis ekstra). |
 | `[R]` / `BROADCAST_TRUTH` | Chapter 5 | Siarkan rekaman korupsi Direktur Thorne ke radio militer, melucuti ancaman detonator C4 Vane. |
 
@@ -317,27 +300,28 @@ classDiagram
 
 ## 9. Cara Menjalankan Game (How to Run)
 
-### Prasyarat Lingkungan
-- Pastikan komputer Anda telah terinstal **Java Development Kit (JDK) 17** atau versi yang lebih baru.
-- Periksa ketersediaan Java melalui terminal dengan perintah:
-  ```bash
-  javac -version
-  java -version
-  ```
+### Opsi A: Versi Windows Executable (`.exe`) — Tanpa Perlu Instal Java
+1. Buka halaman **Releases** pada repositori GitHub ini.
+2. Unduh file **`TheLemonProtocol-Windows-x64.zip`**.
+3. Ekstrak seluruh isi file `.zip` ke sebuah folder, lalu klik dua kali **`TheLemonProtocol.exe`** untuk langsung bermain di jendela terminal Windows.
 
-### 1. Kompilasi Source Code
-Buka terminal (Command Prompt, PowerShell, atau Terminal Linux/macOS) di direktori utama proyek (`d:\Project\PA PPBO game\`), lalu jalankan:
+### Opsi B: Versi Terminal / CMD (Source Code Java 17+)
+#### Prasyarat Lingkungan
+- Pastikan komputer Anda telah terinstal **Java Development Kit (JDK) 17** atau versi yang lebih baru (`javac -version`, `java -version`).
 
-```bash
-javac -encoding UTF-8 -d bin -sourcepath src src/Main.java
+#### 1. Kompilasi Source Code
+Buka terminal (Command Prompt / PowerShell / Terminal) di direktori utama proyek, lalu jalankan:
+```powershell
+javac --release 17 -encoding UTF-8 -d bin -sourcepath src (Get-ChildItem -Path src -Recurse -Filter "*.java").FullName
 ```
+*(Atau di CMD / Linux/macOS: `javac -encoding UTF-8 -d bin -sourcepath src src/Main.java`)*
 
-### 2. Jalankan Permainan
-Setelah kompilasi berhasil, jalankan game dengan perintah:
-
+#### 2. Jalankan Permainan
 ```bash
 java -Dfile.encoding=UTF-8 -cp bin Main
 ```
+
+---
 
 **THE LEMON PROTOCOL // VESPERA-BIOTECH SECTOR 04**  
 *Selamat bertugas, Petugas Julian Mercer (#04-K). Ingat protokolnya, jaga kewarasanmu, dan selamatkan Alice.*

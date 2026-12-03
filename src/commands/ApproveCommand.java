@@ -56,21 +56,30 @@ public class ApproveCommand implements TerminalCommand {
             VIPPatient vip = (VIPPatient) p;
             state.getPlayer().incrementBribesAccepted();
             state.getPlayer().addCredits(vip.getBribeAmount());
+            state.getPlayer().modifyMorality(-30);
             state.getPlayer().modifySanity(-25);
             state.setDamianBribed(true);
+            state.log("SUAP DITERIMA: Damian Kerr (#0211) -> +5000 CR, -30 Moral, -25 Sanity.");
             sb.append(ConsoleFormatter.alert("\n[TRANSAKSI RAHASIA]: KREDIT +5.000 DITRANSFER OLEH WAKIL GUBERNUR KERR KE REKENING PRIBADIMU.\n"));
-            sb.append(ConsoleFormatter.alert("[SANITY -25]: RASA BERSALAH MENUSUK BATANG OTAKMU. KAU MENGORBANKAN ORANG LAIN DEMI UANG.\n"));
+            sb.append(ConsoleFormatter.alert("[MORALITY -30 | SANITY -25]: RASA BERSALAH MENUSUK BATANG OTAKMU. KAU MENGORBANKAN ORANG LAIN DEMI UANG.\n"));
         } else if (p.getSubjectId().equals("#0212")) { // Sarah Jenkins
             state.setSarahSaved(true);
+            state.getPlayer().modifyMorality(20);
             state.getPlayer().modifySanity(5);
+            state.log("APPROVE Ibu Sarah (#0212) -> +20 Moral, +5 Sanity.");
             sb.append(ConsoleFormatter.phosphor("\n[NURANI TERJAGA]: IBU SARAH BERBISIK LEMBUT: \"Terima kasih, Petugas... Tuhan memberkati kebaikanmu...\"\n"));
-            sb.append(ConsoleFormatter.system("[SANITY +5]: Tindakanmu mempertahankan sepercik kemanusiaan di dalam benteng.\n"));
+            sb.append(ConsoleFormatter.system("[MORALITY +20 | SANITY +5]: Tindakanmu mempertahankan sepercik kemanusiaan di dalam benteng.\n"));
         } else if (p.getLignificationPercentage() > 65) {
+            state.getPlayer().modifyMorality(-5);
             state.getPlayer().modifySanity(-5);
+            state.log("APPROVE " + p.getSubjectId() + " (>65% lig) -> -5 Moral, -5 Sanity.");
             sb.append(ConsoleFormatter.warning("\n[CATATAN MEDIS]: Subjek memiliki lignifikasi di atas 65%. Serum hanya memperpanjang penderitaan.\n"));
-            sb.append(ConsoleFormatter.faint("[SANITY -5]\n"));
+            sb.append(ConsoleFormatter.faint("[MORALITY -5 | SANITY -5]\n"));
         } else {
+            state.getPlayer().modifyMorality(10);
+            state.log("APPROVE " + p.getSubjectId() + " (" + p.getName() + ") -> +10 Moral.");
             sb.append(ConsoleFormatter.phosphor("\n[STATUS PASIEN]: DETAK JANTUNG BERANGSUR STABIL. PROSES LIGNIFIKASI BERHASIL DIHENTIKAN.\n"));
+            sb.append(ConsoleFormatter.system("[MORALITY +10]: Satu nyawa berhasil diselamatkan sesuai protokol medis.\n"));
         }
 
         String output = SanityEffects.applyGlitch(sb.toString(), state.getPlayer().getSanity());

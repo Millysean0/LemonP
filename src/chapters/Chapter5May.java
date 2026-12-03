@@ -43,6 +43,11 @@ public class Chapter5May extends Chapter {
             "Adik kandung Julian Mercer. Mencapai gerbang barat benteng dengan serabut akar yang menjalar dari lengan ke rongga dada.",
             "Luka Cakaran Spora Saat Serbuan Apartemen C-14"
         );
+        alicePatient.setDialogueBranches(
+            "Waktu blok kita runtuh... aku terus berlari mengikuti lampu sorot menara benteng. Buku gambar burungku jatuh di lumpur, Kak... maaf ya...",
+            "Kak Julian... tangan kakak di balik kaca masih hangat, ya? Jangan menangis, Kak... apa pun yang harus Kakak pilih malam ini, Alice tidak akan pernah menyalahkan Kakak.",
+            "Jangan nyalakan api itu dulu, Kak... biarkan aku dengar suara Kakak satu menit lagi saja... aku takut sendirian di ruang gelap ini..."
+        );
         addPatient(alicePatient);
 
         // Subject Dr. Aris Vance
@@ -59,6 +64,11 @@ public class Chapter5May extends Chapter {
             "Ilmuwan jenius pencipta formula serum. Membawa cetak biru Vaksin Penawar Massal Timber Heart.",
             "Tergores Pecahan Vial Spora di Koridor Laboratorium"
         );
+        vancePatient.setDialogueBranches(
+            "Satu vial spora mutan pecah saat aku melarikan diri dari lantai lab yang dijebol. Lignifikasiku masih 14%—satu dosis Xylo-Serum bisa menyelamatkanku sepenuhnya.",
+            "Aku tahu... aku tahu siapa yang ada di Bilik 01, Julian. Aku sangat menyesal. Tapi jika aku mati hari ini, jutaan anak lain seperti Alice di seluruh dunia akan ikut membatu.",
+            "Formula vaksin di koper ini menggunakan enkripsi biologis otakku! Tidak ada orang lain di benteng ini yang bisa menyintesisnya. Kau tahu secara medis apa arti angka 74%!"
+        );
         addPatient(vancePatient);
 
         // Subject Leo Vane
@@ -74,6 +84,11 @@ public class Chapter5May extends Chapter {
             "Ayah... dada Leo sesak sekali... Ayah bilang benteng ini aman dari monster kayu...",
             "Putra tunggal Komandan Garrick Vane. Menderita asma kronis dan terinfeksi spora infiltrasi ventilasi.",
             "Infiltrasi Spora Saluran Ventilasi Garnisun"
+        );
+        leoPatient.setDialogueBranches(
+            "Asap kuning masuk ke kamar komandan lewat lubang AC... Ayah tidak sempat membawaku ke ruang steril...",
+            "Petugas... tolong bilang ke Ayah jangan ledakkan bomnya... Aku tidak mau semua orang di sini ikut mati karena aku...",
+            "Ayah berteriak terus di radio... kepalaku sakit sekali mendengar suara ayah..."
         );
         addPatient(leoPatient);
 
@@ -132,6 +147,7 @@ public class Chapter5May extends Chapter {
             state.getPlayer().getBribesAccepted() == 0 &&
             state.getPlayer().getTransfersDone() == 0 &&
             state.getPlayer().getSanity() >= 75 &&
+            state.getPlayer().getMorality() >= 30 &&
             state.getPlayer().getCredits() >= 8500 &&
             state.getPlayer().isWarnedEvac() &&
             state.getPlayer().isSynthesizedVaccine() &&
@@ -174,8 +190,10 @@ public class Chapter5May extends Chapter {
             return;
         }
 
-        // Check Ending 2: The Half-Hollow (APPROVE Alice + Has Stabilizer-X)
-        if (alicePatient.getStatus() == Patient.PatientStatus.APPROVED && state.getPlayer().hasStabilizerX()) {
+        // Check Ending 2: The Half-Hollow (APPROVE Alice + Has Stabilizer-X + Sanity >= 25)
+        if (alicePatient.getStatus() == Patient.PatientStatus.APPROVED &&
+            state.getPlayer().hasStabilizerX() &&
+            state.getPlayer().getSanity() >= 25) {
             state.triggerEnding(new Ending(
                 EndingType.ENDING_2_THE_HALF_HOLLOW,
                 "Julian mengabaikan Dr. Vance dan ancaman Vane, menyuntikkan satu-satunya serum dipadukan Stabilizer-X ilegal ke tubuh Alice.\n" +

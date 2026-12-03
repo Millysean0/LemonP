@@ -1,5 +1,8 @@
 package characters;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Abstract Patient class extending Character.
  * Demonstrates inheritance, encapsulation, and abstract polymorphism.
@@ -23,6 +26,15 @@ public abstract class Patient extends Character {
     private String socialHistory;
     private PatientStatus status;
     private boolean processed;
+    private boolean vitalsScanned;
+    private boolean dossierInspected;
+    private boolean talkedKronologi;
+    private boolean talkedEmpati;
+    private boolean talkedInterogasi;
+    private String replyKronologi;
+    private String replyEmpati;
+    private String replyInterogasi;
+    private List<String> chatHistory;
 
     public Patient(String name, String subjectId, int age, String occupation,
                    double temperature, int heartRate, int lignificationPercentage,
@@ -39,6 +51,16 @@ public abstract class Patient extends Character {
         this.socialHistory = socialHistory;
         this.status = PatientStatus.PENDING;
         this.processed = false;
+        this.vitalsScanned = false;
+        this.dossierInspected = false;
+        this.talkedKronologi = false;
+        this.talkedEmpati = false;
+        this.talkedInterogasi = false;
+        this.replyKronologi = "Saya tidak tahu lagi harus berkata apa, Petugas... Tolong periksa saja berkas saya.";
+        this.replyEmpati = "Terima kasih sudah mau mendengarkan... Di tempat ini, tidak ada yang peduli pada suara kami.";
+        this.replyInterogasi = "Saya bersumpah tidak berbohong! Jangan arahkan lampu itu ke mata saya!";
+        this.chatHistory = new ArrayList<>();
+        this.chatHistory.add(name.split(" ")[0].toUpperCase() + ": \"" + dialogueAudio + "\"");
     }
 
     public String getSubjectId() {
@@ -104,6 +126,138 @@ public abstract class Patient extends Character {
 
     public boolean isProcessed() {
         return processed;
+    }
+
+    public boolean isVitalsScanned() {
+        return vitalsScanned;
+    }
+
+    public void setVitalsScanned(boolean vitalsScanned) {
+        this.vitalsScanned = vitalsScanned;
+    }
+
+    public boolean isDossierInspected() {
+        return dossierInspected;
+    }
+
+    public void setDossierInspected(boolean dossierInspected) {
+        this.dossierInspected = dossierInspected;
+    }
+
+    public boolean isTalkedKronologi() {
+        return talkedKronologi;
+    }
+
+    public void setTalkedKronologi(boolean talkedKronologi) {
+        this.talkedKronologi = talkedKronologi;
+    }
+
+    public boolean isTalkedEmpati() {
+        return talkedEmpati;
+    }
+
+    public void setTalkedEmpati(boolean talkedEmpati) {
+        this.talkedEmpati = talkedEmpati;
+    }
+
+    public boolean isTalkedInterogasi() {
+        return talkedInterogasi;
+    }
+
+    public void setTalkedInterogasi(boolean talkedInterogasi) {
+        this.talkedInterogasi = talkedInterogasi;
+    }
+
+    public String getReplyKronologi() {
+        return replyKronologi;
+    }
+
+    public String getReplyEmpati() {
+        return replyEmpati;
+    }
+
+    public String getReplyInterogasi() {
+        return replyInterogasi;
+    }
+
+    public void setDialogueBranches(String kronologi, String empati, String interogasi) {
+        this.replyKronologi = kronologi;
+        this.replyEmpati = empati;
+        this.replyInterogasi = interogasi;
+    }
+
+    public List<String> getChatHistory() {
+        return chatHistory;
+    }
+
+    public void addChat(String speaker, String message) {
+        chatHistory.add(speaker + ": " + message);
+        if (chatHistory.size() > 12) {
+            chatHistory.remove(0);
+        }
+    }
+
+    /**
+     * Generates an 18-char wide ASCII portrait for the left-corner observation window
+     * inspired by "That's Not My Neighbor" (reflecting status and infection stage).
+     */
+    public String[] getAsciiPortrait() {
+        if (status == PatientStatus.LEMONED) {
+            return new String[] {
+                "   .----------.   ",
+                "  /  XXXXXXXX  \\  ",
+                " |   [PURGED]   | ",
+                " |   ABU SISA   | ",
+                " |   PLASMA     | ",
+                "  \\  1.200 C   /  ",
+                "   '----------'   "
+            };
+        }
+        if (status == PatientStatus.TRANSFERRED) {
+            return new String[] {
+                "   .----------.   ",
+                "  /            \\  ",
+                " |   [KOSONG]   | ",
+                " |  BLACKSITE   | ",
+                " |  TRANSFERRED | ",
+                "  \\            /  ",
+                "   '----------'   "
+            };
+        }
+        if (lignificationPercentage >= 65) {
+            // Eerie multi-eyed / Hollow-like mutated face (That's Not My Neighbor horror vibe!)
+            return new String[] {
+                "    .--------.    ",
+                "   /  ~ ~~ ~  \\   ",
+                "  |  (o)  (o)  |  ",
+                "  | (o) == (o) |  ",
+                "  |   /\\/\\/\\   |  ",
+                "   \\  |#||#|  /   ",
+                "   /'--------'\\   "
+            };
+        } else if (lignificationPercentage > 45) {
+            // Unstable / cracked bark / sweating face
+            return new String[] {
+                "    .--------.    ",
+                "   /  //////  \\   ",
+                "  |  (O)  (o)  |  ",
+                "  |     ^^     |  ",
+                "  |   .----.   |  ",
+                "   \\  '~~~~'  /   ",
+                "   /'--------'\\   "
+            };
+        } else {
+            // Human / salvageable patient
+            return new String[] {
+                "    .--------.    ",
+                "   /  ______  \\   ",
+                "  |  (o)  (o)  |  ",
+                "  |     <>     |  ",
+                "  |    \\__/    |  ",
+                "   \\          /   ",
+                "   /'--------'\\   "
+            };
+        }
     }
 
     /**

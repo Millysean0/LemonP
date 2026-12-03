@@ -136,16 +136,51 @@ public class ConsoleFormatter {
 
     public static String getBootBanner() {
         return """
-        ========================================================================
-         ____ _____ ____ _____ ___  ____     ___  _  _       _  __
-        / ___| ____/ ___|_   _/ _ \\|  _ \\   / _ \\| || |     | |/ /
-        \\___ \\  _|| |     | || | | | |_) | | | | | || |_ ___| ' / 
-         ___) | |__| |___  | || |_| |  _ <  | |_| |__   _|___| . \\ 
-        |____/|_____\\____| |_| \\___/|_| \\_\\  \\___/   |_|     |_|\\_\\
-        ------------------------------------------------------------------------
+        ====================================================================================
+         _____ _   _ _____   _     _____ __  __  ___  _   _
+        |_   _| | | | ____| | |   | ____|  \\/  |/ _ \\| \\ | |
+          | | | |_| |  _|   | |   |  _| | |\\/| | | | |  \\| |
+          | | |  _  | |___  | |___| |___| |  | | |_| | |\\  |
+          |_| |_| |_|_____| |_____|_____|_|  |_|\\___/|_| \\_|
+          ____  ____   ___ _____ ___   ____ ___  _
+         |  _ \\|  _ \\ / _ \\_   _/ _ \\ / ___/ _ \\| |
+         | |_) | |_) | | | || || | | | |  | | | | |
+         |  __/|  _ <| |_| || || |_| | |__| |_| | |___
+         |_|   |_| \\_\\\\___/ |_| \\___/ \\____\\___/|_____|
+        ------------------------------------------------------------------------------------
          VESPERA-BIOTECH // SECTOR 04 TRIAGE TERMINAL v2.0.53
-         STATION PROTOCOL: "THE LEMON PROTOCOL" [CONFIDENTIAL // EYES ONLY]
-        ========================================================================
+         "45% LIGNIFIKASI ADALAH BATAS ANTARA MANUSIA DAN KAYU." [CONFIDENTIAL]
+        ====================================================================================
         """;
+    }
+
+    /**
+     * Strips ANSI escape codes to compute true visible character length.
+     */
+    public static int visibleLength(String text) {
+        if (text == null) return 0;
+        return text.replaceAll("\u001B\\[[;\\d]*m", "").length();
+    }
+
+    /**
+     * Pads a string (which may contain ANSI codes) with spaces to reach exact visible width.
+     */
+    public static String padRightVisible(String text, int width) {
+        if (text == null) text = "";
+        int vis = visibleLength(text);
+        if (vis >= width) {
+            return text;
+        }
+        return text + " ".repeat(width - vis);
+    }
+
+    /**
+     * Truncates plain text safely to maxWidth.
+     */
+    public static String truncatePlain(String text, int maxWidth) {
+        if (text == null) return "";
+        if (text.length() <= maxWidth) return text;
+        if (maxWidth <= 3) return text.substring(0, maxWidth);
+        return text.substring(0, maxWidth - 3) + "...";
     }
 }

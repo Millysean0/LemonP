@@ -61,6 +61,7 @@ public class SaveManager {
         private String chapterTitle;
         private String monthYear;
         private int sanity;
+        private int morality;
         private int credits;
         private int corruption;
         private int bribes;
@@ -111,6 +112,7 @@ public class SaveManager {
             data.chapterTitle = ch != null ? ch.getTitle() : "Unknown";
             data.monthYear = ch != null ? ch.getMonthYear() : "Unknown";
             data.sanity = player.getSanity();
+            data.morality = player.getMorality();
             data.credits = player.getCredits();
             data.corruption = player.getCorruptionLevel();
             data.bribes = player.getBribesAccepted();
@@ -156,6 +158,7 @@ public class SaveManager {
                 state.getChapters().get(i).setCompleted(true);
             }
             player.setSanity(data.sanity);
+            player.setMorality(data.morality);
             player.setCredits(data.credits);
             player.setHasStabilizerX(data.hasStabilizer);
             player.setWarnedEvac(data.warnedEvac);

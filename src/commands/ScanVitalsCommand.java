@@ -25,6 +25,8 @@ public class ScanVitalsCommand implements TerminalCommand {
         }
 
         int lig = p.getLignificationPercentage();
+        p.setVitalsScanned(true);
+        state.log(String.format("Scan %s (%s): Lignifikasi %d%%, Suhu %.1fC.", p.getSubjectId(), p.getName(), lig, p.getTemperature()));
         String ligColor = lig > 45 ? ConsoleFormatter.BRIGHT_RED : ConsoleFormatter.BRIGHT_GREEN;
         String warningText = lig > 45 
             ? ConsoleFormatter.alert("[PERINGATAN PROTOKOL]: LIGNIFIKASI MELEBIHI AMBANG BATAS 45%! JARINGAN SARAF TELAH MEMBATU.")

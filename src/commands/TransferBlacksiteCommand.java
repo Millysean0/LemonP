@@ -61,7 +61,9 @@ public class TransferBlacksiteCommand implements TerminalCommand {
         p.setStatus(Patient.PatientStatus.TRANSFERRED);
         state.getPlayer().incrementTransfersDone();
         state.getPlayer().addCredits(8000);
+        state.getPlayer().modifyMorality(-25);
         state.getPlayer().modifySanity(-15);
+        state.log("TRANSFER BLACKSITE " + p.getSubjectId() + " -> +8000 CR, -25 Moral, -15 Sanity.");
 
         StringBuilder sb = new StringBuilder();
         sb.append(ConsoleFormatter.warning("\n========================================================================\n"));
