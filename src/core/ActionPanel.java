@@ -6,6 +6,7 @@ import chapters.Chapter;
 import chapters.Chapter0Prologue;
 import utils.ConsoleFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -17,6 +18,36 @@ import java.util.List;
  * - Far Right: Action Menu navigable via Arrow Keys / WASD + Enter + Shortcuts
  */
 public class ActionPanel {
+    public static final String[] PORTRAIT_THORNE = {
+        "    .--------.    ",
+        "   /  ______  \\   ",
+        "  |  [o]--[o]  |  ",
+        "  |     ||     |  ",
+        "  |   .----.   |  ",
+        "   \\  | ## |  /   ",
+        "   /'--------'\\   "
+    };
+
+    public static final String[] PORTRAIT_VANE = {
+        "    .========.    ",
+        "   / [GARNISUN]\\  ",
+        "  |  (O)  (O)  |  ",
+        "  |    ====    |  ",
+        "  |  [------]  |  ",
+        "   \\  ######  /   ",
+        "   /'========'\\   "
+    };
+
+    public static final String[] PORTRAIT_ALICE = {
+        "    .--------.    ",
+        "   /  ~~~~~~  \\   ",
+        "  |  (^)  (^)  |  ",
+        "  |     ..     |  ",
+        "  |    \\__/    |  ",
+        "   \\  (syal)  /   ",
+        "   /'--------'\\   "
+    };
+
     public static class ActionItem {
         private String hotkey;
         private String label;
@@ -49,11 +80,15 @@ public class ActionPanel {
 
     private int focusedPatientIndex;
     private int selectedActionIndex;
+    private boolean talkMode;
+    private int selectedTalkIndex;
     private NotesMenu notesMenu;
 
     public ActionPanel(Terminal terminal, GameState state) {
         this.focusedPatientIndex = 0;
         this.selectedActionIndex = 0;
+        this.talkMode = false;
+        this.selectedTalkIndex = 0;
         this.notesMenu = new NotesMenu(terminal, state);
     }
 
@@ -73,6 +108,14 @@ public class ActionPanel {
         this.selectedActionIndex = selectedActionIndex;
     }
 
+    public boolean isTalkMode() {
+        return talkMode;
+    }
+
+    public void setTalkMode(boolean talkMode) {
+        this.talkMode = talkMode;
+    }
+
     public NotesMenu getNotesMenu() {
         return notesMenu;
     }
@@ -84,7 +127,7 @@ public class ActionPanel {
 
         list.add(new ActionItem("V", "Cek Biometrik (Vitals)", "SCAN_VITALS %s", true));
         list.add(new ActionItem("I", "Buka Berkas (Inspect)", "INSPECT %s", true));
-        list.add(new ActionItem("O", "Obrol / Interkom (Talk)", "MONITOR_CELL %s", true));
+        list.add(new ActionItem("O", "Obrol / Interkom (Talk)", "TALK_MODE", true));
         list.add(new ActionItem("E", "Suntik Serum (Approve)", "APPROVE %s", true));
         list.add(new ActionItem("L", "Bakar Plasma (LEMON)", "LEMON %s", true));
 
@@ -117,7 +160,142 @@ public class ActionPanel {
     }
 
     /**
-     * Renders the 4-zone That's Not My Neighbor inspired console interface (width = 114 chars):
+     * Reusable 4-Zone Story & Dialogue Renderer for Prologue, Chapter Briefings, and Interactive Story Events!
+     * Lets the player navigate story choices using W/S (or Arrow keys) + Enter, or number keys 1..N.
+     */
+    public static int promptStoryChoice(
+        Terminal terminal,
+        Player player,
+        String headerTitle,
+        String speakerName,
+        String statusBadge,
+        String[] portrait,
+        String speakerDialogue,
+        String detailInfoText,
+        List<String> choices
+    ) {
+        int selected = 0;
+        while (true) {
+            ConsoleFormatter.clearScreen();
+
+            // TOP HUD BAR (114 chars)
+            ConsoleFormatter.printDivider('=', 114, ConsoleFormatter.GREEN);
+            System.out.println(" " + ConsoleFormatter.phosphor("THE LEMON PROTOCOL") + " | "
+                + ConsoleFormatter.system(headerTitle));
+
+            int sanity = player.getSanity();
+            int sBars = Math.max(0, Math.min(10, sanity / 10));
+            String sanityBar = "[" + "=".repeat(sBars) + " ".repeat(10 - sBars) + "]";
+            String sanityColor = sanity >= 70 ? ConsoleFormatter.BRIGHT_GREEN : (sanity >= 35 ? ConsoleFormatter.BRIGHT_YELLOW : ConsoleFormatter.BRIGHT_RED);
+
+            int moral = player.getMorality();
+            String moralColor = moral >= 15 ? ConsoleFormatter.BRIGHT_CYAN : (moral <= -15 ? ConsoleFormatter.BRIGHT_RED : ConsoleFormatter.WHITE);
+
+            System.out.println(String.format(
+                " OPERATOR: %s | SANITY: %s%s %d%% (%s)%s | MORAL: %s%+d (%s)%s | DANA: %s%d CR%s",
+                player.getOperatorId(),
+                sanityColor, sanityBar, sanity, player.getSanityLabel(), ConsoleFormatter.RESET,
+                moralColor, moral, player.getMoralityLabel(), ConsoleFormatter.RESET,
+                ConsoleFormatter.BRIGHT_YELLOW, player.getCredits(), ConsoleFormatter.RESET
+            ));
+            ConsoleFormatter.printDivider('=', 114, ConsoleFormatter.GREEN);
+
+            List<String> leftMidLines = new ArrayList<>();
+            List<String> chatWrapped = wrapTextStatic(speakerDialogue, 47);
+            if (chatWrapped.size() > 9) {
+                chatWrapped = chatWrapped.subList(0, 9);
+            }
+
+            leftMidLines.add(ConsoleFormatter.system("+--[ KARAKTER ]-------++--[ OBROLAN / TRANSMISI LANGSUNG ]-----------------+"));
+            for (int r = 0; r < 9; r++) {
+                String leftCell;
+                if (r < portrait.length) {
+                    leftCell = "|" + ConsoleFormatter.BRIGHT_CYAN + ConsoleFormatter.padRightVisible(portrait[r], 20) + ConsoleFormatter.RESET + "|";
+                } else if (r == 7) {
+                    leftCell = "|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" " + ConsoleFormatter.truncatePlain(speakerName, 19), 20)) + "|";
+                } else {
+                    leftCell = "|" + ConsoleFormatter.warning(ConsoleFormatter.padRightVisible(" " + ConsoleFormatter.truncatePlain(statusBadge, 19), 20)) + "|";
+                }
+
+                String chatTxt = r < chatWrapped.size() ? chatWrapped.get(r) : "";
+                String rightCell = "| " + ConsoleFormatter.narrative(ConsoleFormatter.padRightVisible(chatTxt, 49)) + "|";
+                leftMidLines.add(leftCell + rightCell);
+            }
+            leftMidLines.add(ConsoleFormatter.system("+---------------------++---------------------------------------------------+"));
+
+            // CENTER DETAIL INFO
+            leftMidLines.add(ConsoleFormatter.phosphor("+--[ DETAIL INFORMASI & SITUASI (TENGAH) ]---------------------------------+"));
+            List<String> infoWrapped = new ArrayList<>();
+            for (String para : detailInfoText.split("\n")) {
+                if (para.trim().isEmpty()) {
+                    infoWrapped.add("");
+                } else {
+                    infoWrapped.addAll(wrapTextStatic(para, 71));
+                }
+            }
+            int infoRows = Math.max(5, Math.min(7, infoWrapped.size()));
+            for (int i = 0; i < infoRows; i++) {
+                String ln = i < infoWrapped.size() ? infoWrapped.get(i) : "";
+                leftMidLines.add("| " + ConsoleFormatter.narrative(ConsoleFormatter.padRightVisible(ln, 73)) + "|");
+            }
+            leftMidLines.add(ConsoleFormatter.phosphor("+--------------------------------------------------------------------------+"));
+
+            // RIGHT MENU (INTERACTIVE CHOICES)
+            List<String> rightLines = new ArrayList<>();
+            rightLines.add(ConsoleFormatter.phosphor("+--[ PILIHAN RESPON (WASD/ARROW) ]--+"));
+            for (int i = 0; i < choices.size(); i++) {
+                List<String> optWrap = wrapTextStatic(String.format("[%d] %s", i + 1, choices.get(i)), 31);
+                for (int w = 0; w < optWrap.size(); w++) {
+                    String prefix = (w == 0) ? (i == selected ? " > " : "   ") : "   ";
+                    if (i == selected) {
+                        rightLines.add("|" + ConsoleFormatter.color(ConsoleFormatter.padRightVisible(prefix + optWrap.get(w), 35), ConsoleFormatter.BRIGHT_GREEN) + "|");
+                    } else {
+                        rightLines.add("|" + ConsoleFormatter.narrative(ConsoleFormatter.padRightVisible(prefix + optWrap.get(w), 35)) + "|");
+                    }
+                }
+            }
+            while (rightLines.size() < leftMidLines.size() - 3) {
+                rightLines.add("|" + " ".repeat(35) + "|");
+            }
+            rightLines.add(ConsoleFormatter.faint("+-----------------------------------+"));
+            rightLines.add("|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" W/S   : Pilih | Enter: Konfirmasi", 35)) + "|");
+            rightLines.add(ConsoleFormatter.phosphor("+-----------------------------------+"));
+
+            int totalRows = Math.max(leftMidLines.size(), rightLines.size());
+            for (int r = 0; r < totalRows; r++) {
+                String l = r < leftMidLines.size() ? leftMidLines.get(r) : " ".repeat(76);
+                String rt = r < rightLines.size() ? rightLines.get(r) : "";
+                System.out.println(" " + ConsoleFormatter.padRightVisible(l, 76) + " " + rt);
+            }
+            ConsoleFormatter.printDivider('=', 114, ConsoleFormatter.GREEN);
+            System.out.print(ConsoleFormatter.phosphor(String.format(" [W/S + Enter] atau ketik [1-%d] > ", choices.size())));
+
+            String input = terminal.readInput();
+            if (input == null) return selected + 1;
+            String raw = input.trim();
+
+            if (raw.isEmpty()) {
+                return selected + 1;
+            }
+            if (NotesMenu.isUp(raw)) {
+                selected = (selected - 1 + choices.size()) % choices.size();
+                continue;
+            }
+            if (NotesMenu.isDown(raw)) {
+                selected = (selected + 1) % choices.size();
+                continue;
+            }
+            try {
+                int num = Integer.parseInt(raw);
+                if (num >= 1 && num <= choices.size()) {
+                    return num;
+                }
+            } catch (NumberFormatException ignored) {}
+        }
+    }
+
+    /**
+     * Renders the 4-zone That's Not My Neighbor inspired triage interface (width = 114 chars):
      * Left+Middle (75 chars) | Right Menu (38 chars)
      */
     public void displayPanel(GameState state) {
@@ -132,7 +310,7 @@ public class ActionPanel {
         }
 
         Patient target = patients.get(focusedPatientIndex);
-        if (target.isProcessed()) {
+        if (target.isProcessed() && !talkMode) {
             for (int i = 0; i < patients.size(); i++) {
                 if (!patients.get(i).isProcessed()) {
                     focusedPatientIndex = i;
@@ -169,7 +347,6 @@ public class ActionPanel {
         System.out.println(" " + ConsoleFormatter.phosphor("THE LEMON PROTOCOL") + " | "
             + ConsoleFormatter.system(chTitle) + " | BILIK: " + tabs.toString());
 
-        // Sanity Meter & Morality Meter Bar
         int sanity = player.getSanity();
         int sBars = Math.max(0, Math.min(10, sanity / 10));
         String sanityBar = "[" + "=".repeat(sBars) + " ".repeat(10 - sBars) + "]";
@@ -187,8 +364,6 @@ public class ActionPanel {
         ));
         ConsoleFormatter.printDivider('=', 114, ConsoleFormatter.GREEN);
 
-        // Build Left+Middle Rows (75 chars wide) and Right Menu Rows (37 chars wide)
-        // Left-Corner Character Frame (23 chars) + Chat Box next to it (51 chars) = 75 chars
         List<String> leftMidLines = new ArrayList<>();
 
         // TOP SECTION: [KARAKTER (Kiri Pojok)] + [KOTAK OBROLAN (Sebelahnya)]
@@ -215,7 +390,7 @@ public class ActionPanel {
             }
 
             String chatTxt = r < chatLines.size() ? chatLines.get(r) : "";
-            String chatCol = r == 0 ? ConsoleFormatter.BRIGHT_YELLOW : ConsoleFormatter.WHITE;
+            String chatCol = (r == 0) ? ConsoleFormatter.BRIGHT_YELLOW : ConsoleFormatter.WHITE;
             String rightCell = "| " + chatCol + ConsoleFormatter.padRightVisible(chatTxt, 49) + ConsoleFormatter.RESET + "|";
             leftMidLines.add(leftCell + rightCell);
         }
@@ -226,7 +401,7 @@ public class ActionPanel {
 
         String ligStr = target.isVitalsScanned()
             ? String.format("%d%% (%s)", target.getLignificationPercentage(), target.getLignificationPercentage() > 45 ? "! >45% LEMON !" : "<=45% AMAN")
-            : "[BELUM DIPINDAI - PILIH CEK BIOMETRIK]";
+            : "[BELUM DIPINDAI - Pilih Cek Biometrik (V)]";
         String ligColor = !target.isVitalsScanned() ? ConsoleFormatter.GRAY
             : (target.getLignificationPercentage() > 45 ? ConsoleFormatter.BRIGHT_RED : ConsoleFormatter.BRIGHT_GREEN);
 
@@ -241,15 +416,14 @@ public class ActionPanel {
 
         String historyText = target.isDossierInspected()
             ? target.getSocialHistory()
-            : "[BERKAS TERTUTUP - Pilih 'Buka Berkas (Inspect)' untuk membaca riwayat]";
-        List<String> infoWrap = wrapText("BERKAS: " + historyText, 71);
+            : "[BERKAS TERTUTUP - Pilih 'Buka Berkas (I)' untuk membaca riwayat]";
+        List<String> infoWrap = wrapTextStatic("BERKAS: " + historyText, 71);
         for (int i = 0; i < 2; i++) {
             String ln = i < infoWrap.size() ? infoWrap.get(i) : "";
             String col = target.isDossierInspected() ? ConsoleFormatter.WHITE : ConsoleFormatter.GRAY;
             leftMidLines.add("| " + col + ConsoleFormatter.padRightVisible(ln, 73) + ConsoleFormatter.RESET + "|");
         }
 
-        // Tutorial hint or System Log inside center box
         leftMidLines.add(ConsoleFormatter.faint("+--[ LOG SISTEM & AKTIVITAS TERBARU ]--------------------------------------+"));
         if (currentChapter instanceof Chapter0Prologue) {
             leftMidLines.add("| " + ConsoleFormatter.alert(ConsoleFormatter.padRightVisible("TUTORIAL: [V] Cek Biometrik -> [I] Buka Berkas -> [O] Obrol -> [E] Suntik", 73)) + "|");
@@ -265,33 +439,61 @@ public class ActionPanel {
         }
         leftMidLines.add(ConsoleFormatter.phosphor("+--------------------------------------------------------------------------+"));
 
-        // RIGHT SECTION: [MENU TINDAKAN] (37 chars wide)
-        List<ActionItem> actions = buildActionList(state);
-        if (selectedActionIndex >= actions.size()) {
-            selectedActionIndex = 0;
-        }
-
+        // RIGHT SECTION: [MENU TINDAKAN] OR [MENU OBROLAN INTERKOM] (37 chars wide)
         List<String> rightLines = new ArrayList<>();
-        rightLines.add(ConsoleFormatter.phosphor("+--[ MENU TINDAKAN (WASD/ARROW) ]---+"));
-        for (int i = 0; i < actions.size(); i++) {
-            ActionItem act = actions.get(i);
-            String lineText = String.format("[%s] %s", act.getHotkey(), ConsoleFormatter.truncatePlain(act.getLabel(), 27));
-            if (i == selectedActionIndex) {
-                rightLines.add("|" + ConsoleFormatter.color(ConsoleFormatter.padRightVisible(" > " + lineText, 35), ConsoleFormatter.BRIGHT_GREEN) + "|");
-            } else {
-                rightLines.add("|" + ConsoleFormatter.narrative(ConsoleFormatter.padRightVisible("   " + lineText, 35)) + "|");
+        if (talkMode) {
+            List<String> talkOpts = Arrays.asList(
+                "[1] Tanya kronologi paparan",
+                "[2] Beri empati (+Moral/+Sanity)",
+                "[3] Interogasi keras (-Moral)",
+                "[0] Tutup saluran interkom"
+            );
+            rightLines.add(ConsoleFormatter.warning("+--[ MODE OBROLAN INTERKOM ]--------+"));
+            for (int i = 0; i < talkOpts.size(); i++) {
+                String txt = ConsoleFormatter.truncatePlain(talkOpts.get(i), 31);
+                if (i == selectedTalkIndex) {
+                    rightLines.add("|" + ConsoleFormatter.color(ConsoleFormatter.padRightVisible(" > " + txt, 35), ConsoleFormatter.BRIGHT_GREEN) + "|");
+                } else {
+                    rightLines.add("|" + ConsoleFormatter.narrative(ConsoleFormatter.padRightVisible("   " + txt, 35)) + "|");
+                }
             }
+            while (rightLines.size() < leftMidLines.size() - 3) {
+                rightLines.add("|" + " ".repeat(35) + "|");
+            }
+            rightLines.add(ConsoleFormatter.faint("+-----------------------------------+"));
+            rightLines.add("|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" W/S+Enter / [1-3]: Pilih Topik", 35)) + "|");
+            rightLines.add("|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" [0] / ESC : Kembali ke Menu", 35)) + "|");
+            while (rightLines.size() < leftMidLines.size() - 1) {
+                rightLines.add("|" + " ".repeat(35) + "|");
+            }
+            rightLines.add(ConsoleFormatter.warning("+-----------------------------------+"));
+        } else {
+            List<ActionItem> actions = buildActionList(state);
+            if (selectedActionIndex >= actions.size()) {
+                selectedActionIndex = 0;
+            }
+
+            rightLines.add(ConsoleFormatter.phosphor("+--[ MENU TINDAKAN (WASD/ARROW) ]---+"));
+            for (int i = 0; i < actions.size(); i++) {
+                ActionItem act = actions.get(i);
+                String lineText = String.format("[%s] %s", act.getHotkey(), ConsoleFormatter.truncatePlain(act.getLabel(), 27));
+                if (i == selectedActionIndex) {
+                    rightLines.add("|" + ConsoleFormatter.color(ConsoleFormatter.padRightVisible(" > " + lineText, 35), ConsoleFormatter.BRIGHT_GREEN) + "|");
+                } else {
+                    rightLines.add("|" + ConsoleFormatter.narrative(ConsoleFormatter.padRightVisible("   " + lineText, 35)) + "|");
+                }
+            }
+            while (rightLines.size() < leftMidLines.size() - 3) {
+                rightLines.add("|" + " ".repeat(35) + "|");
+            }
+            rightLines.add(ConsoleFormatter.faint("+-----------------------------------+"));
+            rightLines.add("|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" W/S   : Naik/Turun | Enter: Pilih", 35)) + "|");
+            rightLines.add("|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" A/D   : Ganti Bilik Pasien", 35)) + "|");
+            while (rightLines.size() < leftMidLines.size() - 1) {
+                rightLines.add("|" + " ".repeat(35) + "|");
+            }
+            rightLines.add(ConsoleFormatter.phosphor("+-----------------------------------+"));
         }
-        while (rightLines.size() < leftMidLines.size() - 3) {
-            rightLines.add("|" + " ".repeat(35) + "|");
-        }
-        rightLines.add(ConsoleFormatter.faint("+-----------------------------------+"));
-        rightLines.add("|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" W/S   : Naik/Turun | Enter: Pilih", 35)) + "|");
-        rightLines.add("|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" A/D   : Ganti Bilik Pasien", 35)) + "|");
-        while (rightLines.size() < leftMidLines.size() - 1) {
-            rightLines.add("|" + " ".repeat(35) + "|");
-        }
-        rightLines.add(ConsoleFormatter.phosphor("+-----------------------------------+"));
 
         // Render side-by-side!
         int totalRows = Math.max(leftMidLines.size(), rightLines.size());
@@ -309,7 +511,7 @@ public class ActionPanel {
         List<String> history = p.getChatHistory();
         int start = Math.max(0, history.size() - 3);
         for (int i = start; i < history.size(); i++) {
-            lines.addAll(wrapText(history.get(i), maxWidth));
+            lines.addAll(wrapTextStatic(history.get(i), maxWidth));
         }
         if (lines.size() > 9) {
             return lines.subList(lines.size() - 9, lines.size());
@@ -317,7 +519,7 @@ public class ActionPanel {
         return lines;
     }
 
-    private List<String> wrapText(String text, int maxLen) {
+    public static List<String> wrapTextStatic(String text, int maxLen) {
         List<String> lines = new ArrayList<>();
         if (text == null) return lines;
         String[] words = text.split("\\s+");
@@ -340,6 +542,41 @@ public class ActionPanel {
     public String resolveCommand(GameState state, String input) {
         if (input == null) return null;
         String raw = input.trim();
+
+        // Handle interactive Talk Mode right inside the 4-zone UI!
+        if (talkMode) {
+            Chapter ch = state.getCurrentChapter();
+            Patient target = (ch != null && !ch.getPatients().isEmpty()) ? ch.getPatients().get(focusedPatientIndex) : null;
+            if (raw.isEmpty()) {
+                if (selectedTalkIndex == 3) {
+                    talkMode = false;
+                    return null;
+                }
+                if (target != null) {
+                    return "MONITOR_CELL " + target.getSubjectId() + " " + (selectedTalkIndex + 1);
+                }
+                talkMode = false;
+                return null;
+            }
+            if (NotesMenu.isUp(raw)) {
+                selectedTalkIndex = (selectedTalkIndex - 1 + 4) % 4;
+                return null;
+            }
+            if (NotesMenu.isDown(raw)) {
+                selectedTalkIndex = (selectedTalkIndex + 1) % 4;
+                return null;
+            }
+            if (raw.equals("0") || raw.equalsIgnoreCase("B") || raw.equalsIgnoreCase("ESC") || raw.equalsIgnoreCase("Q")) {
+                talkMode = false;
+                return null;
+            }
+            if ((raw.equals("1") || raw.equals("2") || raw.equals("3")) && target != null) {
+                selectedTalkIndex = Integer.parseInt(raw) - 1;
+                return "MONITOR_CELL " + target.getSubjectId() + " " + raw;
+            }
+            return null;
+        }
+
         List<ActionItem> actions = buildActionList(state);
 
         // Empty input (Pressing Enter directly) executes the highlighted action
@@ -352,7 +589,7 @@ public class ActionPanel {
 
         String upper = raw.toUpperCase();
 
-        // 1. WASD / Arrow Navigation (Zero conflicts with action hotkeys!)
+        // 1. WASD / Arrow Navigation
         if (NotesMenu.isUp(raw)) {
             selectedActionIndex = (selectedActionIndex - 1 + actions.size()) % actions.size();
             return null;
@@ -391,13 +628,27 @@ public class ActionPanel {
             }
         }
 
-        // 4. Direct typed command fallback (e.g., APPROVE #0105, SCAN_VITALS #0104, EXIT)
+        // 4. Direct typed command fallback
         return raw;
     }
 
     private String executeActionItem(GameState state, ActionItem act) {
         if (act.getCommandFormat().equals("NOTES_MENU")) {
             notesMenu.openMenu();
+            return null;
+        }
+
+        if (act.getCommandFormat().equals("TALK_MODE")) {
+            Chapter ch = state.getCurrentChapter();
+            if (ch != null && !ch.getPatients().isEmpty()) {
+                Patient target = ch.getPatients().get(focusedPatientIndex);
+                if (target.getStatus() == Patient.PatientStatus.LEMONED || target.getStatus() == Patient.PatientStatus.TRANSFERRED) {
+                    state.log("Interkom " + target.getIsolationChamber() + " mati (bilik kosong).");
+                    return null;
+                }
+                this.talkMode = true;
+                this.selectedTalkIndex = 0;
+            }
             return null;
         }
 

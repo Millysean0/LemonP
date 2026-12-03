@@ -111,9 +111,24 @@ public class Game {
                 if (currentChapter instanceof Chapter0Prologue ch0) {
                     ch0.playPrologueInterview(terminal, player);
                 } else {
-                    terminal.displayChapterIntro(currentChapter, player);
-                    System.out.print(ConsoleFormatter.phosphor("\nTekan [Enter] untuk masuk ke ruang bilik isolasi..."));
-                    terminal.readInput();
+                    String[] spkPortrait = currentChapter.getChapterNumber() == 5
+                        ? ActionPanel.PORTRAIT_VANE
+                        : ActionPanel.PORTRAIT_THORNE;
+                    String spkName = currentChapter.getChapterNumber() == 5
+                        ? "KOMANDAN VANE"
+                        : "DIREKTUR THORNE";
+                    ActionPanel.promptStoryChoice(
+                        terminal,
+                        player,
+                        String.format("CHAPTER %d: %s (%s)", currentChapter.getChapterNumber(), currentChapter.getTitle().toUpperCase(), currentChapter.getMonthYear()),
+                        spkName,
+                        "[MEMORANDUM]",
+                        spkPortrait,
+                        spkName + ": \"" + currentChapter.getDirectorMessage() + "\"",
+                        currentChapter.getWorldStateIntro() + "\n" +
+                        String.format("KUOTA SERUM BULAN INI: %02d DOSIS | GAJI OPERATOR MASUK: +1.200 CR", currentChapter.getRemainingSerumQuota()),
+                        java.util.Collections.singletonList("Buka bilik isolasi & mulai tugas triase bulan ini")
+                    );
                 }
                 ConsoleFormatter.clearScreen();
             }
@@ -152,7 +167,12 @@ public class Game {
 
             // Process command through CommandProcessor
             var result = commandProcessor.processInput(state, resolvedCmd);
-            if (result.getMessage() != null && !result.getMessage().isEmpty()) {
+            String upperCmd = resolvedCmd.trim().toUpperCase();
+            boolean inPlaceUpdate = upperCmd.startsWith("SCAN_VITALS ")
+                || upperCmd.startsWith("INSPECT ")
+                || upperCmd.startsWith("MONITOR_CELL ");
+
+            if (!inPlaceUpdate && result.getMessage() != null && !result.getMessage().isEmpty()) {
                 ConsoleFormatter.clearScreen();
                 System.out.println(result.getMessage());
                 if (!state.isGameOver() && !state.isChapterTransitionPending()) {

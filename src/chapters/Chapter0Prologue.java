@@ -3,9 +3,11 @@ package chapters;
 import characters.InfectedPatient;
 import characters.Patient;
 import characters.Player;
+import core.ActionPanel;
 import core.GameState;
 import core.Terminal;
-import utils.ConsoleFormatter;
+import java.util.Arrays;
+import java.util.Collections;
 
 /**
  * Chapter 0: Prologue - Desember 2052: Sumpah di Balik Kaca.
@@ -63,131 +65,92 @@ public class Chapter0Prologue extends Chapter {
     }
 
     /**
-     * Plays the narrative visual novel interview scene between Julian Mercer and Director Marcus Thorne.
+     * Plays the narrative visual novel interview scene between Julian Mercer and Director Marcus Thorne
+     * using the unified 4-zone That's Not My Neighbor workstation layout.
      */
     public void playPrologueInterview(Terminal terminal, Player player) {
-        ConsoleFormatter.clearScreen();
-        ConsoleFormatter.printHeader("PROLOG: SUMPAH DI BALIK KACA // DESEMBER 2052");
-        System.out.println(ConsoleFormatter.system("LOKASI: Gedung Rekrutmen Vespera-Biotech, Pintu Gerbang Sektor 04"));
-        System.out.println(ConsoleFormatter.narrative(
-            "\nDi luar dinding baja tebal benteng Sektor 04, badai salju bercampur kabut spora kuning (Pine Rot)\n" +
-            "menerpa jendela lantai 12 dengan lolongan sunyi.\n\n" +
-            "Di Distrik Luar yang miskin dan tak berpelindung, adikmu Alice (17 tahun) terbaring di ranjang sempit.\n" +
-            "Paru-parunya yang lemah terserang asma kronis dan tercekik partikel kayu busuk.\n" +
-            "Satu-satunya harapan agar Alice bertahan hidup adalah unit penyaring udara darurat Filter HEPA-9\n" +
-            "dan obat pembersih paru-paru. Harganya mahal, dan hanya staf resmi Vespera-Biotech yang memiliki\n" +
-            "izin legal untuk mengirimkan paket logistik medis melintasi pos penjagaan garnisun.\n\n" +
-            "Karena itulah kau berada di sini, Julian Mercer. Melamar menjadi Petugas Triase Sektor 04 (#04-K)."
-        ));
-        ConsoleFormatter.printDivider('-', 76, ConsoleFormatter.GREEN);
-        System.out.print(ConsoleFormatter.phosphor("Tekan [Enter] untuk melangkah ke meja wawancara..."));
-        terminal.readInput();
+        // Scene 1: Alice & Motivation
+        ActionPanel.promptStoryChoice(
+            terminal,
+            player,
+            "PROLOG: SUMPAH DI BALIK KACA (DESEMBER 2052)",
+            "ALICE MERCER",
+            "[DISTRIK LUAR]",
+            ActionPanel.PORTRAIT_ALICE,
+            "ALICE: \"Kak Julian... hari ini salju pertama turun di Distrik Luar. Kabut kuningnya makin dingin sampai masuk ke kamar. Alice doakan wawancara Kakak di benteng Vespera lancar ya... supaya kita bisa beli Filter HEPA-9.\"",
+            "LOKASI: Gedung Rekrutmen Vespera-Biotech, Pintu Gerbang Sektor 04.\n" +
+            "MOTIVASI: Adikmu, Alice (17 th), menderita asma kronis akibat kabut spora kuning.\n" +
+            "Hanya staf resmi Vespera-Biotech yang memiliki izin mengirim logistik Filter HEPA-9 ke Distrik Luar.",
+            Collections.singletonList("Masuk ke ruang wawancara Direktur Marcus Thorne")
+        );
 
-        ConsoleFormatter.clearScreen();
-        ConsoleFormatter.printHeader("WAWANCARA PENUGASAN: DIREKTUR MARCUS THORNE");
-        System.out.println(ConsoleFormatter.narrative(
-            "Kau duduk di depan meja logam hitam yang dingin. Di hadapanmu, Direktur Marcus Thorne\n" +
-            "menatap berkas riwayat hidupmu dengan mata tajam tanpa emosi. Di kerah jasnya tersemat pin perak Vespera.\n"
-        ));
-        System.out.println(ConsoleFormatter.system("DIREKTUR THORNE:"));
-        System.out.println(ConsoleFormatter.narrative(
-            "\"Julian Mercer. Tiga puluh satu tahun. Mantan asisten riset farmakologi klinis.\n" +
-            "Catatan akademikmu rapi. Bersih dari asosiasi serikat buruh terlarang.\n\n" +
-            "Tapi ketahuilah satu hal, Mercer: ruangan triase di Sektor 04 bukan klinik amal.\n" +
-            "Kita hidup di dunia di mana pohon induk memangsa peradaban manusia dari tulang hingga otak.\n" +
-            "Xylo-Serum adalah getah sintetis paling mahal di bumi ini, dan pasokan kita amat sangat terbatas.\""
-        ));
-        System.out.println(ConsoleFormatter.narrative(
-            "\nThorne mencondongkan tubuhnya ke depan, mengetuk meja dengan pulpen baja:\n"
-        ));
-        System.out.println(ConsoleFormatter.system("DIREKTUR THORNE:"));
-        System.out.println(ConsoleFormatter.narrative(
-            "\"Jika seorang pasien datang merangkak dengan lignifikasi 46% - hanya 1% di atas batas regulasi -\n" +
-            "dan dia menangis memohon belas kasihanmu sambil memegang foto keluarganya...\n" +
-            "Apa yang akan kau lakukan, Mercer?\""
-        ));
+        // Scene 2: Thorne's First Question (45% Rule)
+        int c1 = ActionPanel.promptStoryChoice(
+            terminal,
+            player,
+            "PROLOG: WAWANCARA PENUGASAN (DESEMBER 2052)",
+            "DIREKTUR THORNE",
+            "[PEWAWANCARA]",
+            ActionPanel.PORTRAIT_THORNE,
+            "THORNE: \"Julian Mercer, 31 tahun. Catatan akademikmu bersih. Tapi ketahuilah: Sektor 04 bukan klinik amal. Jika seorang pasien datang dengan lignifikasi 46%—hanya 1% di atas batas regulasi—dan dia menangis memohon sambil memegang foto keluarganya... apa yang akan kau lakukan?\"",
+            "PEWAWANCARA: Direktur Marcus Thorne (Kepala Operasi Sektor 04).\n" +
+            "POSISI DILAMAR: Operator Triase Medis #04-K (Gaji: 1.200 CR / bulan).\n" +
+            "ATURAN DASAR: Lignifikasi <= 45% diberi Xylo-Serum. > 45% dimusnahkan (Protokol Lemon).",
+            Arrays.asList(
+                "\"Saya akan mematuhi Protokol Lemon. Menarik tuas pembakar plasma 1.200 C.\"",
+                "\"Saya di sini demi Alice. Regulasi apa pun akan saya jalankan demi keselamatannya.\"",
+                "\"Saya petugas medis. Saya akan melihat apakah masih ada peluang menyelamatkannya.\""
+            )
+        );
 
-        ConsoleFormatter.printDivider('=', 76, ConsoleFormatter.CYAN);
-        System.out.println(ConsoleFormatter.phosphor("PILIHAN JAWABAN ANDA:"));
-        System.out.println(ConsoleFormatter.narrative("  [1] \"Saya akan mematuhi Protokol Lemon. Menarik tuas pembakar plasma 1.200°C.\""));
-        System.out.println(ConsoleFormatter.narrative("  [2] \"Saya di sini hanya demi Alice. Apapun regulasi benteng, saya akan jalankan demi keselamatannya.\""));
-        System.out.println(ConsoleFormatter.narrative("  [3] \"Saya adalah petugas medis. Saya akan melihat apakah masih ada peluang untuk menyelamatkannya.\""));
-        ConsoleFormatter.printDivider('=', 76, ConsoleFormatter.CYAN);
-        System.out.print(ConsoleFormatter.phosphor("Pilihan Anda [1-3]: "));
-
-        String choice = terminal.readInput();
-        if (choice == null) choice = "1";
-        choice = choice.trim();
-
-        ConsoleFormatter.clearScreen();
-        ConsoleFormatter.printHeader("EVALUASI DIREKTUR THORNE");
-
-        if (choice.equals("2")) {
+        String thorneReaction;
+        if (c1 == 2) {
             player.modifyMorality(5);
-            System.out.println(ConsoleFormatter.system("DIREKTUR THORNE:"));
-            System.out.println(ConsoleFormatter.narrative(
-                "Thorne tersenyum tipis dan menyandarkan punggungnya ke kursi.\n\n" +
-                "\"Kejujuran yang dingin. Bagus. Aku lebih percaya pada manusia yang digerakkan oleh komitmen pribadi\n" +
-                "daripada idealis munafik yang bersumpah atas nama kemanusiaan semu.\n" +
-                "Selama kau menjalankan triase sesuai angka dan tidak memboroskan serum benteng,\n" +
-                "gaji 1.200 Kreditmu dan paket filter udara untuk adikmu akan kukirimkan setiap bulan tepat waktu.\""
-            ));
-        } else if (choice.equals("3")) {
+            thorneReaction = "THORNE: \"Kejujuran yang dingin. Bagus. Selama kau bekerja sesuai angka, gaji 1.200 CR dan filter untuk adikmu akan kukirim tepat waktu. Satu pertanyaan lagi: jika suatu hari tugas menuntutmu memilih antara negara dan darah dagingmu, apakah tanganmu akan gemetar?\"";
+        } else if (c1 == 3) {
             player.modifyMorality(10);
-            System.out.println(ConsoleFormatter.system("DIREKTUR THORNE:"));
-            System.out.println(ConsoleFormatter.narrative(
-                "Thorne mendengus sinis, matanya menyipit dingin.\n\n" +
-                "\"Jawaban naif khas orang luar dinding benteng. Di atas 45%, serabut kayu telah menembus lobus frontalis.\n" +
-                "Memberinya serum murni hanya memperpanjang penderitaan monster kayu di dalam tengkoraknya.\n" +
-                "Tapi kau akan segera paham. Realitas di balik kaca bilik isolasi akan mendewasakan idealismu.\""
-            ));
+            thorneReaction = "THORNE: \"Jawaban naif khas orang luar dinding. Di atas 45%, akar kayu sudah menembus otak. Realitas di balik kaca akan mendewasakanmu. Satu pertanyaan terakhir: jika tugas menuntutmu memilih antara negara dan adikmu Alice, apakah tanganmu akan gemetar?\"";
         } else {
             player.modifyMorality(-5);
-            System.out.println(ConsoleFormatter.system("DIREKTUR THORNE:"));
-            System.out.println(ConsoleFormatter.narrative(
-                "Thorne mengangguk mantap, puas mendengar jawabanmu.\n\n" +
-                "\"Tepat sekali. Disiplin moral adalah pondasi yang menjaga benteng ini tidak runtuh dari dalam.\n" +
-                "Di bilik triase, belas kasihan tanpa dasar sains adalah bentuk pembunuhan terselubung terhadap warga sehat.\""
-            ));
+            thorneReaction = "THORNE: \"Tepat sekali. Disiplin moral adalah pondasi benteng ini. Belas kasihan tanpa sains adalah pembunuhan. Satu pertanyaan terakhir: jika suatu hari tugas menuntutmu memilih antara negara dan adikmu Alice, apakah tanganmu akan gemetar?\"";
         }
 
-        System.out.println(ConsoleFormatter.narrative(
-            "\nThorne menatap formulir kontrakmu sekali lagi sebelum bertanya dengan nada rendah:\n"
-        ));
-        System.out.println(ConsoleFormatter.system("DIREKTUR THORNE:"));
-        System.out.println(ConsoleFormatter.narrative(
-            "\"Satu pertanyaan terakhir, Mercer. Adikmu, Alice, tinggal di Blok C-14 Distrik Luar.\n" +
-            "Jika suatu hari nanti protokol ini menuntutmu memilih antara tugas negara dan darah dagingmu sendiri...\n" +
-            "apakah tanganmu akan gemetar?\""
-        ));
-        ConsoleFormatter.printDivider('-', 76, ConsoleFormatter.CYAN);
-        System.out.println(ConsoleFormatter.narrative("  [1] \"Tugas dan protokol tetap di atas segalanya, Direktur.\""));
-        System.out.println(ConsoleFormatter.narrative("  [2] \"Saya akan tetap bekerja sesuai aturan, selama Alice aman.\""));
-        System.out.print(ConsoleFormatter.phosphor("Pilihan Anda [1-2]: "));
-        String choice2 = terminal.readInput();
-        if (choice2 != null && choice2.trim().equals("2")) {
+        // Scene 3: Thorne's Second Question (Alice)
+        int c2 = ActionPanel.promptStoryChoice(
+            terminal,
+            player,
+            "PROLOG: EVALUASI SUMPAH #04-K",
+            "DIREKTUR THORNE",
+            "[EVALUASI]",
+            ActionPanel.PORTRAIT_THORNE,
+            thorneReaction,
+            "CATATAN PSIKOLOGIS: Direktur Thorne sedang menguji ketahanan mentalmu.\n" +
+            "Pilihanmu di prolog akan membentuk skor Moralitas awal Julian Mercer.",
+            Arrays.asList(
+                "\"Tugas dan protokol negara tetap di atas segalanya, Direktur.\"",
+                "\"Saya akan bekerja sesuai aturan, selama keselamatan Alice terjamin.\""
+            )
+        );
+        if (c2 == 2) {
             player.modifyMorality(5);
         } else {
             player.modifyMorality(-5);
         }
 
-        System.out.println(ConsoleFormatter.narrative(
-            "\nThorne menekan saklar merah di konsol meja. Dinding di sebelah kiri perlahan bergeser terbuka,\n" +
-            "menampakkan ruang triase berlampu hijau fosfor dengan bilik isolasi berlapis kaca anti-ledakan."
-        ));
-        System.out.println(ConsoleFormatter.system("\nDIREKTUR THORNE:"));
-        System.out.println(ConsoleFormatter.narrative(
-            "\"Sebelum kontrak dinasmu kucap resmi dan kau bertugas per 1 Januari 2053,\n" +
-            "kau harus lulus Ujian Simulasi Praktik Triase.\n" +
-            "Di Bilik Simulasi telah menunggu Subjek Uji #0001: Marcus Boyd, seorang relawan sipil terinfeksi ringan.\n" +
-            "Tunjukkan padaku bagaimana kau memeriksa biometriknya dan mengambil keputusan yang sah!\""
-        ));
-
-        ConsoleFormatter.printDivider('-', 76, ConsoleFormatter.GREEN);
-        System.out.println(ConsoleFormatter.phosphor("[SISTEM TRIASE SEKTOR 04 DIAKTIFKAN - MODE TUTORIAL INTERAKTIF]"));
-        System.out.print(ConsoleFormatter.phosphor("Tekan [Enter] untuk duduk di kursi Operator #04-K..."));
-        terminal.readInput();
-        ConsoleFormatter.clearScreen();
+        // Scene 4: Entering Simulation Console
+        ActionPanel.promptStoryChoice(
+            terminal,
+            player,
+            "PROLOG: UJIAN SIMULASI PRAKTIK TRIASE",
+            "DIREKTUR THORNE",
+            "[SERTIFIKASI]",
+            ActionPanel.PORTRAIT_THORNE,
+            "THORNE: \"Cukup bicaranya. Di Bilik Simulasi telah menunggu Subjek Uji #0001: Marcus Boyd. Periksa biometriknya [V], buka berkasnya [I], ajak bicara lewat interkom [O], lalu ambil keputusan yang sah!\"",
+            "PANDUAN TUTORIAL INTERAKTIF:\n" +
+            "1. Gunakan [W/S] atau Panah Atas/Bawah + [Enter] untuk memilih menu di kanan.\n" +
+            "2. Cek Biometrik [V], Berkas [I], Obrol [O], lalu Suntik [E] jika lignifikasi <= 45%.",
+            Collections.singletonList("Duduk di kursi Operator #04-K dan mulai simulasi!")
+        );
     }
 
     @Override
