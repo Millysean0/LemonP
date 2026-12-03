@@ -5,7 +5,7 @@ import characters.Patient;
 import core.GameState;
 
 /**
- * Chapter 1: Januari 2053 — 'Prosedur Standar'
+ * Chapter 1: Januari 2053  -  'Prosedur Standar'
  * Introduces the baseline mechanics, moral baseline, and Alice's initial cheerfulness.
  */
 public class Chapter1January extends Chapter {
@@ -18,14 +18,14 @@ public class Chapter1January extends Chapter {
             "masih beroperasi secara teratur di bawah protokol triase Kementerian Kesehatan dan Vespera-Biotech.\n" +
             "Gaji bulanan pertama (1.200 CR) telah disalurkan.",
             "Ingat protokolnya, Mercer. Di atas 45% lignifikasi otak, jaringan saraf tidak bisa dipulihkan.\n" +
-            "Jangan dengarkan tangisan mereka. Itu bukan manusia yang bicara—itu parasit yang meniru suara\n" +
+            "Jangan dengarkan tangisan mereka. Itu bukan manusia yang bicara - itu parasit yang meniru suara\n" +
             "manusia agar kau membuka pintu.",
             3,
             "Kak Julian! Uangnya sudah masuk! Tadi pagi aku langsung lari ke kios Pak Hendra membeli 2 filter\n" +
             "udara baru dan 10 kaleng buah persik kesukaan kita berdua! Waktu kupasang filternya, bunyi dengungnya\n" +
-            "seperti lagu pengantar tidur—untuk pertama kalinya dalam sebulan, aku bisa menghirup udara tanpa terbatuk.\n\n" +
+            "seperti lagu pengantar tidur - untuk pertama kalinya dalam sebulan, aku bisa menghirup udara tanpa terbatuk.\n\n" +
             "Sekolah diliburkan lagi karena kabut kuning di luar makin pekat, jadi aku menggambar dua burung gereja\n" +
-            "di kaca jendela supaya kamar ini tidak terasa terlalu sunyi. Satu burung kecil, satu lagi lebih besar—itu Kakak.\n" +
+            "di kaca jendela supaya kamar ini tidak terasa terlalu sunyi. Satu burung kecil, satu lagi lebih besar - itu Kakak.\n" +
             "Kakak jangan lupa makan dan tidur ya di dalam benteng. Jangan terlalu memaksakan diri.\n" +
             "Alice sayang Kakak selamanya."
         );

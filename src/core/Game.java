@@ -152,9 +152,11 @@ public class Game {
                 break;
             }
 
-            // Display input prompt and read player command
-            terminal.displayPrompt(player, currentChapter);
-            String input = terminal.readInput();
+            // Read navigation key immediately (no bottom input box when raw navigation is active)
+            if (!terminal.hasRawNav()) {
+                terminal.displayPrompt(player, currentChapter);
+            }
+            String input = terminal.readNavKey();
             if (input == null) {
                 break; // EOF or stream closed
             }

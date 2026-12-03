@@ -6,7 +6,7 @@ import characters.VIPPatient;
 import core.GameState;
 
 /**
- * Chapter 2: Februari 2053 — 'Harga Sebuah Nyawa'
+ * Chapter 2: Februari 2053  -  'Harga Sebuah Nyawa'
  * The pivotal moral bribe dilemma: Corrupt Elite vs. Selfless School Teacher.
  */
 public class Chapter2February extends Chapter {
@@ -34,7 +34,7 @@ public class Chapter2February extends Chapter {
             135,
             64,
             "Bilik 01",
-            "Hei! Babon di balik kaca! Paman saya sudah bayar kalian semua! Cepat suntikkan obat itu! Leherku terasa kaku, sialan—kalau aku keluar dari sini, aku pastikan keluargamu membusuk di selokan!",
+            "Hei! Babon di balik kaca! Paman saya sudah bayar kalian semua! Cepat suntikkan obat itu! Leherku terasa kaku, sialan - kalau aku keluar dari sini, aku pastikan keluargamu membusuk di selokan!",
             "Tertular saat pesta ilegal di bunker steril Distrik Dalam. Mengandalkan koneksi politik pamannya.",
             5000,
             "Wakil Gubernur Kerr",
@@ -43,7 +43,7 @@ public class Chapter2February extends Chapter {
         damian.setDialogueBranches(
             "Salah satu pelayan di pesta bawah tanah kami ternyata membawa spora! Sialan, aku cuma minum sampanye dan tiba-tiba kulit leherku mengeras!",
             "Jangan sok peduli padaku! Kau cuma petugas rendahan! Beri aku Xylo-Serum sekarang dan kau akan dapat 5.000 Kredit bersih di rekeningmu!",
-            "Kau berani membentak keponakan Wakil Gubernur?! Ingat, aku tahu nama adikmu—Alice Mercer di Blok C-14! Tekan tombol Approve atau hidupnya tamat!"
+            "Kau berani membentak keponakan Wakil Gubernur?! Ingat, aku tahu nama adikmu - Alice Mercer di Blok C-14! Tekan tombol Approve atau hidupnya tamat!"
         );
         addPatient(damian);
 

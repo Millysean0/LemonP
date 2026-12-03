@@ -8,7 +8,7 @@ import endings.EndingType;
 import utils.ConsoleFormatter;
 
 /**
- * Chapter 5: Mei 2053 — 'Akar yang Membeku' (Klimaks Moral)
+ * Chapter 5: Mei 2053  -  'Akar yang Membeku' (Klimaks Moral)
  * Final confrontation determining which of the 6 endings the player receives.
  */
 public class Chapter5May extends Chapter {
@@ -26,7 +26,7 @@ public class Chapter5May extends Chapter {
             "Mercer... seluruh kota di luar telah membatu. Benteng ini adalah benteng terakhir umat manusia.\n" +
             "Suntikkan serum itu kepada siapa pun yang bisa memastikan peradaban ini tidak padam selamanya.",
             1,
-            ">> [TERMINAL OFFLINE — SINYAL TRANSMISI DIALIHKAN LANGSUNG KE BILIK ISOLASI 01]"
+            ">> [TERMINAL OFFLINE  -  SINYAL TRANSMISI DIALIHKAN LANGSUNG KE BILIK ISOLASI 01]"
         );
 
         // Subject Alice Mercer
@@ -60,12 +60,12 @@ public class Chapter5May extends Chapter {
             82,
             14,
             "Bilik 02",
-            "Julian! Aku berhasil! Formulanya lengkap di dalam koper baja ini! Aku baru tergores sepuluh menit lalu—hanya 14 persen! Berikan serum terakhir itu padaku! Kalau aku mati di sini, tidak ada satu pun ahli biokimia tersisa yang bisa membaca struktur enzim ini! Dunia akan membatu selamanya!",
+            "Julian! Aku berhasil! Formulanya lengkap di dalam koper baja ini! Aku baru tergores sepuluh menit lalu - hanya 14 persen! Berikan serum terakhir itu padaku! Kalau aku mati di sini, tidak ada satu pun ahli biokimia tersisa yang bisa membaca struktur enzim ini! Dunia akan membatu selamanya!",
             "Ilmuwan jenius pencipta formula serum. Membawa cetak biru Vaksin Penawar Massal Timber Heart.",
             "Tergores Pecahan Vial Spora di Koridor Laboratorium"
         );
         vancePatient.setDialogueBranches(
-            "Satu vial spora mutan pecah saat aku melarikan diri dari lantai lab yang dijebol. Lignifikasiku masih 14%—satu dosis Xylo-Serum bisa menyelamatkanku sepenuhnya.",
+            "Satu vial spora mutan pecah saat aku melarikan diri dari lantai lab yang dijebol. Lignifikasiku masih 14% - satu dosis Xylo-Serum bisa menyelamatkanku sepenuhnya.",
             "Aku tahu... aku tahu siapa yang ada di Bilik 01, Julian. Aku sangat menyesal. Tapi jika aku mati hari ini, jutaan anak lain seperti Alice di seluruh dunia akan ikut membatu.",
             "Formula vaksin di koper ini menggunakan enkripsi biologis otakku! Tidak ada orang lain di benteng ini yang bisa menyintesisnya. Kau tahu secara medis apa arti angka 74%!"
         );
@@ -161,7 +161,7 @@ public class Chapter5May extends Chapter {
                 ">> SUBJECT: ALICE_MERCER | LIGNIFICATION INDEX: 28% -> 14% -> 04% -> 00% [CLEARED]\n" +
                 ">> BIOMETRIC STATUS: HUMAN HEARTBEAT RESTORED (78 BPM).\n\n" +
                 "Pintu baja Bilik 01 terbuka dengan desisan uap steril.\n" +
-                "Alice melangkah keluar—pucat, gemetar, dengan urat hitam di tangannya yang perlahan memudar—lalu memeluk Julian erat.\n\n" +
+                "Alice melangkah keluar - pucat, gemetar, dengan urat hitam di tangannya yang perlahan memudar - lalu memeluk Julian erat.\n\n" +
                 "ALICE: \"Kakak... hangat. Tangan kakak hangat...\"\n" +
                 "JULIAN: \"Sudah selesai, Alice. Kita pulang.\"\n\n" +
                 "Enam bulan kemudian, Dr. Vance dan jaringan relawan yang dipimpin Ibu Sarah Jenkins menyebarkan vaksin massal ke seluruh dunia.\n" +

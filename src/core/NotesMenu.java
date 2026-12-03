@@ -45,9 +45,11 @@ public class NotesMenu {
                 }
             }
             ConsoleFormatter.printDivider('-', 72, ConsoleFormatter.GREEN);
-            System.out.print(ConsoleFormatter.phosphor("PILIHAN NAVIGASI [W/S/1-4/Enter/B]: "));
+            if (!terminal.hasRawNav()) {
+                System.out.print(ConsoleFormatter.phosphor("PILIHAN NAVIGASI [W/S/1-4/Enter/B]: "));
+            }
 
-            String input = terminal.readInput();
+            String input = terminal.readNavKey();
             if (input == null) break;
             String raw = input.trim();
             String upper = raw.toUpperCase();
@@ -116,9 +118,11 @@ public class NotesMenu {
                 }
             }
             ConsoleFormatter.printDivider('-', 72, ConsoleFormatter.GREEN);
-            System.out.print(ConsoleFormatter.phosphor("PILIH PASIEN [W/S/Enter/B]: "));
+            if (!terminal.hasRawNav()) {
+                System.out.print(ConsoleFormatter.phosphor("PILIH PASIEN [W/S/Enter/B]: "));
+            }
 
-            String input = terminal.readInput();
+            String input = terminal.readNavKey();
             if (input == null) break;
             String raw = input.trim();
             String upper = raw.toUpperCase();

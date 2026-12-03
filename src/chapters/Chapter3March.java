@@ -5,7 +5,7 @@ import characters.Patient;
 import core.GameState;
 
 /**
- * Chapter 3: Maret 2053 — 'Retakan di Dinding'
+ * Chapter 3: Maret 2053  -  'Retakan di Dinding'
  * Horror escalates: The East Wing breaches, Thomas is killed, Alice shows early infection signs.
  */
 public class Chapter3March extends Chapter {
@@ -40,14 +40,14 @@ public class Chapter3March extends Chapter {
             110,
             42,
             "Bilik 01",
-            "Petugas Mercer! Saya terluka saat menahan gerbang Sayap Timur agar warga sipil bisa lari! Lignifikasi saya 42%—masih di bawah batas! Berikan saya serum itu, garnisun kekurangan senapan di dinding!",
+            "Petugas Mercer! Saya terluka saat menahan gerbang Sayap Timur agar warga sipil bisa lari! Lignifikasi saya 42% - masih di bawah batas! Berikan saya serum itu, garnisun kekurangan senapan di dinding!",
             "Prajurit veteran benteng. Terkena serpihan tulang kayu saat ledakan granat di parit luar.",
             "Pertempuran Parit Sayap Timur"
         );
         meyer.setDialogueBranches(
-            "Saya memimpin regu 4 menutup celah pagar timur. Salah satu Hollow meledak tepat di depan tameng baja kami—serpihan kayunya menancap di bahu saya.",
+            "Saya memimpin regu 4 menutup celah pagar timur. Salah satu Hollow meledak tepat di depan tameng baja kami - serpihan kayunya menancap di bahu saya.",
             "Dengar, Mercer... saya tahu Anda melihat rekan kita Thomas gugur di radio tadi. Jika saya tumbang juga, siapa yang menjaga pintu luar untuk adik Anda?",
-            "42%! Angkanya tepat di bawah batas 45%! Jangan ragu-ragu seperti birokrat—suntikkan serum itu sebelum akarnya naik ke leher saya!"
+            "42%! Angkanya tepat di bawah batas 45%! Jangan ragu-ragu seperti birokrat - suntikkan serum itu sebelum akarnya naik ke leher saya!"
         );
         addPatient(meyer);
 
@@ -82,7 +82,7 @@ public class Chapter3March extends Chapter {
             72, // Artificially low HR due to anesthetic!
             54,
             "Bilik 03",
-            "Mercer, kawan lama! Jangan buang waktumu menatap monitor. Detak jantungku tenang—72 bpm! Aku cuma kelelahan kerja lembur di lab...",
+            "Mercer, kawan lama! Jangan buang waktumu menatap monitor. Detak jantungku tenang - 72 bpm! Aku cuma kelelahan kerja lembur di lab...",
             "Rekan sesama peneliti yang tertangkap kamera membawa ampul anestesi penekan detak jantung sebelum masuk bilik.",
             "Paparan Spora Lab + Penyalahgunaan Anestesi"
         );
@@ -97,7 +97,7 @@ public class Chapter3March extends Chapter {
                  "THOMAS: 'Julian! Sialan, dia berbohong! Pasien bangsawan itu menyembunyikan gigitan di ketiaknya!\n" +
                  "Dia baru saja berubah di ruang pemulihan! Kulitnya keras seperti baja, peluru kami memantul dari dadanya!'\n" +
                  "KOMANDAN VANE: 'Semua unit, tutup pintu sekat baja Sayap Timur sekarang! Segel beton cair!'\n" +
-                 "THOMAS: 'Vane! Aku masih di dalam! Pintunya menutup! Julian, tolong buka kunci manual—TIDAK, LEPAS! TANGANNYA SEPERTI KAYU BESI—'\n" +
+                 "THOMAS: 'Vane! Aku masih di dalam! Pintunya menutup! Julian, tolong buka kunci manual - TIDAK, LEPAS! TANGANNYA SEPERTI KAYU BESI - '\n" +
                  "[SINYAL TERPUTUS // SUARA TULANG BERDERIT PATAH]");
     }
 

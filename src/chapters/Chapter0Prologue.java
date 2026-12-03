@@ -51,7 +51,7 @@ public class Chapter0Prologue extends Chapter {
         marcus.setDialogueBranches(
             "Saya bertugas di Sektor 02 saat angin kuning bertiup kencang. Ranting kayu kering menggores lengan saya sebelum saya sempat memakai sarung tangan.",
             "Terima kasih sudah mendengarkan saya, Petugas... Istri saya sedang menunggu di barak sipil. Tolong jangan biarkan saya berakhir di ruang abu...",
-            "Saya tidak menyuntikkan anestesi apa pun! Anda bisa lihat sendiri di sensor biometrik—detak jantung saya normal, lignifikasi saya masih 22%!"
+            "Saya tidak menyuntikkan anestesi apa pun! Anda bisa lihat sendiri di sensor biometrik - detak jantung saya normal, lignifikasi saya masih 22%!"
         );
         addPatient(marcus);
 
@@ -92,7 +92,7 @@ public class Chapter0Prologue extends Chapter {
             "DIREKTUR THORNE",
             "[PEWAWANCARA]",
             ActionPanel.PORTRAIT_THORNE,
-            "THORNE: \"Julian Mercer, 31 tahun. Catatan akademikmu bersih. Tapi ketahuilah: Sektor 04 bukan klinik amal. Jika seorang pasien datang dengan lignifikasi 46%—hanya 1% di atas batas regulasi—dan dia menangis memohon sambil memegang foto keluarganya... apa yang akan kau lakukan?\"",
+            "THORNE: \"Julian Mercer, 31 tahun. Catatan akademikmu bersih. Tapi ketahuilah: Sektor 04 bukan klinik amal. Jika seorang pasien datang dengan lignifikasi 46% - hanya 1% di atas batas regulasi - dan dia menangis memohon sambil memegang foto keluarganya... apa yang akan kau lakukan?\"",
             "PEWAWANCARA: Direktur Marcus Thorne (Kepala Operasi Sektor 04).\n" +
             "POSISI DILAMAR: Operator Triase Medis #04-K (Gaji: 1.200 CR / bulan).\n" +
             "ATURAN DASAR: Lignifikasi <= 45% diberi Xylo-Serum. > 45% dimusnahkan (Protokol Lemon).",

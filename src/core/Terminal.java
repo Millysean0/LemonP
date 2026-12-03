@@ -5,6 +5,7 @@ import characters.Player;
 import chapters.Chapter;
 import endings.Ending;
 import utils.ConsoleFormatter;
+import utils.KeyReader;
 import java.util.List;
 import java.util.Scanner;
 
@@ -93,6 +94,22 @@ public class Terminal {
             return null;
         }
         return scanner.nextLine();
+    }
+
+    public boolean hasRawNav() {
+        return KeyReader.isInteractiveConsole() && System.getProperty("os.name").toLowerCase().contains("win");
+    }
+
+    /**
+     * Reads a single keystroke immediately in interactive Windows console mode (no Enter needed),
+     * or falls back to Scanner.nextLine() in piped/non-interactive environments.
+     */
+    public String readNavKey() {
+        String key = KeyReader.readSingleKey();
+        if (key != null) {
+            return key;
+        }
+        return readInput();
     }
 
     public void displayEnding(Ending ending, Player player) {

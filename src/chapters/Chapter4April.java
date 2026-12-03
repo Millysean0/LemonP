@@ -5,7 +5,7 @@ import characters.Patient;
 import core.GameState;
 
 /**
- * Chapter 4: April 2053 — 'Pasar Gelap & Busuk'
+ * Chapter 4: April 2053  -  'Pasar Gelap & Busuk'
  * Introduces the Blacksite syndicate, Stabilizer-X purchase, and Alice's heartbreaking infection confession.
  */
 public class Chapter4April extends Chapter {
@@ -27,7 +27,7 @@ public class Chapter4April extends Chapter {
             "aku takut sekali kak... dingin sekali di jalanan, tapi aku terus jalan merangkak ke arah gerbang barat benteng kakak.\n" +
             "kalau nanti kita ketemu di balik kaca, jangan takut lihat wajahku ya kak...\n" +
             "tunggu alice ya kak... ~ alice\n" +
-            ">> [CONNECTION LOST — EXTERNAL RELAY TOWER DESTROYED]"
+            ">> [CONNECTION LOST  -  EXTERNAL RELAY TOWER DESTROYED]"
         );
 
         // Subject #0401 - Viktor Cruz (Advanced Stage, perfect for blacksite transfer or incinerator)
@@ -82,12 +82,12 @@ public class Chapter4April extends Chapter {
             126,
             61,
             "Bilik 01",
-            "Ssst... pelankan suaramu, #04-K. Aku membawa chip enkripsi Stabilizer-X di balik kerah jaketku. Pilih dengan bijak—kau butuh obat itu untuk seseorang, bukan?",
+            "Ssst... pelankan suaramu, #04-K. Aku membawa chip enkripsi Stabilizer-X di balik kerah jaketku. Pilih dengan bijak - kau butuh obat itu untuk seseorang, bukan?",
             "Kurir informasi pasar gelap yang tertangkap patroli garnisun saat mencoba menyelundupkan data medis ilegal.",
             "Penyelundupan Bio-Chip di Sektor Perbatasan"
         );
         mirella.setDialogueBranches(
-            "Aku diserang anjing penjaga yang sudah terinfeksi kayu di luar gerbang barat. Aku tahu lignifikasiku sudah 61%—aku tidak mengemis serum.",
+            "Aku diserang anjing penjaga yang sudah terinfeksi kayu di luar gerbang barat. Aku tahu lignifikasiku sudah 61% - aku tidak mengemis serum.",
             "Aku tahu tentang adikmu, Alice Mercer. Nama itu ada di daftar pantauan Vesper-Null. Jika kau punya 12.000 Kredit, Stabilizer-X bisa memperlambat akarnya.",
             "Jangan berani membakarku sebelum menyinkronkan jaringan Vesper-Null! Kirim aku ke Blacksite atau biarkan aku pergi dengan tenang!"
         );
@@ -101,7 +101,7 @@ public class Chapter4April extends Chapter {
 
         addComms("[DARK CHANNEL // VESPER-NULL]:\n" +
                  ">> KAMI MEMBAYAR 8.000 KREDIT PER SUBJEK HIDUP (INFEKSI > 75%).\n" +
-                 ">> KAMI JUGA MENJUAL 'STABILIZER-X' SEHARGA 12.000 KREDIT—SATU-SATUNYA OBAT ILEGAL YANG MAMPU\n" +
+                 ">> KAMI JUGA MENJUAL 'STABILIZER-X' SEHARGA 12.000 KREDIT - SATU-SATUNYA OBAT ILEGAL YANG MAMPU\n" +
                  "   MENAHAN LIGNIFIKASI OTAK STADIUM AKHIR AGAR TIDAK MENYERANG KESADARAN (Ketik: BUY_STABILIZER).\n" +
                  ">> KAU AKAN MEMBUTUHKANNYA UNTUK ADIKMU, JULIAN.");
     }

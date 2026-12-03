@@ -268,9 +268,11 @@ public class ActionPanel {
                 System.out.println(" " + ConsoleFormatter.padRightVisible(l, 76) + " " + rt);
             }
             ConsoleFormatter.printDivider('=', 114, ConsoleFormatter.GREEN);
-            System.out.print(ConsoleFormatter.phosphor(String.format(" [W/S + Enter] atau ketik [1-%d] > ", choices.size())));
+            if (!terminal.hasRawNav()) {
+                System.out.print(ConsoleFormatter.phosphor(String.format(" [W/S + Enter] atau ketik [1-%d] > ", choices.size())));
+            }
 
-            String input = terminal.readInput();
+            String input = terminal.readNavKey();
             if (input == null) return selected + 1;
             String raw = input.trim();
 
