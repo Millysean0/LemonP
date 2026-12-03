@@ -203,6 +203,61 @@ Berikut visualisasi relasi kelas dalam format Mermaid:
 classDiagram
     direction TB
 
+    class Game {
+        -Terminal terminal
+        -Player player
+        -GameState state
+        -CommandProcessor commandProcessor
+        -ActionPanel actionPanel
+        +initGame(ngPlus: boolean, loadSave: boolean)
+        +start() void
+    }
+
+    class GameState {
+        -int currentChapterIndex
+        -boolean newGamePlus
+        -Set~EndingType~ completedEndings
+        -List~String~ systemLogs
+        +getCurrentChapter() Chapter
+        +log(entry: String) void
+        +triggerEnding(e: Ending) void
+    }
+
+    class Terminal {
+        -Scanner scanner
+        +displayBootSequence(p: Player, ng: boolean)
+        +displayChapterIntro(c: Chapter, p: Player)
+        +displayEnding(e: Ending, p: Player)
+        +readInput() String
+    }
+
+    class ActionPanel {
+        -int focusedPatientIndex
+        -int selectedActionIndex
+        -NotesMenu notesMenu
+        +displayPanel(state: GameState) void
+        +resolveCommand(state: GameState, input: String) String
+    }
+
+    class NotesMenu {
+        -Terminal terminal
+        -GameState state
+        +openMenu() void
+    }
+
+    class CommandProcessor {
+        -Map~String, TerminalCommand~ commandRegistry
+        +registerCommand(cmd: TerminalCommand) void
+        +processInput(state: GameState, raw: String) CommandResult
+    }
+
+    class SaveManager {
+        +saveActiveGame(state: GameState)$ boolean
+        +loadActiveGame(state: GameState)$ boolean
+        +saveGame(endings: Set, ngPlus: boolean)$ void
+        +isNgPlusEligible()$ boolean
+    }
+
     class Character {
         <<abstract>>
         -String name
@@ -216,11 +271,12 @@ classDiagram
     class Player {
         -String operatorId
         -int sanity
+        -int morality
         -int credits
-        -int corruptionLevel
         -boolean hasStabilizerX
-        +modifySanity(delta: int)
-        +addCredits(amt: int)
+        +modifySanity(delta: int) void
+        +modifyMorality(delta: int) void
+        +addCredits(amt: int) void
         +getDisplayInfo() String
     }
 
@@ -230,9 +286,11 @@ classDiagram
         -int age
         -int lignificationPercentage
         -PatientStatus status
+        -List~String~ chatHistory
         +getPatientType()* String
-        +getDisplayInfo() String
-        +setStatus(s: PatientStatus)
+        +getAsciiPortrait() String[]
+        +addChat(speaker: String, msg: String) void
+        +setStatus(s: PatientStatus) void
     }
 
     class InfectedPatient {
@@ -247,53 +305,72 @@ classDiagram
         +getBribeAmount() int
     }
 
-    class TerminalCommand {
-        <<interface>>
-        +execute(state, args) CommandResult
-        +getCommandName() String
-        +getDescription() String
-    }
-
-    class Game {
-        -Terminal terminal
-        -Player player
-        -GameState state
-        -CommandProcessor commandProcessor
-        +initGame(ngPlus: boolean)
-        +start() void
-    }
-
-    class GameState {
-        -int currentChapterIndex
-        -boolean newGamePlus
-        -Set~EndingType~ completedEndings
-        +getCurrentChapter() Chapter
-        +triggerEnding(e: Ending)
+    class NPC {
+        -String faction
+        +getDisplayInfo() String
     }
 
     class Chapter {
         <<abstract>>
         -int chapterNumber
+        -String monthYear
         -int remainingSerumQuota
         -List~Patient~ patients
-        +onChapterStart(state)* void
-        +checkChapterCompletion(state)* boolean
+        +onChapterStart(state: GameState)* void
+        +checkChapterCompletion(state: GameState)* boolean
         +findPatient(id: String) Patient
     }
 
-    Character <|-- Player
-    Character <|-- Patient
-    Patient <|-- InfectedPatient
-    Patient <|-- VIPPatient
+    class Chapter0Prologue {
+        +playPrologueInterview(t: Terminal, p: Player) void
+    }
+
+    class TerminalCommand {
+        <<interface>>
+        +execute(state: GameState, args: String[]) CommandResult
+        +getCommandName() String
+        +getDescription() String
+    }
+
+    class ApproveCommand {
+        +execute(state: GameState, args: String[]) CommandResult
+    }
+    class LemonCommand {
+        +execute(state: GameState, args: String[]) CommandResult
+    }
+    class MonitorCellCommand {
+        +execute(state: GameState, args: String[]) CommandResult
+    }
+    class ScanVitalsCommand {
+        +execute(state: GameState, args: String[]) CommandResult
+    }
+    class SaveCommand {
+        +execute(state: GameState, args: String[]) CommandResult
+    }
+
     Game *-- Player : HAS-A
     Game *-- Terminal : HAS-A
     Game *-- GameState : HAS-A
     Game *-- CommandProcessor : HAS-A
+    Game *-- ActionPanel : HAS-A
+    ActionPanel *-- NotesMenu : HAS-A
     GameState o-- Chapter : HAS-MANY
     Chapter o-- Patient : HAS-MANY
-    TerminalCommand <|.. ApproveCommand : implements
-    TerminalCommand <|.. LemonCommand : implements
-    TerminalCommand <|.. ScanVitalsCommand : implements
+    CommandProcessor o-- TerminalCommand : dispatches
+    Game ..> SaveManager : persists
+
+    Character <|-- Player
+    Character <|-- Patient
+    Character <|-- NPC
+    Patient <|-- InfectedPatient
+    Patient <|-- VIPPatient
+    Chapter <|-- Chapter0Prologue
+
+    TerminalCommand <|.. ApproveCommand
+    TerminalCommand <|.. LemonCommand
+    TerminalCommand <|.. MonitorCellCommand
+    TerminalCommand <|.. ScanVitalsCommand
+    TerminalCommand <|.. SaveCommand
 ```
 
 ---
@@ -317,6 +394,11 @@ javac --release 17 -encoding UTF-8 -d bin -sourcepath src (Get-ChildItem -Path s
 *(Atau di CMD / Linux/macOS: `javac -encoding UTF-8 -d bin -sourcepath src src/Main.java`)*
 
 #### 2. Jalankan Permainan
+**PowerShell (Windows):**
+```powershell
+java "-Dfile.encoding=UTF-8" -cp bin Main
+```
+**CMD / Linux / macOS:**
 ```bash
 java -Dfile.encoding=UTF-8 -cp bin Main
 ```
