@@ -163,13 +163,38 @@ public class ConsoleFormatter {
     }
 
     /**
-     * Pads a string (which may contain ANSI codes) with spaces to reach exact visible width.
+     * Pads or truncates a string (which may contain ANSI codes) to exact visible width.
      */
     public static String padRightVisible(String text, int width) {
         if (text == null) text = "";
         int vis = visibleLength(text);
-        if (vis >= width) {
+        if (vis == width) {
             return text;
+        }
+        if (vis > width) {
+            StringBuilder out = new StringBuilder();
+            int count = 0;
+            boolean hasAnsi = false;
+            for (int i = 0; i < text.length(); i++) {
+                char c = text.charAt(i);
+                if (c == '\u001B') {
+                    int mIdx = text.indexOf('m', i);
+                    if (mIdx != -1) {
+                        out.append(text, i, mIdx + 1);
+                        hasAnsi = true;
+                        i = mIdx;
+                        continue;
+                    }
+                }
+                if (count < width) {
+                    out.append(c);
+                    count++;
+                } else {
+                    break;
+                }
+            }
+            if (hasAnsi) out.append(RESET);
+            return out.toString();
         }
         return text + " ".repeat(width - vis);
     }

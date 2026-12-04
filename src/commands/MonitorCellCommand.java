@@ -58,18 +58,18 @@ public class MonitorCellCommand implements TerminalCommand {
         sb.append(ConsoleFormatter.phosphor("\n==================== [ TRANSKRIP OBROLAN INTERKOM ] ====================\n"));
 
         if (choice.equals("1")) {
-            String q = "Ceritakan kronologi bagaimana Anda bisa terinfeksi.";
+            String q = "Gimana awalnya kamu bisa kena spora? Ceritakan pelan-pelan.";
             String ans = p.getReplyKronologi();
             p.addChat("JULIAN", "\"" + q + "\"");
             p.addChat(firstName, "\"" + ans + "\"");
             if (!p.isTalkedKronologi()) {
                 p.setTalkedKronologi(true);
-                state.log("Interkom " + p.getSubjectId() + ": Mendengar kronologi paparan.");
+                state.log("Interkom " + p.getSubjectId() + ": Mendengar kronologi.");
             }
             sb.append(ConsoleFormatter.system("JULIAN (#04-K): ") + ConsoleFormatter.narrative("\"" + q + "\"\n\n"));
             sb.append(ConsoleFormatter.color(p.getName().toUpperCase() + ": ", ConsoleFormatter.BRIGHT_YELLOW) + ConsoleFormatter.narrative("\"" + ans + "\"\n"));
         } else if (choice.equals("2")) {
-            String q = "Tarik napas pelan... saya mendengarkan Anda. Tetaplah tenang.";
+            String q = "Tarik napas dulu... saya dengerin kok. Tenang ya.";
             String ans = p.getReplyEmpati();
             p.addChat("JULIAN", "\"" + q + "\"");
             p.addChat(firstName, "\"" + ans + "\"");
@@ -83,7 +83,7 @@ public class MonitorCellCommand implements TerminalCommand {
                 sb.append(ConsoleFormatter.phosphor("\n[MORALITY +5 | SANITY +2]: Kemanusiaanmu sedikit meredam tekanan ruang isolasi.\n"));
             }
         } else if (choice.equals("3")) {
-            String q = "Jangan berbohong pada sensor benteng! Jawab dengan jujur sekarang!";
+            String q = "Jangan muter-muter. Sensor di depan saya nggak bisa dibohongi—jujur aja sekarang.";
             String ans = p.getReplyInterogasi();
             p.addChat("JULIAN", "\"" + q + "\"");
             p.addChat(firstName, "\"" + ans + "\"");

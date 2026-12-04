@@ -58,6 +58,9 @@ public class Main {
             ConsoleFormatter.printDivider('=', 84, ConsoleFormatter.GREEN);
             System.out.print(ConsoleFormatter.phosphor(String.format("  Masukkan Pilihan [1-%d]: ", menuIndex - 1)));
 
+            if (!scanner.hasNextLine()) {
+                return;
+            }
             String choiceStr = scanner.nextLine().trim();
             int choice = -1;
             try {
