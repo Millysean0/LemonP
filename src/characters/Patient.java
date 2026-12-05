@@ -198,64 +198,80 @@ public abstract class Patient extends Character {
     }
 
     /**
-     * Generates an 18-char wide ASCII portrait for the left-corner observation window
-     * inspired by "That's Not My Neighbor" (reflecting status and infection stage).
+     * Generates a larger, clearer 11-line x 28-char ASCII portrait for the left-corner observation window.
      */
     public String[] getAsciiPortrait() {
         if (status == PatientStatus.LEMONED) {
             return new String[] {
-                "   .----------.   ",
-                "  /  XXXXXXXX  \\  ",
-                " |   [PURGED]   | ",
-                " |   ABU SISA   | ",
-                " |   PLASMA     | ",
-                "  \\  1.200 C   /  ",
-                "   '----------'   "
+                "     .----------------.     ",
+                "    /   XXXXXXXXXXXX   \\    ",
+                "   |   [   PURGED   ]   |   ",
+                "   |                    |   ",
+                "   |     ABU PLASMA     |   ",
+                "   |      1.200 C       |   ",
+                "   |                    |   ",
+                "    \\   XXXXXXXXXXXX   /    ",
+                "     '----------------'     ",
+                "      ||            ||      ",
+                "   ___||____________||___   "
             };
         }
         if (status == PatientStatus.TRANSFERRED) {
             return new String[] {
-                "   .----------.   ",
-                "  /            \\  ",
-                " |   [KOSONG]   | ",
-                " |  BLACKSITE   | ",
-                " |  TRANSFERRED | ",
-                "  \\            /  ",
-                "   '----------'   "
+                "     .----------------.     ",
+                "    /                  \\    ",
+                "   |   [   KOSONG   ]   |   ",
+                "   |                    |   ",
+                "   |   DIKIRIM KE LAB   |   ",
+                "   |     BLACKSITE      |   ",
+                "   |                    |   ",
+                "    \\                  /    ",
+                "     '----------------'     ",
+                "      ||            ||      ",
+                "   ___||____________||___   "
             };
         }
         if (lignificationPercentage >= 65) {
-            // Eerie multi-eyed / Hollow-like mutated face (That's Not My Neighbor horror vibe!)
             return new String[] {
-                "    .--------.    ",
-                "   /  ~ ~~ ~  \\   ",
-                "  |  (o)  (o)  |  ",
-                "  | (o) == (o) |  ",
-                "  |   /\\/\\/\\   |  ",
-                "   \\  |#||#|  /   ",
-                "   /'--------'\\   "
+                "      .--------------.      ",
+                "     /  ~ ~~ ~~~~ ~~  \\     ",
+                "    |  (o)        (o)  |    ",
+                "    |    (o)    (o)    |    ",
+                "    |  (o)   /\\   (o)  |    ",
+                "    |     /\\/\\/\\/\\     |    ",
+                "    |    |##|##|##|    |    ",
+                "     \\   '~~~~~~~~'   /     ",
+                "      '--------------'      ",
+                "     /|   THE HOLLOW  |\\    ",
+                "   _/ |_______________| \\_  "
             };
         } else if (lignificationPercentage > 45) {
-            // Unstable / cracked bark / sweating face
             return new String[] {
-                "    .--------.    ",
-                "   /  //////  \\   ",
-                "  |  (O)  (o)  |  ",
-                "  |     ^^     |  ",
-                "  |   .----.   |  ",
-                "   \\  '~~~~'  /   ",
-                "   /'--------'\\   "
+                "      .--------------.      ",
+                "     /  ////////////  \\     ",
+                "    |   (O)      (o)   |    ",
+                "    |       /  \\       |    ",
+                "    |      / ^^ \\      |    ",
+                "    |    .--------.    |    ",
+                "    |    |~~~~~~~~|    |    ",
+                "     \\   '--------'   /     ",
+                "      '--------------'      ",
+                "     /|  RETAK KAYU   |\\    ",
+                "   _/ |_______________| \\_  "
             };
         } else {
-            // Human / salvageable patient
             return new String[] {
-                "    .--------.    ",
-                "   /  ______  \\   ",
-                "  |  (o)  (o)  |  ",
-                "  |     <>     |  ",
-                "  |    \\__/    |  ",
-                "   \\          /   ",
-                "   /'--------'\\   "
+                "      .--------------.      ",
+                "     /   __________   \\     ",
+                "    |   ( o )  ( o )   |    ",
+                "    |        ||        |    ",
+                "    |       <  >       |    ",
+                "    |     \\______/     |    ",
+                "    |                  |    ",
+                "     \\    ________    /     ",
+                "      '--------------'      ",
+                "     /|    MANUSIA    |\\    ",
+                "   _/ |_______________| \\_  "
             };
         }
     }

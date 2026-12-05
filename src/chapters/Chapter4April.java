@@ -3,6 +3,8 @@ package chapters;
 import characters.InfectedPatient;
 import characters.Patient;
 import core.GameState;
+import utils.PatientGenerator;
+import java.util.Random;
 
 /**
  * Chapter 4: April 2053  -  'Pasar Gelap & Busuk'
@@ -72,26 +74,8 @@ public class Chapter4April extends Chapter {
         );
         addPatient(elena);
 
-        // Subject #0403 - Mirella Kael (Black-market courier)
-        InfectedPatient mirella = new InfectedPatient(
-            "Mirella Kael",
-            "#0403",
-            31,
-            "Kurir Sindikat Vesper-Null",
-            39.4,
-            126,
-            61,
-            "Bilik 01",
-            "Ssst... pelankan suaramu, #04-K. Aku membawa chip enkripsi Stabilizer-X di balik kerah jaketku. Pilih dengan bijak - kau butuh obat itu untuk seseorang, bukan?",
-            "Kurir informasi pasar gelap yang tertangkap patroli garnisun saat mencoba menyelundupkan data medis ilegal.",
-            "Penyelundupan Bio-Chip di Sektor Perbatasan"
-        );
-        mirella.setDialogueBranches(
-            "Aku diserang anjing penjaga yang sudah terinfeksi kayu di luar gerbang barat. Aku tahu lignifikasiku sudah 61% - aku tidak mengemis serum.",
-            "Aku tahu tentang adikmu, Alice Mercer. Nama itu ada di daftar pantauan Vesper-Null. Jika kau punya 12.000 Kredit, Stabilizer-X bisa memperlambat akarnya.",
-            "Jangan berani membakarku sebelum menyinkronkan jaringan Vesper-Null! Kirim aku ke Blacksite atau biarkan aku pergi dengan tenang!"
-        );
-        addPatient(mirella);
+        // Randomized procedural patient per run for Bilik 01, while Viktor (#0401) & Elena (#0402) remain story anchors
+        addPatient(PatientGenerator.createRandomPatient("#0403", "Bilik 01", new Random().nextBoolean()));
 
         addComms("[ENCRYPTED AUDIO // LAB BAWAH TANAH - DR. ARIS VANCE]:\n" +
                  "'Julian, dengarkan aku. Xylo-Serum biasa hanya memperlambat spora, tapi tidak membunuh akarnya.\n" +

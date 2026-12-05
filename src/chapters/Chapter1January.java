@@ -3,6 +3,8 @@ package chapters;
 import characters.InfectedPatient;
 import characters.Patient;
 import core.GameState;
+import utils.PatientGenerator;
+import java.util.Random;
 
 /**
  * Chapter 1: Januari 2053  -  'Prosedur Standar'
@@ -71,6 +73,9 @@ public class Chapter1January extends Chapter {
             "Silakan periksa rekam medis dan pupil saya! Saya tidak menyembunyikan luka apa pun. Lignifikasi saya baru 18%, saya masih bisa diselamatkan!"
         );
         addPatient(nadia);
+
+        // Randomized procedural patient per run (keeps each run unique!)
+        addPatient(PatientGenerator.createRandomPatient("#0106", "Bilik 03", new Random().nextBoolean()));
 
         addComms("[MEMO KLASIFIKASI #01] Kemenkes: Pasien dengan lignifikasi di bawah 45% berhak atas 1 dosis Xylo-Serum.");
         addComms("[LOG GARNISUN SEKTOR 04] Pagar luar sisi timur dalam status aman. Tidak ada penerobosan Hollow.");

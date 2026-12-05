@@ -22,6 +22,7 @@ public class NotesMenu {
     }
 
     public void openMenu() {
+        ConsoleFormatter.animateTransition("MEMBUKA ARSIP CATATAN #04-K");
         int selectedCategory = 0;
         String[] categories = {
             "1. BERKAS REKAM MEDIS & KASUS PASIEN",

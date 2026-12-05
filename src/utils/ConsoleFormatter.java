@@ -61,6 +61,31 @@ public class ConsoleFormatter {
     }
 
     /**
+     * Plays a crisp terminal scanline transition animation in interactive consoles.
+     */
+    public static void animateTransition(String label) {
+        if (System.console() == null) {
+            return;
+        }
+        try {
+            clearScreen();
+            String bar = "============================================================";
+            System.out.println("\n\n");
+            System.out.println(phosphor("   " + bar));
+            System.out.print(system("   >> " + label + " "));
+            String[] frames = {"[=   ]", "[==  ]", "[=== ]", "[====]"};
+            for (String f : frames) {
+                System.out.print("\r" + system("   >> " + label + " ") + phosphor(f));
+                System.out.flush();
+                Thread.sleep(32);
+            }
+            System.out.println();
+            System.out.println(phosphor("   " + bar));
+            Thread.sleep(25);
+        } catch (InterruptedException ignored) {}
+    }
+
+    /**
      * Clears the terminal screen completely.
      * Uses OS native command on Windows ('cls') and ANSI escape sequence on POSIX.
      */

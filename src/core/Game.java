@@ -106,6 +106,7 @@ public class Game {
             if (state.getCurrentChapterIndex() != lastChapterIndex) {
                 lastChapterIndex = state.getCurrentChapterIndex();
                 currentChapter.onChapterStart(state);
+                ConsoleFormatter.animateTransition("MEMBUKA BERKAS CHAPTER " + currentChapter.getChapterNumber());
                 ConsoleFormatter.clearScreen();
 
                 if (currentChapter instanceof Chapter0Prologue ch0) {

@@ -19,33 +19,45 @@ import java.util.List;
  */
 public class ActionPanel {
     public static final String[] PORTRAIT_THORNE = {
-        "    .--------.    ",
-        "   /  ______  \\   ",
-        "  |  [o]--[o]  |  ",
-        "  |     ||     |  ",
-        "  |   .----.   |  ",
-        "   \\  | ## |  /   ",
-        "   /'--------'\\   "
+        "      .--------------.      ",
+        "     /   __________   \\     ",
+        "    |   [ o ]--[ o ]   |    ",
+        "    |        ||        |    ",
+        "    |     .------.     |    ",
+        "    |     | #### |     |    ",
+        "     \\    '------'    /     ",
+        "      '--------------'      ",
+        "     /| [VESPERA PIN] |\\    ",
+        "   _/ |  DIR. THORNE  | \\_  ",
+        "  |___|_______________|___| "
     };
 
     public static final String[] PORTRAIT_VANE = {
-        "    .========.    ",
-        "   / [GARNISUN]\\  ",
-        "  |  (O)  (O)  |  ",
-        "  |    ====    |  ",
-        "  |  [------]  |  ",
-        "   \\  ######  /   ",
-        "   /'========'\\   "
+        "      .==============.      ",
+        "     /  [ GARNISUN ]  \\     ",
+        "    |   ( O )  ( O )   |    ",
+        "    |      ======      |    ",
+        "    |    [--------]    |    ",
+        "    |     ########     |    ",
+        "     \\   '--------'   /     ",
+        "      '=============='      ",
+        "     /|   KOMANDAN    |\\    ",
+        "   _/ |  GARRICK VANE | \\_  ",
+        "  |___|_______________|___| "
     };
 
     public static final String[] PORTRAIT_ALICE = {
-        "    .--------.    ",
-        "   /  ~~~~~~  \\   ",
-        "  |  (^)  (^)  |  ",
-        "  |     ..     |  ",
-        "  |    \\__/    |  ",
-        "   \\  (syal)  /   ",
-        "   /'--------'\\   "
+        "      .--------------.      ",
+        "     /   ~~~~~~~~~~   \\     ",
+        "    |   ( ^ )  ( ^ )   |    ",
+        "    |        ..        |    ",
+        "    |      \\____/      |    ",
+        "    |     ( syal )     |    ",
+        "     \\    '------'    /     ",
+        "      '--------------'      ",
+        "     /|  BURUNG KERTAS|\\    ",
+        "   _/ |  ALICE MERCER | \\_  ",
+        "  |___|_______________|___| "
     };
 
     public static class ActionItem {
@@ -175,11 +187,12 @@ public class ActionPanel {
         List<String> choices
     ) {
         int selected = 0;
+        ConsoleFormatter.animateTransition("MEMUAT DIALOG // " + speakerName);
         while (true) {
             ConsoleFormatter.clearScreen();
 
-            // TOP HUD BAR (114 chars)
-            ConsoleFormatter.printDivider('=', 114, ConsoleFormatter.GREEN);
+            // TOP HUD BAR (128 chars)
+            ConsoleFormatter.printDivider('=', 128, ConsoleFormatter.GREEN);
             System.out.println(" " + ConsoleFormatter.phosphor("THE LEMON PROTOCOL") + " | "
                 + ConsoleFormatter.system(headerTitle));
 
@@ -198,76 +211,76 @@ public class ActionPanel {
                 moralColor, moral, player.getMoralityLabel(), ConsoleFormatter.RESET,
                 ConsoleFormatter.BRIGHT_YELLOW, player.getCredits(), ConsoleFormatter.RESET
             ));
-            ConsoleFormatter.printDivider('=', 114, ConsoleFormatter.GREEN);
+            ConsoleFormatter.printDivider('=', 128, ConsoleFormatter.GREEN);
 
             List<String> leftMidLines = new ArrayList<>();
-            List<String> chatWrapped = wrapTextStatic(speakerDialogue, 48);
-            int chatRows = Math.max(9, chatWrapped.size());
+            List<String> chatWrapped = wrapTextStatic(speakerDialogue, 51);
+            int chatRows = Math.max(13, chatWrapped.size());
 
-            leftMidLines.add(ConsoleFormatter.system("+--[ KARAKTER ]-------++--[ OBROLAN / TRANSMISI LANGSUNG ]-----------------+"));
+            leftMidLines.add(ConsoleFormatter.system("+--[ KARAKTER ]----------------++--[ OBROLAN / TRANSMISI LANGSUNG ]--------------------+"));
             for (int r = 0; r < chatRows; r++) {
                 String leftCell;
                 if (r < portrait.length) {
-                    leftCell = "|" + ConsoleFormatter.BRIGHT_CYAN + ConsoleFormatter.padRightVisible(portrait[r], 21) + ConsoleFormatter.RESET + "|";
-                } else if (r == 7) {
-                    leftCell = "|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" " + ConsoleFormatter.truncatePlain(speakerName, 20), 21)) + "|";
-                } else if (r == 8) {
-                    leftCell = "|" + ConsoleFormatter.warning(ConsoleFormatter.padRightVisible(" " + ConsoleFormatter.truncatePlain(statusBadge, 20), 21)) + "|";
+                    leftCell = "|" + ConsoleFormatter.BRIGHT_CYAN + ConsoleFormatter.padRightVisible(portrait[r], 30) + ConsoleFormatter.RESET + "|";
+                } else if (r == 11) {
+                    leftCell = "|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" " + ConsoleFormatter.truncatePlain(speakerName, 29), 30)) + "|";
+                } else if (r == 12) {
+                    leftCell = "|" + ConsoleFormatter.warning(ConsoleFormatter.padRightVisible(" " + ConsoleFormatter.truncatePlain(statusBadge, 29), 30)) + "|";
                 } else {
-                    leftCell = "|" + " ".repeat(21) + "|";
+                    leftCell = "|" + " ".repeat(30) + "|";
                 }
 
                 String chatTxt = r < chatWrapped.size() ? chatWrapped.get(r) : "";
-                String rightCell = "| " + ConsoleFormatter.narrative(ConsoleFormatter.padRightVisible(chatTxt, 49)) + " |";
+                String rightCell = "| " + ConsoleFormatter.narrative(ConsoleFormatter.padRightVisible(chatTxt, 52)) + " |";
                 leftMidLines.add(leftCell + rightCell);
             }
-            leftMidLines.add(ConsoleFormatter.system("+---------------------++---------------------------------------------------+"));
+            leftMidLines.add(ConsoleFormatter.system("+------------------------------++------------------------------------------------------+"));
 
-            // CENTER DETAIL INFO (76 chars wide)
-            leftMidLines.add(ConsoleFormatter.phosphor("+--[ DETAIL INFORMASI & SITUASI (TENGAH) ]---------------------------------+"));
+            // CENTER DETAIL INFO (88 chars wide)
+            leftMidLines.add(ConsoleFormatter.phosphor("+--[ DETAIL INFORMASI & SITUASI (TENGAH) ]---------------------------------------------+"));
             List<String> infoWrapped = new ArrayList<>();
             for (String para : detailInfoText.split("\n")) {
                 if (para.trim().isEmpty()) {
                     infoWrapped.add("");
                 } else {
-                    infoWrapped.addAll(wrapTextStatic(para, 72));
+                    infoWrapped.addAll(wrapTextStatic(para, 84));
                 }
             }
             int infoRows = Math.max(4, infoWrapped.size());
             for (int i = 0; i < infoRows; i++) {
                 String ln = i < infoWrapped.size() ? infoWrapped.get(i) : "";
-                leftMidLines.add("| " + ConsoleFormatter.narrative(ConsoleFormatter.padRightVisible(ln, 72)) + " |");
+                leftMidLines.add("| " + ConsoleFormatter.narrative(ConsoleFormatter.padRightVisible(ln, 84)) + " |");
             }
-            leftMidLines.add(ConsoleFormatter.phosphor("+--------------------------------------------------------------------------+"));
+            leftMidLines.add(ConsoleFormatter.phosphor("+--------------------------------------------------------------------------------------+"));
 
-            // RIGHT MENU (INTERACTIVE CHOICES, 36 chars wide)
+            // RIGHT MENU (INTERACTIVE CHOICES, 38 chars wide)
             List<String> rightLines = new ArrayList<>();
-            rightLines.add(ConsoleFormatter.phosphor("+--[ PILIHAN RESPON (WASD/ARROW) ]-+"));
+            rightLines.add(ConsoleFormatter.phosphor("+--[ PILIHAN RESPON (WASD/ARROW) ]---+"));
             for (int i = 0; i < choices.size(); i++) {
-                List<String> optWrap = wrapTextStatic(String.format("[%d] %s", i + 1, choices.get(i)), 30);
+                List<String> optWrap = wrapTextStatic(String.format("[%d] %s", i + 1, choices.get(i)), 32);
                 for (int w = 0; w < optWrap.size(); w++) {
                     String prefix = (w == 0) ? (i == selected ? " > " : "   ") : "   ";
                     if (i == selected) {
-                        rightLines.add("|" + ConsoleFormatter.color(ConsoleFormatter.padRightVisible(prefix + optWrap.get(w), 34), ConsoleFormatter.BRIGHT_GREEN) + "|");
+                        rightLines.add("|" + ConsoleFormatter.color(ConsoleFormatter.padRightVisible(prefix + optWrap.get(w), 36), ConsoleFormatter.BRIGHT_GREEN) + "|");
                     } else {
-                        rightLines.add("|" + ConsoleFormatter.narrative(ConsoleFormatter.padRightVisible(prefix + optWrap.get(w), 34)) + "|");
+                        rightLines.add("|" + ConsoleFormatter.narrative(ConsoleFormatter.padRightVisible(prefix + optWrap.get(w), 36)) + "|");
                     }
                 }
             }
             while (rightLines.size() < leftMidLines.size() - 3) {
-                rightLines.add("|" + " ".repeat(34) + "|");
+                rightLines.add("|" + " ".repeat(36) + "|");
             }
-            rightLines.add(ConsoleFormatter.faint("+----------------------------------+"));
-            rightLines.add("|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" W/S / Panah : Pilih", 34)) + "|");
-            rightLines.add(ConsoleFormatter.phosphor("+----------------------------------+"));
+            rightLines.add(ConsoleFormatter.faint("+------------------------------------+"));
+            rightLines.add("|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" W/S / Panah : Pilih | Enter: OK", 36)) + "|");
+            rightLines.add(ConsoleFormatter.phosphor("+------------------------------------+"));
 
             int totalRows = Math.max(leftMidLines.size(), rightLines.size());
             for (int r = 0; r < totalRows; r++) {
-                String l = r < leftMidLines.size() ? leftMidLines.get(r) : " ".repeat(76);
+                String l = r < leftMidLines.size() ? leftMidLines.get(r) : " ".repeat(88);
                 String rt = r < rightLines.size() ? rightLines.get(r) : "";
-                System.out.println(" " + ConsoleFormatter.padRightVisible(l, 76) + " " + rt);
+                System.out.println(" " + ConsoleFormatter.padRightVisible(l, 88) + " " + rt);
             }
-            ConsoleFormatter.printDivider('=', 114, ConsoleFormatter.GREEN);
+            ConsoleFormatter.printDivider('=', 128, ConsoleFormatter.GREEN);
             if (!terminal.hasRawNav()) {
                 System.out.print(ConsoleFormatter.phosphor(String.format(" [W/S + Enter] atau ketik [1-%d] > ", choices.size())));
             }
@@ -324,8 +337,8 @@ public class ActionPanel {
 
         Player player = state.getPlayer();
 
-        // 1. TOP HUD BAR (114 chars)
-        ConsoleFormatter.printDivider('=', 114, ConsoleFormatter.GREEN);
+        // 1. TOP HUD BAR (128 chars)
+        ConsoleFormatter.printDivider('=', 128, ConsoleFormatter.GREEN);
         String chTitle = currentChapter.getChapterNumber() == 0
             ? "PROLOG: SUMPAH DI BALIK KACA (Des 2052)"
             : String.format("CH %d: %s (%s)", currentChapter.getChapterNumber(), currentChapter.getTitle().toUpperCase(), currentChapter.getMonthYear());
@@ -364,45 +377,45 @@ public class ActionPanel {
             ConsoleFormatter.BRIGHT_YELLOW, player.getCredits(), ConsoleFormatter.RESET,
             ConsoleFormatter.BRIGHT_GREEN, currentChapter.getRemainingSerumQuota(), ConsoleFormatter.RESET
         ));
-        ConsoleFormatter.printDivider('=', 114, ConsoleFormatter.GREEN);
+        ConsoleFormatter.printDivider('=', 128, ConsoleFormatter.GREEN);
 
         List<String> leftMidLines = new ArrayList<>();
 
-        // TOP SECTION: [KARAKTER (Kiri Pojok)] + [KOTAK OBROLAN (Sebelahnya)]
+        // TOP SECTION: [KARAKTER (Kiri Pojok, 32)] + [KOTAK OBROLAN (Sebelahnya, 56)] = 88
         String[] portrait = target.getAsciiPortrait();
-        List<String> chatLines = buildChatLines(target, 48);
-        int chatRows = Math.max(9, chatLines.size());
+        List<String> chatLines = buildChatLines(target, 51);
+        int chatRows = Math.max(13, chatLines.size());
 
-        leftMidLines.add(ConsoleFormatter.system("+--[ KARAKTER ]-------++--[ OBROLAN INTERKOM LANGSUNG ]--------------------+"));
+        leftMidLines.add(ConsoleFormatter.system("+--[ KARAKTER ]----------------++--[ OBROLAN INTERKOM LANGSUNG ]-----------------------+"));
         for (int r = 0; r < chatRows; r++) {
             String leftCell;
             if (r < portrait.length) {
                 String pCol = target.getLignificationPercentage() > 45 ? ConsoleFormatter.BRIGHT_RED : ConsoleFormatter.BRIGHT_GREEN;
                 if (target.getStatus() == Patient.PatientStatus.LEMONED) pCol = ConsoleFormatter.RED;
-                leftCell = "|" + pCol + ConsoleFormatter.padRightVisible(portrait[r], 21) + ConsoleFormatter.RESET + "|";
-            } else if (r == 7) {
-                leftCell = "|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" ID: " + target.getSubjectId() + " (" + target.getIsolationChamber() + ")", 21)) + "|";
-            } else if (r == 8) {
+                leftCell = "|" + pCol + ConsoleFormatter.padRightVisible(portrait[r], 30) + ConsoleFormatter.RESET + "|";
+            } else if (r == 11) {
+                leftCell = "|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" ID: " + target.getSubjectId() + " (" + target.getIsolationChamber() + ")", 30)) + "|";
+            } else if (r == 12) {
                 String stText = switch (target.getStatus()) {
                     case PENDING -> ConsoleFormatter.warning(" [MENUNGGU KEPUTUSAN]");
                     case APPROVED -> ConsoleFormatter.phosphor(" [TEROBATI SERUM]");
                     case LEMONED -> ConsoleFormatter.alert(" [DIMUSNAHKAN]");
                     case TRANSFERRED -> ConsoleFormatter.color(" [BLACKSITE]", ConsoleFormatter.YELLOW);
                 };
-                leftCell = "|" + ConsoleFormatter.padRightVisible(stText, 21) + "|";
+                leftCell = "|" + ConsoleFormatter.padRightVisible(stText, 30) + "|";
             } else {
-                leftCell = "|" + " ".repeat(21) + "|";
+                leftCell = "|" + " ".repeat(30) + "|";
             }
 
             String chatTxt = r < chatLines.size() ? chatLines.get(r) : "";
             String chatCol = (r == 0) ? ConsoleFormatter.BRIGHT_YELLOW : ConsoleFormatter.WHITE;
-            String rightCell = "| " + chatCol + ConsoleFormatter.padRightVisible(chatTxt, 49) + ConsoleFormatter.RESET + " |";
+            String rightCell = "| " + chatCol + ConsoleFormatter.padRightVisible(chatTxt, 52) + ConsoleFormatter.RESET + " |";
             leftMidLines.add(leftCell + rightCell);
         }
-        leftMidLines.add(ConsoleFormatter.system("+---------------------++---------------------------------------------------+"));
+        leftMidLines.add(ConsoleFormatter.system("+------------------------------++------------------------------------------------------+"));
 
-        // CENTER SECTION: [DETAIL INFORMASI & LOG SISTEM] (76 chars wide)
-        leftMidLines.add(ConsoleFormatter.phosphor("+--[ DETAIL INFORMASI & REKAM MEDIS (TENGAH) ]-----------------------------+"));
+        // CENTER SECTION: [DETAIL INFORMASI & LOG SISTEM] (88 chars wide)
+        leftMidLines.add(ConsoleFormatter.phosphor("+--[ DETAIL INFORMASI & REKAM MEDIS (TENGAH) ]-----------------------------------------+"));
 
         String ligStr = target.isVitalsScanned()
             ? String.format("%d%% (%s)", target.getLignificationPercentage(), target.getLignificationPercentage() > 45 ? "! >45% LEMON !" : "<=45% AMAN")
@@ -415,37 +428,37 @@ public class ActionPanel {
             : String.format("Suhu: --.- C | Detak: --- bpm | Lignifikasi: %s%s%s", ligColor, ligStr, ConsoleFormatter.RESET);
 
         leftMidLines.add("| " + ConsoleFormatter.padRightVisible(
-            ConsoleFormatter.narrative(String.format("NAMA: %-22s | USIA: %d Th | PERAN: %s",
-                ConsoleFormatter.truncatePlain(target.getName(), 22), target.getAge(), ConsoleFormatter.truncatePlain(target.getOccupation(), 19))), 72) + " |");
-        leftMidLines.add("| " + ConsoleFormatter.padRightVisible(vitalsLine, 72) + " |");
+            ConsoleFormatter.narrative(String.format("NAMA: %-26s | USIA: %d Th | PERAN: %s",
+                ConsoleFormatter.truncatePlain(target.getName(), 26), target.getAge(), ConsoleFormatter.truncatePlain(target.getOccupation(), 24))), 84) + " |");
+        leftMidLines.add("| " + ConsoleFormatter.padRightVisible(vitalsLine, 84) + " |");
 
         String historyText = target.isDossierInspected()
             ? target.getSocialHistory()
             : "[BERKAS TERTUTUP - Pilih 'Buka Berkas (I)' untuk membaca riwayat]";
-        List<String> infoWrap = wrapTextStatic("BERKAS: " + historyText, 72);
+        List<String> infoWrap = wrapTextStatic("BERKAS: " + historyText, 84);
         int berkasRows = Math.max(2, infoWrap.size());
         for (int i = 0; i < berkasRows; i++) {
             String ln = i < infoWrap.size() ? infoWrap.get(i) : "";
             String col = target.isDossierInspected() ? ConsoleFormatter.WHITE : ConsoleFormatter.GRAY;
-            leftMidLines.add("| " + col + ConsoleFormatter.padRightVisible(ln, 72) + ConsoleFormatter.RESET + " |");
+            leftMidLines.add("| " + col + ConsoleFormatter.padRightVisible(ln, 84) + ConsoleFormatter.RESET + " |");
         }
 
-        leftMidLines.add(ConsoleFormatter.faint("+--[ LOG SISTEM & AKTIVITAS TERBARU ]--------------------------------------+"));
+        leftMidLines.add(ConsoleFormatter.faint("+--[ LOG SISTEM & AKTIVITAS TERBARU ]--------------------------------------------------+"));
         if (currentChapter instanceof Chapter0Prologue) {
-            leftMidLines.add("| " + ConsoleFormatter.alert(ConsoleFormatter.padRightVisible("TUTORIAL: [V] Cek Biometrik -> [I] Buka Berkas -> [O] Obrol -> [E] Suntik", 72)) + " |");
-            leftMidLines.add("| " + ConsoleFormatter.phosphor(ConsoleFormatter.padRightVisible("Lignifikasi Marcus Boyd 22% <= 45%. Lalu tekan [X] untuk lanjut Chapter 1!", 72)) + " |");
+            leftMidLines.add("| " + ConsoleFormatter.alert(ConsoleFormatter.padRightVisible("TUTORIAL: [V] Cek Biometrik -> [I] Buka Berkas -> [O] Obrol -> [E] Suntik", 84)) + " |");
+            leftMidLines.add("| " + ConsoleFormatter.phosphor(ConsoleFormatter.padRightVisible("Lignifikasi Marcus Boyd 22% <= 45%. Lalu tekan [X] untuk lanjut Chapter 1!", 84)) + " |");
         } else {
             List<String> logs = state.getSystemLogs();
             int logCount = logs.size();
             for (int i = 0; i < 2; i++) {
                 int idx = logCount - 2 + i;
-                String logLine = (idx >= 0 && idx < logCount) ? "> " + ConsoleFormatter.truncatePlain(logs.get(idx), 69) : (i == 0 ? "> Terminal aktif. Menunggu tindakan Operator #04-K." : "");
-                leftMidLines.add("| " + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(logLine, 72)) + " |");
+                String logLine = (idx >= 0 && idx < logCount) ? "> " + ConsoleFormatter.truncatePlain(logs.get(idx), 81) : (i == 0 ? "> Terminal aktif. Menunggu tindakan Operator #04-K." : "");
+                leftMidLines.add("| " + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(logLine, 84)) + " |");
             }
         }
-        leftMidLines.add(ConsoleFormatter.phosphor("+--------------------------------------------------------------------------+"));
+        leftMidLines.add(ConsoleFormatter.phosphor("+--------------------------------------------------------------------------------------+"));
 
-        // RIGHT SECTION: [MENU TINDAKAN] OR [MENU OBROLAN INTERKOM] (36 chars wide)
+        // RIGHT SECTION: [MENU TINDAKAN] OR [MENU OBROLAN INTERKOM] (38 chars wide)
         List<String> rightLines = new ArrayList<>();
         if (talkMode) {
             List<String> talkOpts = Arrays.asList(
@@ -454,62 +467,62 @@ public class ActionPanel {
                 "[3] Interogasi keras (-Moral)",
                 "[0] Tutup saluran interkom"
             );
-            rightLines.add(ConsoleFormatter.warning("+--[ MODE OBROLAN INTERKOM ]-------+"));
+            rightLines.add(ConsoleFormatter.warning("+--[ MODE OBROLAN INTERKOM ]---------+"));
             for (int i = 0; i < talkOpts.size(); i++) {
-                String txt = ConsoleFormatter.truncatePlain(talkOpts.get(i), 30);
+                String txt = ConsoleFormatter.truncatePlain(talkOpts.get(i), 32);
                 if (i == selectedTalkIndex) {
-                    rightLines.add("|" + ConsoleFormatter.color(ConsoleFormatter.padRightVisible(" > " + txt, 34), ConsoleFormatter.BRIGHT_GREEN) + "|");
+                    rightLines.add("|" + ConsoleFormatter.color(ConsoleFormatter.padRightVisible(" > " + txt, 36), ConsoleFormatter.BRIGHT_GREEN) + "|");
                 } else {
-                    rightLines.add("|" + ConsoleFormatter.narrative(ConsoleFormatter.padRightVisible("   " + txt, 34)) + "|");
+                    rightLines.add("|" + ConsoleFormatter.narrative(ConsoleFormatter.padRightVisible("   " + txt, 36)) + "|");
                 }
             }
             while (rightLines.size() < leftMidLines.size() - 3) {
-                rightLines.add("|" + " ".repeat(34) + "|");
+                rightLines.add("|" + " ".repeat(36) + "|");
             }
-            rightLines.add(ConsoleFormatter.faint("+----------------------------------+"));
-            rightLines.add("|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" W/S+Enter / [1-3]: Pilih Topik", 34)) + "|");
-            rightLines.add("|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" [0] / ESC : Kembali ke Menu", 34)) + "|");
+            rightLines.add(ConsoleFormatter.faint("+------------------------------------+"));
+            rightLines.add("|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" W/S+Enter / [1-3]: Pilih Topik", 36)) + "|");
+            rightLines.add("|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" [0] / ESC : Kembali ke Menu", 36)) + "|");
             while (rightLines.size() < leftMidLines.size() - 1) {
-                rightLines.add("|" + " ".repeat(34) + "|");
+                rightLines.add("|" + " ".repeat(36) + "|");
             }
-            rightLines.add(ConsoleFormatter.warning("+----------------------------------+"));
+            rightLines.add(ConsoleFormatter.warning("+------------------------------------+"));
         } else {
             List<ActionItem> actions = buildActionList(state);
             if (selectedActionIndex >= actions.size()) {
                 selectedActionIndex = 0;
             }
 
-            rightLines.add(ConsoleFormatter.phosphor("+--[ MENU TINDAKAN (WASD/ARROW) ]--+"));
+            rightLines.add(ConsoleFormatter.phosphor("+--[ MENU TINDAKAN (WASD/ARROW) ]----+"));
             for (int i = 0; i < actions.size(); i++) {
                 ActionItem act = actions.get(i);
-                String lineText = String.format("[%s] %s", act.getHotkey(), ConsoleFormatter.truncatePlain(act.getLabel(), 26));
+                String lineText = String.format("[%s] %s", act.getHotkey(), ConsoleFormatter.truncatePlain(act.getLabel(), 28));
                 if (i == selectedActionIndex) {
-                    rightLines.add("|" + ConsoleFormatter.color(ConsoleFormatter.padRightVisible(" > " + lineText, 34), ConsoleFormatter.BRIGHT_GREEN) + "|");
+                    rightLines.add("|" + ConsoleFormatter.color(ConsoleFormatter.padRightVisible(" > " + lineText, 36), ConsoleFormatter.BRIGHT_GREEN) + "|");
                 } else {
-                    rightLines.add("|" + ConsoleFormatter.narrative(ConsoleFormatter.padRightVisible("   " + lineText, 34)) + "|");
+                    rightLines.add("|" + ConsoleFormatter.narrative(ConsoleFormatter.padRightVisible("   " + lineText, 36)) + "|");
                 }
             }
             while (rightLines.size() < leftMidLines.size() - 3) {
-                rightLines.add("|" + " ".repeat(34) + "|");
+                rightLines.add("|" + " ".repeat(36) + "|");
             }
-            rightLines.add(ConsoleFormatter.faint("+----------------------------------+"));
-            rightLines.add("|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" W/S   : Naik/Turun | Enter: Pilih", 34)) + "|");
-            rightLines.add("|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" A/D   : Ganti Bilik Pasien", 34)) + "|");
+            rightLines.add(ConsoleFormatter.faint("+------------------------------------+"));
+            rightLines.add("|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" W/S   : Naik/Turun | Enter: Pilih", 36)) + "|");
+            rightLines.add("|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" A/D   : Ganti Bilik Pasien", 36)) + "|");
             while (rightLines.size() < leftMidLines.size() - 1) {
-                rightLines.add("|" + " ".repeat(34) + "|");
+                rightLines.add("|" + " ".repeat(36) + "|");
             }
-            rightLines.add(ConsoleFormatter.phosphor("+----------------------------------+"));
+            rightLines.add(ConsoleFormatter.phosphor("+------------------------------------+"));
         }
 
         // Render side-by-side!
         int totalRows = Math.max(leftMidLines.size(), rightLines.size());
         for (int r = 0; r < totalRows; r++) {
-            String l = r < leftMidLines.size() ? leftMidLines.get(r) : " ".repeat(76);
+            String l = r < leftMidLines.size() ? leftMidLines.get(r) : " ".repeat(88);
             String rt = r < rightLines.size() ? rightLines.get(r) : "";
-            System.out.println(" " + ConsoleFormatter.padRightVisible(l, 76) + " " + rt);
+            System.out.println(" " + ConsoleFormatter.padRightVisible(l, 88) + " " + rt);
         }
 
-        ConsoleFormatter.printDivider('=', 114, ConsoleFormatter.GREEN);
+        ConsoleFormatter.printDivider('=', 128, ConsoleFormatter.GREEN);
     }
 
     private List<String> buildChatLines(Patient p, int maxWidth) {

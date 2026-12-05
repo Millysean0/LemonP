@@ -3,6 +3,8 @@ package chapters;
 import characters.InfectedPatient;
 import characters.Patient;
 import core.GameState;
+import utils.PatientGenerator;
+import java.util.Random;
 
 /**
  * Chapter 3: Maret 2053  -  'Retakan di Dinding'
@@ -30,26 +32,8 @@ public class Chapter3March extends Chapter {
         );
         this.radioPlayed = false;
 
-        // Subject #0301 - Letnan Meyer
-        InfectedPatient meyer = new InfectedPatient(
-            "Letnan Meyer",
-            "#0301",
-            38,
-            "Prajurit Pengawal Tembok Luar",
-            39.1,
-            110,
-            42,
-            "Bilik 01",
-            "Petugas Mercer! Saya terluka saat menahan gerbang Sayap Timur agar warga sipil bisa lari! Lignifikasi saya 42% - masih di bawah batas! Berikan saya serum itu, garnisun kekurangan senapan di dinding!",
-            "Prajurit veteran benteng. Terkena serpihan tulang kayu saat ledakan granat di parit luar.",
-            "Pertempuran Parit Sayap Timur"
-        );
-        meyer.setDialogueBranches(
-            "Saya memimpin regu 4 menutup celah pagar timur. Salah satu Hollow meledak tepat di depan tameng baja kami - serpihan kayunya menancap di bahu saya.",
-            "Dengar, Mercer... saya tahu Anda melihat rekan kita Thomas gugur di radio tadi. Jika saya tumbang juga, siapa yang menjaga pintu luar untuk adik Anda?",
-            "42%! Angkanya tepat di bawah batas 45%! Jangan ragu-ragu seperti birokrat - suntikkan serum itu sebelum akarnya naik ke leher saya!"
-        );
-        addPatient(meyer);
+        // Randomized procedural patient per run replacing static slot 1, while Clara (#0302) & Jonas (#0303) remain story anchors
+        addPatient(PatientGenerator.createRandomPatient("#0301", "Bilik 01", new Random().nextBoolean()));
 
         // Subject #0302 - Clara Pendelton (Arthur's granddaughter!)
         InfectedPatient clara = new InfectedPatient(

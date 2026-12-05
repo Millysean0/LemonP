@@ -73,6 +73,7 @@ public class Main {
                 game.start();
                 inMenu = true;
             } else if (choice == optNewGame) {
+                ConsoleFormatter.animateTransition("INISIASI TERMINAL SEKTOR 04");
                 ConsoleFormatter.clearScreen();
                 Game game = new Game(false, false, scanner);
                 game.start();
