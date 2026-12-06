@@ -192,19 +192,16 @@ public class Game {
                 }
             }
 
-            // Check if player executed NEXT to transition chapter
-            if (state.isChapterTransitionPending()) {
+            // Auto-advance to next chapter as soon as current chapter requirements are met (no [X] button needed!)
+            if (state.isChapterTransitionPending() || currentChapter.checkChapterCompletion(state)) {
                 state.setChapterTransitionPending(false);
                 currentChapter.onChapterComplete(state);
                 int nextIndex = state.getCurrentChapterIndex() + 1;
                 if (nextIndex < state.getChapters().size()) {
                     state.setCurrentChapterIndex(nextIndex);
                 } else {
-                    // All chapters finished, evaluate ending
-                    if (!state.isGameOver()) {
-                        if (currentChapter instanceof Chapter5May ch5) {
-                            ch5.evaluateChapter5Endings(state);
-                        }
+                    if (!state.isGameOver() && currentChapter instanceof Chapter5May ch5) {
+                        ch5.evaluateChapter5Endings(state);
                     }
                 }
             }

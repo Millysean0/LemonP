@@ -27,23 +27,23 @@ public class ActionPanel {
         "    |     | #### |     |    ",
         "     \\    '------'    /     ",
         "      '--------------'      ",
-        "     /| [VESPERA PIN] |\\    ",
-        "   _/ |  DIR. THORNE  | \\_  ",
-        "  |___|_______________|___| "
+        "     /|              |\\    ",
+        "   _/ |              | \\_  ",
+        "  |___|______________|___| "
     };
 
     public static final String[] PORTRAIT_VANE = {
         "      .==============.      ",
-        "     /  [ GARNISUN ]  \\     ",
+        "     /   __________   \\     ",
         "    |   ( O )  ( O )   |    ",
         "    |      ======      |    ",
         "    |    [--------]    |    ",
         "    |     ########     |    ",
         "     \\   '--------'   /     ",
         "      '=============='      ",
-        "     /|   KOMANDAN    |\\    ",
-        "   _/ |  GARRICK VANE | \\_  ",
-        "  |___|_______________|___| "
+        "     /|              |\\    ",
+        "   _/ |              | \\_  ",
+        "  |___|______________|___| "
     };
 
     public static final String[] PORTRAIT_ALICE = {
@@ -52,12 +52,12 @@ public class ActionPanel {
         "    |   ( ^ )  ( ^ )   |    ",
         "    |        ..        |    ",
         "    |      \\____/      |    ",
-        "    |     ( syal )     |    ",
+        "    |     (      )     |    ",
         "     \\    '------'    /     ",
         "      '--------------'      ",
-        "     /|  BURUNG KERTAS|\\    ",
-        "   _/ |  ALICE MERCER | \\_  ",
-        "  |___|_______________|___| "
+        "     /|              |\\    ",
+        "   _/ |              | \\_  ",
+        "  |___|______________|___| "
     };
 
     public static class ActionItem {
@@ -137,37 +137,36 @@ public class ActionPanel {
         Chapter ch = state.getCurrentChapter();
         int chNum = ch != null ? ch.getChapterNumber() : 0;
 
-        list.add(new ActionItem("V", "Cek Biometrik (Vitals)", "SCAN_VITALS %s", true));
-        list.add(new ActionItem("I", "Buka Berkas (Inspect)", "INSPECT %s", true));
-        list.add(new ActionItem("O", "Obrol / Interkom (Talk)", "TALK_MODE", true));
-        list.add(new ActionItem("E", "Suntik Serum (Approve)", "APPROVE %s", true));
-        list.add(new ActionItem("L", "Bakar Plasma (LEMON)", "LEMON %s", true));
+        list.add(new ActionItem("V", "Cek Kondisi Pasien", "SCAN_VITALS %s", true));
+        list.add(new ActionItem("I", "Baca Berkas Pasien", "INSPECT %s", true));
+        list.add(new ActionItem("O", "Ajak Ngobrol", "TALK_MODE", true));
+        list.add(new ActionItem("E", "Suntik Obat (Selamatkan)", "APPROVE %s", true));
+        list.add(new ActionItem("L", "Bakar (Musnahkan)", "LEMON %s", true));
 
         if (chNum >= 4) {
-            list.add(new ActionItem("T", "Transfer Blacksite (+8k)", "TRANSFER_BLACKSITE %s", true));
-            list.add(new ActionItem("B", "Beli Stabilizer-X (12k)", "BUY_STABILIZER", false));
+            list.add(new ActionItem("T", "Kirim ke Lab (+8k)", "TRANSFER_BLACKSITE %s", true));
+            list.add(new ActionItem("B", "Beli Obat Penahan (12k)", "BUY_STABILIZER", false));
         }
 
-        list.add(new ActionItem("K", "Cek Transmisi Garnisun", "CHECK_COMMS", false));
+        list.add(new ActionItem("K", "Cek Pesan Masuk", "CHECK_COMMS", false));
         list.add(new ActionItem("P", "Baca Surat Alice", "MSG_ALICE", false));
-        list.add(new ActionItem("N", "Buka Catatan & Arsip", "NOTES_MENU", false));
-        list.add(new ActionItem("G", "Simpan Game (Save)", "SAVE", false));
+        list.add(new ActionItem("N", "Buka Catatan", "NOTES_MENU", false));
+        list.add(new ActionItem("G", "Simpan Game", "SAVE", false));
 
         if (state.isNewGamePlus()) {
             if (chNum == 3 && !state.getPlayer().isWarnedEvac()) {
-                list.add(new ActionItem("Q", "[NG+] Evakuasi Alice", "WARN_EVAC C-14", false));
+                list.add(new ActionItem("Q", "[NG+] Peringatkan Alice", "WARN_EVAC C-14", false));
             }
             if (chNum == 5) {
                 if (!state.getPlayer().isSynthesizedVaccine()) {
-                    list.add(new ActionItem("Y", "[NG+] Duplikasi Vaksin", "SYNTHESIZE_VACCINE", false));
+                    list.add(new ActionItem("Y", "[NG+] Gandakan Obat", "SYNTHESIZE_VACCINE", false));
                 }
                 if (!state.getPlayer().isBroadcastedTruth()) {
-                    list.add(new ActionItem("R", "[NG+] Siarkan Bukti", "BROADCAST_TRUTH", false));
+                    list.add(new ActionItem("R", "[NG+] Sebar Bukti", "BROADCAST_TRUTH", false));
                 }
             }
         }
 
-        list.add(new ActionItem("X", "Lanjut Bulan Berikutnya", "NEXT", false));
         return list;
     }
 
@@ -222,10 +221,6 @@ public class ActionPanel {
                 String leftCell;
                 if (r < portrait.length) {
                     leftCell = "|" + ConsoleFormatter.BRIGHT_CYAN + ConsoleFormatter.padRightVisible(portrait[r], 30) + ConsoleFormatter.RESET + "|";
-                } else if (r == 11) {
-                    leftCell = "|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" " + ConsoleFormatter.truncatePlain(speakerName, 29), 30)) + "|";
-                } else if (r == 12) {
-                    leftCell = "|" + ConsoleFormatter.warning(ConsoleFormatter.padRightVisible(" " + ConsoleFormatter.truncatePlain(statusBadge, 29), 30)) + "|";
                 } else {
                     leftCell = "|" + " ".repeat(30) + "|";
                 }
@@ -393,16 +388,6 @@ public class ActionPanel {
                 String pCol = target.getLignificationPercentage() > 45 ? ConsoleFormatter.BRIGHT_RED : ConsoleFormatter.BRIGHT_GREEN;
                 if (target.getStatus() == Patient.PatientStatus.LEMONED) pCol = ConsoleFormatter.RED;
                 leftCell = "|" + pCol + ConsoleFormatter.padRightVisible(portrait[r], 30) + ConsoleFormatter.RESET + "|";
-            } else if (r == 11) {
-                leftCell = "|" + ConsoleFormatter.system(ConsoleFormatter.padRightVisible(" ID: " + target.getSubjectId() + " (" + target.getIsolationChamber() + ")", 30)) + "|";
-            } else if (r == 12) {
-                String stText = switch (target.getStatus()) {
-                    case PENDING -> ConsoleFormatter.warning(" [MENUNGGU KEPUTUSAN]");
-                    case APPROVED -> ConsoleFormatter.phosphor(" [TEROBATI SERUM]");
-                    case LEMONED -> ConsoleFormatter.alert(" [DIMUSNAHKAN]");
-                    case TRANSFERRED -> ConsoleFormatter.color(" [BLACKSITE]", ConsoleFormatter.YELLOW);
-                };
-                leftCell = "|" + ConsoleFormatter.padRightVisible(stText, 30) + "|";
             } else {
                 leftCell = "|" + " ".repeat(30) + "|";
             }
@@ -418,14 +403,14 @@ public class ActionPanel {
         leftMidLines.add(ConsoleFormatter.phosphor("+--[ DETAIL INFORMASI & REKAM MEDIS (TENGAH) ]-----------------------------------------+"));
 
         String ligStr = target.isVitalsScanned()
-            ? String.format("%d%% (%s)", target.getLignificationPercentage(), target.getLignificationPercentage() > 45 ? "! >45% LEMON !" : "<=45% AMAN")
-            : "[BELUM DIPINDAI - Pilih Cek Biometrik (V)]";
+            ? String.format("%d%% (%s)", target.getLignificationPercentage(), target.getLignificationPercentage() > 45 ? ">45% BAHAYA" : "<=45% AMAN")
+            : "[Belum dicek - Pilih Cek Kondisi (V)]";
         String ligColor = !target.isVitalsScanned() ? ConsoleFormatter.GRAY
             : (target.getLignificationPercentage() > 45 ? ConsoleFormatter.BRIGHT_RED : ConsoleFormatter.BRIGHT_GREEN);
 
         String vitalsLine = target.isVitalsScanned()
-            ? String.format("Suhu: %.1f C | Detak: %d bpm | Lignifikasi: %s%s%s", target.getTemperature(), target.getHeartRate(), ligColor, ligStr, ConsoleFormatter.RESET)
-            : String.format("Suhu: --.- C | Detak: --- bpm | Lignifikasi: %s%s%s", ligColor, ligStr, ConsoleFormatter.RESET);
+            ? String.format("Suhu: %.1f C | Detak: %d bpm | Infeksi Kayu: %s%s%s", target.getTemperature(), target.getHeartRate(), ligColor, ligStr, ConsoleFormatter.RESET)
+            : String.format("Suhu: --.- C | Detak: --- bpm | Infeksi Kayu: %s%s%s", ligColor, ligStr, ConsoleFormatter.RESET);
 
         leftMidLines.add("| " + ConsoleFormatter.padRightVisible(
             ConsoleFormatter.narrative(String.format("NAMA: %-26s | USIA: %d Th | PERAN: %s",
@@ -434,7 +419,7 @@ public class ActionPanel {
 
         String historyText = target.isDossierInspected()
             ? target.getSocialHistory()
-            : "[BERKAS TERTUTUP - Pilih 'Buka Berkas (I)' untuk membaca riwayat]";
+            : "[Berkas tertutup - Pilih Baca Berkas (I)]";
         List<String> infoWrap = wrapTextStatic("BERKAS: " + historyText, 84);
         int berkasRows = Math.max(2, infoWrap.size());
         for (int i = 0; i < berkasRows; i++) {
@@ -445,8 +430,8 @@ public class ActionPanel {
 
         leftMidLines.add(ConsoleFormatter.faint("+--[ LOG SISTEM & AKTIVITAS TERBARU ]--------------------------------------------------+"));
         if (currentChapter instanceof Chapter0Prologue) {
-            leftMidLines.add("| " + ConsoleFormatter.alert(ConsoleFormatter.padRightVisible("TUTORIAL: [V] Cek Biometrik -> [I] Buka Berkas -> [O] Obrol -> [E] Suntik", 84)) + " |");
-            leftMidLines.add("| " + ConsoleFormatter.phosphor(ConsoleFormatter.padRightVisible("Lignifikasi Marcus Boyd 22% <= 45%. Lalu tekan [X] untuk lanjut Chapter 1!", 84)) + " |");
+            leftMidLines.add("| " + ConsoleFormatter.alert(ConsoleFormatter.padRightVisible("TUTORIAL: [V] Cek Kondisi -> [I] Berkas -> [O] Ngobrol -> [E] Suntik Obat", 84)) + " |");
+            leftMidLines.add("| " + ConsoleFormatter.phosphor(ConsoleFormatter.padRightVisible("Infeksi Marcus Boyd 22% <= 45%. Setelah disuntik, game otomatis lanjut!", 84)) + " |");
         } else {
             List<String> logs = state.getSystemLogs();
             int logCount = logs.size();

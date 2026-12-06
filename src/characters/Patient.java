@@ -198,18 +198,18 @@ public abstract class Patient extends Character {
     }
 
     /**
-     * Generates a larger, clearer 11-line x 28-char ASCII portrait for the left-corner observation window.
+     * Generates a clean 11-line x 28-char ASCII portrait without sentence/label clutter.
      */
     public String[] getAsciiPortrait() {
         if (status == PatientStatus.LEMONED) {
             return new String[] {
                 "     .----------------.     ",
                 "    /   XXXXXXXXXXXX   \\    ",
-                "   |   [   PURGED   ]   |   ",
-                "   |                    |   ",
-                "   |     ABU PLASMA     |   ",
-                "   |      1.200 C       |   ",
-                "   |                    |   ",
+                "   |    X          X    |   ",
+                "   |      X      X      |   ",
+                "   |        XXXX        |   ",
+                "   |      X      X      |   ",
+                "   |    X          X    |   ",
                 "    \\   XXXXXXXXXXXX   /    ",
                 "     '----------------'     ",
                 "      ||            ||      ",
@@ -220,10 +220,10 @@ public abstract class Patient extends Character {
             return new String[] {
                 "     .----------------.     ",
                 "    /                  \\    ",
-                "   |   [   KOSONG   ]   |   ",
                 "   |                    |   ",
-                "   |   DIKIRIM KE LAB   |   ",
-                "   |     BLACKSITE      |   ",
+                "   |       ------       |   ",
+                "   |       |    |       |   ",
+                "   |       ------       |   ",
                 "   |                    |   ",
                 "    \\                  /    ",
                 "     '----------------'     ",
@@ -242,8 +242,8 @@ public abstract class Patient extends Character {
                 "    |    |##|##|##|    |    ",
                 "     \\   '~~~~~~~~'   /     ",
                 "      '--------------'      ",
-                "     /|   THE HOLLOW  |\\    ",
-                "   _/ |_______________| \\_  "
+                "     /|              |\\    ",
+                "   _/ |______________| \\_  "
             };
         } else if (lignificationPercentage > 45) {
             return new String[] {
@@ -256,8 +256,8 @@ public abstract class Patient extends Character {
                 "    |    |~~~~~~~~|    |    ",
                 "     \\   '--------'   /     ",
                 "      '--------------'      ",
-                "     /|  RETAK KAYU   |\\    ",
-                "   _/ |_______________| \\_  "
+                "     /|              |\\    ",
+                "   _/ |______________| \\_  "
             };
         } else {
             return new String[] {
@@ -270,8 +270,8 @@ public abstract class Patient extends Character {
                 "    |                  |    ",
                 "     \\    ________    /     ",
                 "      '--------------'      ",
-                "     /|    MANUSIA    |\\    ",
-                "   _/ |_______________| \\_  "
+                "     /|              |\\    ",
+                "   _/ |______________| \\_  "
             };
         }
     }
