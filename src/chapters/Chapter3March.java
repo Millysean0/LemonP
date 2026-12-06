@@ -72,9 +72,10 @@ public class Chapter3March extends Chapter {
         );
         jonas.setDialogueBranches(
             "Aku hanya terpeleset di lorong bawah tanah! Tidak ada spora yang masuk ke paru-paruku, sungguh!",
-            "Julian, kita sama-sama ilmuwan... kau tahu aku punya dua anak di Citadel. Tolong tutup mata soal angka lignifikasi itu sekali ini saja...",
-            "Sialan... kau melihat bekas suntikan di pergelangan tanganku ya?! Aku cuma menyuntikkan lidokain supaya sensor jantung tidak berbunyi... Aku tidak mau dibakar!"
+            "Julian, kita sama-sama ilmuwan... kau tahu aku punya dua anak di Citadel. Tolong tutup mata sekali ini saja...",
+            "Sialan... kau sadar kertas labku palsu?! Aku menyuntikkan lidokain dan memalsukan angka di formulir! Aslinya 54%!"
         );
+        jonas.configureFakeRecords(29, 37.4, 72);
         addPatient(jonas);
 
         addComms("[REKAMAN AUDIO DARURAT // POS SAYAP TIMUR]:\n" +

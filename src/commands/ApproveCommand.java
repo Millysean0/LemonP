@@ -29,6 +29,10 @@ public class ApproveCommand implements TerminalCommand {
             return new CommandResult(false, ConsoleFormatter.warning("PASIEN INI SUDAH DIPROSES SEBELUMNYA (" + p.getStatus() + ")."));
         }
 
+        if (!p.isVitalsScanned() || !p.isDossierInspected()) {
+            return new CommandResult(false, ConsoleFormatter.alert("SYARAT BELUM LENGKAP: Cek kondisi [V] dan baca berkas [I] pasien terlebih dahulu!"));
+        }
+
         if (currentChapter.getRemainingSerumQuota() <= 0) {
             return new CommandResult(false, ConsoleFormatter.alert("KUOTA XYLO-SERUM HABIS UNTUK BULAN INI! TIDAK BISA MELAKUKAN APPROVE."));
         }

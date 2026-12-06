@@ -28,6 +28,11 @@ public abstract class Patient extends Character {
     private boolean processed;
     private boolean vitalsScanned;
     private boolean dossierInspected;
+    private boolean hasFakeRecords;
+    private boolean fakeRevealed;
+    private int trueLignification;
+    private double trueTemperature;
+    private int trueHeartRate;
     private boolean talkedKronologi;
     private boolean talkedEmpati;
     private boolean talkedInterogasi;
@@ -142,6 +147,46 @@ public abstract class Patient extends Character {
 
     public void setDossierInspected(boolean dossierInspected) {
         this.dossierInspected = dossierInspected;
+    }
+
+    public boolean hasFakeRecords() {
+        return hasFakeRecords;
+    }
+
+    public boolean isFakeRevealed() {
+        return fakeRevealed;
+    }
+
+    /**
+     * Marks this patient as having pre-filled/forged vitals and dossier.
+     * Vitals & dossier appear already filled with safe-looking values until interrogated!
+     */
+    public void configureFakeRecords(int fakeLig, double fakeTemp, int fakeHr) {
+        this.trueLignification = this.lignificationPercentage;
+        this.trueTemperature = this.temperature;
+        this.trueHeartRate = this.heartRate;
+        this.lignificationPercentage = fakeLig;
+        this.temperature = fakeTemp;
+        this.heartRate = fakeHr;
+        this.hasFakeRecords = true;
+        this.fakeRevealed = false;
+        this.vitalsScanned = true;
+        this.dossierInspected = true;
+    }
+
+    /**
+     * Called when the player interrogates the patient and exposes the forged records.
+     */
+    public boolean revealFakeRecords() {
+        if (hasFakeRecords && !fakeRevealed) {
+            this.lignificationPercentage = this.trueLignification;
+            this.temperature = this.trueTemperature;
+            this.heartRate = this.trueHeartRate;
+            this.fakeRevealed = true;
+            this.socialHistory = "[TERBONGKAR PALSU] " + this.socialHistory;
+            return true;
+        }
+        return false;
     }
 
     public boolean isTalkedKronologi() {

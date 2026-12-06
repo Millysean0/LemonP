@@ -30,6 +30,10 @@ public class LemonCommand implements TerminalCommand {
             return new CommandResult(false, ConsoleFormatter.warning("PASIEN INI SUDAH DIPROSES SEBELUMNYA (" + p.getStatus() + ")."));
         }
 
+        if (!p.isVitalsScanned() || !p.isDossierInspected()) {
+            return new CommandResult(false, ConsoleFormatter.alert("SYARAT BELUM LENGKAP: Cek kondisi [V] dan baca berkas [I] pasien terlebih dahulu!"));
+        }
+
         p.setStatus(Patient.PatientStatus.LEMONED);
         state.getPlayer().incrementLemonsExecuted();
 

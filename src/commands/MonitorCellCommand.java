@@ -92,7 +92,12 @@ public class MonitorCellCommand implements TerminalCommand {
             if (!p.isTalkedInterogasi()) {
                 p.setTalkedInterogasi(true);
                 state.getPlayer().modifyMorality(-4);
-                state.log("Interogasi keras " + p.getSubjectId() + " (-4 Moral).");
+                if (p.revealFakeRecords()) {
+                    state.log("KEJANGGALAN TERUNGKAP! Data " + p.getSubjectId() + " palsu! Asli: " + p.getLignificationPercentage() + "%.");
+                    sb.append(ConsoleFormatter.alert("\n[KEJANGGALAN TERUNGKAP!]: Berkas dan angka awal pasien ini PALSU! Data asli kini terlihat.\n"));
+                } else {
+                    state.log("Interogasi keras " + p.getSubjectId() + " (-4 Moral).");
+                }
                 sb.append(ConsoleFormatter.warning("\n[MORALITY -4]: Sikap dinginmu menyingkap ketakutan terdalam subjek.\n"));
             }
         } else {

@@ -51,6 +51,17 @@ public class PatientGenerator {
             lig > 45 ? "Tolong... kalau memang sudah terlambat, sampaikan ke keluargaku di blok barat bahwa aku tidak menyerah..." : "Terima kasih sudah mendengarkan, Petugas. Saya cuma ingin pulang hidup-hidup.",
             lig > 45 ? "Saya nggak pakai anestesi! Oke, memang napas saya bunyi kayu... tapi kasih saya satu kesempatan saja!" : "Silakan cek semua sensor! Tidak ada yang saya sembunyikan!"
         );
+
+        // 35% chance for a high-infection patient to arrive with forged pre-filled safe documents!
+        if (!forceSalvageable && RNG.nextInt(100) < 35) {
+            int fakeLig = 18 + RNG.nextInt(18);
+            p.configureFakeRecords(fakeLig, 37.2, 76);
+            p.setDialogueBranches(
+                "Berkas saya sudah diisi petugas pos depan kok! Anda nggak perlu buang waktu nanya lagi.",
+                "Saya baik-baik saja, sungguh... tangan saya cuma sedikit kedinginan. Suntik aja obatnya sekarang.",
+                "Sial! Oke, kartu pemeriksaan itu memang saya beli dari calo pos depan! Aslinya infeksi saya sudah " + lig + "%!"
+            );
+        }
         return p;
     }
 

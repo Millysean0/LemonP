@@ -140,11 +140,24 @@ public class ActionPanel {
         list.add(new ActionItem("V", "Cek Kondisi Pasien", "SCAN_VITALS %s", true));
         list.add(new ActionItem("I", "Baca Berkas Pasien", "INSPECT %s", true));
         list.add(new ActionItem("O", "Ajak Ngobrol", "TALK_MODE", true));
-        list.add(new ActionItem("E", "Suntik Obat (Selamatkan)", "APPROVE %s", true));
-        list.add(new ActionItem("L", "Bakar (Musnahkan)", "LEMON %s", true));
+
+        Patient target = null;
+        if (ch != null && !ch.getPatients().isEmpty()) {
+            int idx = Math.min(focusedPatientIndex, ch.getPatients().size() - 1);
+            target = ch.getPatients().get(idx);
+        }
+
+        // Suntik / Bakar / Kirim ke Lab hanya muncul setelah cek kondisi [V] & baca berkas [I] dilakukan
+        if (target != null && target.isVitalsScanned() && target.isDossierInspected()) {
+            list.add(new ActionItem("E", "Suntik Obat (Selamatkan)", "APPROVE %s", true));
+            list.add(new ActionItem("L", "Bakar (Musnahkan)", "LEMON %s", true));
+
+            if (chNum >= 4) {
+                list.add(new ActionItem("T", "Kirim ke Lab (+8k)", "TRANSFER_BLACKSITE %s", true));
+            }
+        }
 
         if (chNum >= 4) {
-            list.add(new ActionItem("T", "Kirim ke Lab (+8k)", "TRANSFER_BLACKSITE %s", true));
             list.add(new ActionItem("B", "Beli Obat Penahan (12k)", "BUY_STABILIZER", false));
         }
 
@@ -403,7 +416,8 @@ public class ActionPanel {
         leftMidLines.add(ConsoleFormatter.phosphor("+--[ DETAIL INFORMASI & REKAM MEDIS (TENGAH) ]-----------------------------------------+"));
 
         String ligStr = target.isVitalsScanned()
-            ? String.format("%d%% (%s)", target.getLignificationPercentage(), target.getLignificationPercentage() > 45 ? ">45% BAHAYA" : "<=45% AMAN")
+            ? String.format("%d%% (%s)%s", target.getLignificationPercentage(), target.getLignificationPercentage() > 45 ? ">45% BAHAYA" : "<=45% AMAN",
+                (target.hasFakeRecords() && !target.isFakeRevealed()) ? " [PRA-ISI]" : "")
             : "[Belum dicek - Pilih Cek Kondisi (V)]";
         String ligColor = !target.isVitalsScanned() ? ConsoleFormatter.GRAY
             : (target.getLignificationPercentage() > 45 ? ConsoleFormatter.BRIGHT_RED : ConsoleFormatter.BRIGHT_GREEN);
