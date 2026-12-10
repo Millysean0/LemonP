@@ -182,9 +182,9 @@ classDiagram
 
 ## 4. Cara Menjalankan
 
-1. **Kompilasi:**
-   ```powershell
-   javac --release 17 -encoding UTF-8 -d bin -sourcepath src (Get-ChildItem -Path src -Recurse -Filter "*.java").FullName
+1. **Kompilasi (CMD / PowerShell / Terminal):**
+   ```bash
+   javac --release 17 -encoding UTF-8 -d bin -sourcepath src src/Main.java
    ```
 2. **Jalankan:**
    - **PowerShell:**

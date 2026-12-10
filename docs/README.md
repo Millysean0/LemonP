@@ -8,21 +8,17 @@
 
 ## 1. Sinopsis Singkat
 
-Tahun 2053. Wabah spora parasit **Timber Heart** mengubah jantung dan saraf manusia menjadi serat kayu keras (*The Hollow*). Kamu berperan sebagai **Julian Mercer (#04-K)**, petugas triase medis di **Benteng Sektor 04**, yang bekerja demi mengirim filter udara untuk adiknya, **Alice Mercer**, di Distrik Luar.
-
-Di balik kaca bilik isolasi, angka **45% infeksi kayu** menjadi batas mutlak:
-- **$\le 45\%$**: Masih bisa diselamatkan dengan **Xylo-Serum** (kuota terbatas).
-- **$> 45\%$**: Wajib dimusnahkan dengan insinerator plasma **1.200°C** (**Protokol Lemon**).
+Tahun 2053. Wabah spora parasit **Timber Heart** mengubah jantung dan saraf manusia menjadi serat kayu keras (*The Hollow*). Kamu berperan sebagai **Julian Mercer (#04-K)**, petugas medis di **Benteng Sektor 04**, yang bekerja demi mengirim filter udara untuk adiknya, **Alice Mercer**, di Distrik Luar.
 
 ---
 
-## Screenshot Tampilan Game (Versi Terbaru)
+## Screenshot Tampilan Game
 
-| Menu Utama (`THE LEMON PROTOCOL`) | Prolog Wawancara 4-Zona |
+| Menu Utama (`THE LEMON PROTOCOL`) | Prolog |
 |:---:|:---:|
 | ![Menu Utama](screenshots/01_start_menu.png) | ![Prolog 4-Zona](screenshots/02_prologue_4zone.png) |
 
-| Triase 4-Zona & Cek Kondisi | Chapter 1 (Bilik & NPC Acak) |
+| Triase 4-Zona & Cek Kondisi | Chapter 1  |
 |:---:|:---:|
 | ![Triase 4-Zona](screenshots/03_triage_4zone.png) | ![Chapter 1 Triase](screenshots/04_chapter1_triage.png) |
 
@@ -184,11 +180,11 @@ classDiagram
 
 ---
 
-## 5. Cara Menjalankan
+## 4. Cara Menjalankan
 
-1. **Kompilasi:**
-   ```powershell
-   javac --release 17 -encoding UTF-8 -d bin -sourcepath src (Get-ChildItem -Path src -Recurse -Filter "*.java").FullName
+1. **Kompilasi (CMD / PowerShell / Terminal):**
+   ```bash
+   javac --release 17 -encoding UTF-8 -d bin -sourcepath src src/Main.java
    ```
 2. **Jalankan:**
    - **PowerShell:**
