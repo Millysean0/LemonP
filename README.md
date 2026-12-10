@@ -16,6 +16,18 @@ Di balik kaca bilik isolasi, angka **45% infeksi kayu** menjadi batas mutlak:
 
 ---
 
+## Screenshot Tampilan Game (Versi Terbaru)
+
+| Menu Utama (`THE LEMON PROTOCOL`) | Prolog Wawancara 4-Zona |
+|:---:|:---:|
+| ![Menu Utama](screenshots/01_start_menu.png) | ![Prolog 4-Zona](screenshots/02_prologue_4zone.png) |
+
+| Triase 4-Zona & Cek Kondisi | Chapter 1 (Bilik & NPC Acak) |
+|:---:|:---:|
+| ![Triase 4-Zona](screenshots/03_triage_4zone.png) | ![Chapter 1 Triase](screenshots/04_chapter1_triage.png) |
+
+---
+
 ## 2. Tutorial & Cara Bermain
 
 ### Tampilan Layar (4-Zona)

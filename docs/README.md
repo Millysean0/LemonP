@@ -16,6 +16,18 @@ Di balik kaca bilik isolasi, angka **45% infeksi kayu** menjadi batas mutlak:
 
 ---
 
+## Screenshot Tampilan Game (Versi Terbaru)
+
+| Menu Utama (`THE LEMON PROTOCOL`) | Prolog Wawancara 4-Zona |
+|:---:|:---:|
+| ![Menu Utama](screenshots/01_start_menu.png) | ![Prolog 4-Zona](screenshots/02_prologue_4zone.png) |
+
+| Triase 4-Zona & Cek Kondisi | Chapter 1 (Bilik & NPC Acak) |
+|:---:|:---:|
+| ![Triase 4-Zona](screenshots/03_triage_4zone.png) | ![Chapter 1 Triase](screenshots/04_chapter1_triage.png) |
+
+---
+
 ## 2. Tutorial & Cara Bermain
 
 ### Tampilan Layar (4-Zona)
@@ -38,26 +50,10 @@ Di balik kaca bilik isolasi, angka **45% infeksi kayu** menjadi batas mutlak:
 | `K` / `P` | Cek pesan masuk (`K`) & baca surat Alice (`P`) |
 | `N` / `G` | Buka menu catatan (`N`) & simpan game (`G`) |
 
-### Aturan & Tips Penting Gameplay
-1. **Wajib Periksa Sebelum Memutuskan:** Tombol **Suntik (`[E]`)** dan **Bakar (`[L]`)** hanya muncul setelah kamu mengecek kondisi (`[V]`) dan membaca berkas (`[I]`) pasien.
-2. **Waspadai Data Palsu (`[PRA-ISI]`):** Beberapa pasien hadir dengan data vital dan berkas yang sudah terisi angka aman palsu, serta pasien non-inti diacak setiap *run*. Gunakan **`[O] Ajak Ngobrol` $\to$ `[3] Interogasi keras`** untuk membongkar kebohongan dan melihat % infeksi aslinya.
-3. **Jaga Sanity & Moralitas:** Setiap pilihan dialog, menyelamatkan warga, membakar pasien sehat, menerima suap, atau mengirim subjek ke lab (`T`) memengaruhi **Sanity Meter** dan **Morality**. Jika Sanity menyentuh `0%`, permainan berakhir tragis (*Ending 5*).
-4. **Progres Otomatis:** Setelah seluruh pasien di chapter selesai ditangani (dan surat Alice dibaca), permainan otomatis berlanjut ke bulan berikutnya.
-
 ---
 
-## 3. Alur Bab & Ending
+## 3. Arsitektur OOP & Diagram Kelas (UML)
 
-- **Chapter 0 (Prolog — Des 2052):** Wawancara dengan Direktur Marcus Thorne & simulasi triase pada **Marcus Boyd (`#0001`)**.
-- **Chapter 1–4 (Jan–Apr 2053):** Pengetatan kuota serum, dilema suap **Damian Kerr vs Ibu Sarah**, krisis **Sayap Timur**, dan kemunculan pasar gelap **Vesper-Null** (jual subjek `+8.000 CR`, beli obat penahan `12.000 CR`).
-- **Chapter 5 (Mei 2053):** Klimaks moral menentukan 1 dari **6 Ending** (*True Ending: The First Spring*, *Ashes of Salvation*, *The Half-Hollow*, *The Wooden Embrace*, *Subject A-01*, *Open the Gates*).
-- **New Game+:** Terbuka otomatis setelah menamatkan **Ending 1** dan **Ending 2**.
-
----
-
-## 4. Arsitektur OOP & Diagram Kelas (UML)
-
-Proyek ini menerapkan seluruh pilar OOP sesuai spesifikasi tugas:
 - **Abstraction & Inheritance:** `Character` $\to$ `Player`, `Patient`, `NPC`; `Patient` $\to$ `InfectedPatient`, `VIPPatient`; `Chapter` $\to$ `Chapter0Prologue` s/d `Chapter5May`.
 - **Polymorphism & Interface:** `TerminalCommand` diimplementasikan oleh seluruh command (`ApproveCommand`, `LemonCommand`, `MonitorCellCommand`, `ScanVitalsCommand`, `SaveCommand`, dll.) dan dieksekusi polimorfik oleh `CommandProcessor`.
 - **Encapsulation:** Seluruh atribut entity bersifat `private` dengan validasi pada *getter/setter*.
@@ -190,11 +186,6 @@ classDiagram
 
 ## 5. Cara Menjalankan
 
-### Opsi A: Windows Executable (`.exe`)
-1. Unduh **`TheLemonProtocol-Windows-x64.zip`** dari halaman **Releases**.
-2. Ekstrak folder, lalu jalankan **`TheLemonProtocol.exe`**.
-
-### Opsi B: Terminal / PowerShell (Java JDK 17+)
 1. **Kompilasi:**
    ```powershell
    javac --release 17 -encoding UTF-8 -d bin -sourcepath src (Get-ChildItem -Path src -Recurse -Filter "*.java").FullName
@@ -208,3 +199,4 @@ classDiagram
      ```bash
      java -Dfile.encoding=UTF-8 -cp bin Main
      ```
+
