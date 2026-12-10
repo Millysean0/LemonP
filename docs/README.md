@@ -2,7 +2,7 @@
 
 > **Dystopian Medical Ethics Triage Simulator & Interactive Console Novel**  
 > **Project Pemrograman Berorientasi Objek (PPBO)** | **Java 17+ (CLI & Windows `.exe`)**  
-> **Durasi:** ±30–45 Menit | **Ending:** 6 Cabang + *New Game+*
+> **Durasi:** ±15–20 Menit | **Ending:** 6 Cabang + *New Game+*
 
 ---
 
